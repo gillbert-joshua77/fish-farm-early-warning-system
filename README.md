@@ -37,8 +37,17 @@ simulated. The three modes must never be blended without an explicit label.
 - Forecast quality is reported with measured error (MAE/RMSE) by parameter and horizon
   once models exist; until then no accuracy claims are made.
 - Alerts are decision support, not a substitute for the operator's judgement.
-- Data provenance and licensing for external datasets still require verification before
-  any dataset is downloaded or committed.
+- Dataset provenance and use status: Two pinned Fish Welfare Initiative (FWI) dataset
+  snapshots have been acquired locally under data/raw/ and are excluded from Git. The FWI
+  Continuous Water Quality Monitoring dataset is publicly shared by FWI to support research
+  and requests attribution; no standard licence was identified in its source repository. For
+  this project, the owner's accepted intended use is limited to the Parul University Tech
+  Expo 2027 college project, with FWI attribution and no standalone redistribution or
+  re-hosting. This owner decision does not create rights beyond the source's actual terms;
+  if the source terms or later FWI clarification prohibit the intended use, stop using the
+  dataset and seek clarification. The FWI Farm Data — India repository includes a CC BY 4.0
+  licence; follow its attribution and licence requirements and indicate changes if adapted
+  material is shared.
 
 ## Approved technology baseline
 
