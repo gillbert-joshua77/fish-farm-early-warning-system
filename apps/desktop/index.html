@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Production CSP is injected as a <meta> tag by the Vite build (see
+         vite.config.mts / electron/security.ts) because Electron cannot deliver
+         HTTP response headers for file:// pages. Development CSP is delivered
+         as an HTTP response header by the Electron main process. -->
+    <title>Fish Farm Early-Warning System</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
