@@ -14,7 +14,9 @@ class Settings(BaseSettings):
     api_host: str = "127.0.0.1"
     api_port: int = 8000
     log_level: str = "INFO"
-    database_url: str = f"sqlite:///{(API_DIR / 'var' / 'fishfarm.db').as_posix()}"
+    # There is intentionally no default database target. Operators and tests
+    # must provide an explicit non-protected SQLite URL via FISHFARM_DATABASE_URL.
+    database_url: str | None = None
     cors_origins: list[str] = [
         "http://127.0.0.1:5173",
         "http://localhost:5173",

@@ -1,0 +1,221 @@
+A2.1 — SOURCE INVENTORY AND DATA-QUALITY AUDIT — RUN EVIDENCE
+========================================================================
+Status: READY FOR OWNER REVIEW — A2.1 only
+Started (Asia/Kolkata): 2026-12-14T09:14:38+05:30
+Ended   (Asia/Kolkata): 2026-12-14T09:14:47+05:30
+Duration: 9.058 seconds
+Working directory: C:\Users\User\Desktop\College\TechExpo 2027
+Executor: OpenCode
+
+TOOL AND PLATFORM VERSIONS
+------------------------------------------------------------------------
+Python: 3.13.5
+Python executable: C:\Users\User\Desktop\College\TechExpo 2027\.venv\Scripts\python.exe
+Platform: Windows-11-10.0.26300-SP0
+Machine: Gill-JoZh-PC
+PowerShell (captured by caller): 5.1.26100.10068
+OS: Microsoft Windows 11 Home Single Language (NT 10.0.26300.0)
+Git: git version 2.52.0.windows.1
+Node/npm: not used by this audit (captured separately: node v24.14.1, npm 11.11.0)
+
+SOURCE SNAPSHOT
+------------------------------------------------------------------------
+Repository: https://github.com/fish-welfare-initiative/Data-Campaign-Data
+Pinned commit: 4cfa138e725db541e7ae14b89170909bef7dafb1
+Archive URL: https://github.com/fish-welfare-initiative/Data-Campaign-Data/archive/4cfa138e725db541e7ae14b89170909bef7dafb1.zip
+Archive path: C:\Users\User\Desktop\College\TechExpo 2027\data\raw\_source-archives\Data-Campaign-Data-4cfa138e725db541e7ae14b89170909bef7dafb1.zip
+Archive bytes: 2294435 (expected 2294435; match=True)
+Archive SHA-256: B13E8DA14B14A339F1ACD13A7F3658150E4E96E8E01AD5C728BB0A49EABDDE52
+Archive SHA-256 match: True
+Source directory: C:\Users\User\Desktop\College\TechExpo 2027\data\raw\fwi-continuous-water-quality
+Source files: 27 (expected 27; match=True)
+Source bytes: 4908837 (expected 4908837; match=True)
+
+GIT PREFLIGHT — READ-ONLY COMMANDS
+------------------------------------------------------------------------
+$ git rev-parse --show-toplevel
+exit_code: 0
+stdout:
+C:/Users/User/Desktop/College/TechExpo 2027
+stderr:
+(empty)
+
+$ git rev-parse --abbrev-ref HEAD
+exit_code: 0
+stdout:
+main
+stderr:
+(empty)
+
+$ git rev-parse HEAD
+exit_code: 0
+stdout:
+eb673b36b749e030e8e5a610295cf51bc8ccd933
+stderr:
+(empty)
+
+$ git remote -v
+exit_code: 0
+stdout:
+origin	https://github.com/gillbert-joshua77/fish-farm-early-warning-system (fetch)
+origin	https://github.com/gillbert-joshua77/fish-farm-early-warning-system (push)
+stderr:
+(empty)
+
+$ git status --porcelain=v1 -uall
+exit_code: 0
+stdout:
+?? FINORA_Presentation_Review/FINORA_Slide_Montage.png
+?? FINORA_Presentation_Review/FINORA_Speaker_Notes.md
+?? FINORA_Presentation_Review/FINORA_Tech_Expo_2027.pdf
+?? FINORA_Presentation_Review/FINORA_Tech_Expo_2027.pptx
+?? FINORA_Presentation_Review/QA_REPORT.md
+?? Tech_Expo_2027_TEMPLATE.pptx
+stderr:
+(empty)
+
+$ git diff --name-only
+exit_code: 0
+stdout:
+(empty)
+stderr:
+(empty)
+
+$ git diff --cached --name-only
+exit_code: 0
+stdout:
+(empty)
+stderr:
+(empty)
+
+$ git log -1 --oneline
+exit_code: 0
+stdout:
+eb673b3 feat: establish fish farm desktop application foundation
+stderr:
+(empty)
+
+$ git check-ignore -v data\raw\fwi-continuous-water-quality\csv\ara2_0677080b.csv
+exit_code: 0
+stdout:
+.gitignore:79:data/raw/	"data\\raw\\fwi-continuous-water-quality\\csv\\ara2_0677080b.csv"
+stderr:
+(empty)
+
+$ git check-ignore -v data\raw\fwi-continuous-water-quality
+exit_code: 0
+stdout:
+.gitignore:79:data/raw/	"data\\raw\\fwi-continuous-water-quality"
+stderr:
+(empty)
+
+$ git --version
+exit_code: 0
+stdout:
+git version 2.52.0.windows.1
+stderr:
+(empty)
+
+GIT STATUS DURING RUN (captured before audit artefacts were written) — READ-ONLY COMMANDS
+------------------------------------------------------------------------
+$ git status --porcelain=v1 -uall
+exit_code: 0
+stdout:
+?? FINORA_Presentation_Review/FINORA_Slide_Montage.png
+?? FINORA_Presentation_Review/FINORA_Speaker_Notes.md
+?? FINORA_Presentation_Review/FINORA_Tech_Expo_2027.pdf
+?? FINORA_Presentation_Review/FINORA_Tech_Expo_2027.pptx
+?? FINORA_Presentation_Review/QA_REPORT.md
+?? Tech_Expo_2027_TEMPLATE.pptx
+stderr:
+(empty)
+
+$ git diff --name-only
+exit_code: 0
+stdout:
+(empty)
+stderr:
+(empty)
+
+$ git diff --cached --name-only
+exit_code: 0
+stdout:
+(empty)
+stderr:
+(empty)
+
+REPOSITORY STATUS SNAPSHOT SEARCH
+------------------------------------------------------------------------
+Files whose names contain 'status' or 'snapshot' (excluding .git/.venv/node_modules/dist/out): NONE FOUND
+Latest applicable Notion status: 2026-12-14 08:57 IST — Track A Phase A2.1 — Owner Approval — Execution Authorisation
+
+SOURCE INTEGRITY
+------------------------------------------------------------------------
+Source files hashed: 27
+Source files changed during audit: NONE
+Source files unchanged: True
+Archive size match: True
+Archive SHA-256 match: True
+
+PROTECTED PATH INTEGRITY
+------------------------------------------------------------------------
+FINORA_Presentation_Review/FINORA_Slide_Montage.png: before={'kind': 'file', 'files': 1, 'bytes': 533456, 'sha256': 'F10E50783B445EF6C735DC234A11D9995D29651C1626A8513A2E5834D3D5657A'} after={'kind': 'file', 'files': 1, 'bytes': 533456, 'sha256': 'F10E50783B445EF6C735DC234A11D9995D29651C1626A8513A2E5834D3D5657A'} unchanged=True
+FINORA_Presentation_Review/FINORA_Speaker_Notes.md: before={'kind': 'file', 'files': 1, 'bytes': 7318, 'sha256': '387257BA10923B83665F42260F7609DC6EBC91FE16B9E321578632FBB079DA10'} after={'kind': 'file', 'files': 1, 'bytes': 7318, 'sha256': '387257BA10923B83665F42260F7609DC6EBC91FE16B9E321578632FBB079DA10'} unchanged=True
+FINORA_Presentation_Review/FINORA_Tech_Expo_2027.pdf: before={'kind': 'file', 'files': 1, 'bytes': 368297, 'sha256': 'C12537C74C42850D0DEFC95ABE7D12E64178160B14BA3261667D8B5275140759'} after={'kind': 'file', 'files': 1, 'bytes': 368297, 'sha256': 'C12537C74C42850D0DEFC95ABE7D12E64178160B14BA3261667D8B5275140759'} unchanged=True
+FINORA_Presentation_Review/FINORA_Tech_Expo_2027.pptx: before={'kind': 'file', 'files': 1, 'bytes': 1673495, 'sha256': 'EA27329AF3E6A68C26D73B3FD561E4869AE96596C9629402AF51404C6FC20A1D'} after={'kind': 'file', 'files': 1, 'bytes': 1673495, 'sha256': 'EA27329AF3E6A68C26D73B3FD561E4869AE96596C9629402AF51404C6FC20A1D'} unchanged=True
+FINORA_Presentation_Review/QA_REPORT.md: before={'kind': 'file', 'files': 1, 'bytes': 8200, 'sha256': '9C069B52386F226B4A05D71DE8B35676D2F9F3939081398ACDE79AAE104E76A5'} after={'kind': 'file', 'files': 1, 'bytes': 8200, 'sha256': '9C069B52386F226B4A05D71DE8B35676D2F9F3939081398ACDE79AAE104E76A5'} unchanged=True
+Fish Farm Early Warning System - Tech Expo 2027 PPT: before={'kind': 'directory', 'files': 1, 'bytes': 828496, 'sha256_tree': '0E94F2B038BA538F152D17AD2CBA063BD398B7BFF34F7B084A4FCE36B4CD37F9'} after={'kind': 'directory', 'files': 1, 'bytes': 828496, 'sha256_tree': '0E94F2B038BA538F152D17AD2CBA063BD398B7BFF34F7B084A4FCE36B4CD37F9'} unchanged=True
+README.md: before={'kind': 'file', 'files': 1, 'bytes': 5174, 'sha256': '269A9957583D2ACF5FB41B60CCFD46D4226058ED4080CC755494B7EA2229D468'} after={'kind': 'file', 'files': 1, 'bytes': 5174, 'sha256': '269A9957583D2ACF5FB41B60CCFD46D4226058ED4080CC755494B7EA2229D468'} unchanged=True
+Tech_Expo_2027_TEMPLATE.pptx: before={'kind': 'file', 'files': 1, 'bytes': 607511, 'sha256': 'F6CC7C9DB3D694445D2D73CD84DC31F54F8A2F73A7C809F33A84BAF9865B8B71'} after={'kind': 'file', 'files': 1, 'bytes': 607511, 'sha256': 'F6CC7C9DB3D694445D2D73CD84DC31F54F8A2F73A7C809F33A84BAF9865B8B71'} unchanged=True
+Protected paths changed: NONE
+
+AUDIT OUTPUTS
+------------------------------------------------------------------------
+docs/audits/A2.1/A2.1_Source_Inventory_and_Data_Quality_Report.md | 25408 bytes | SHA-256 5F74C0B832528865559231E9507908662586BE1D93CFB9AE8E92A607F67779E1
+docs/audits/A2.1/a2_1_audit.py | 80031 bytes | SHA-256 8CB710445680E0FDD20A429FD8139D5BBAA1FEE6BCF767F2B2A9C18E25DFCCDC
+docs/audits/A2.1/file_inventory.csv | 6077 bytes | SHA-256 F2EA5B8FAC567ECA31B414EF5BA8064451D57CCD39ECB55881069ABE8C4A5973
+docs/audits/A2.1/pond_file_summary.csv | 4163 bytes | SHA-256 96ABDBB0543221E564CF0F8CF15BB24124249C5AB2B805C4A8E03D5DB1497BA2
+docs/audits/A2.1/quality_summary.json | 34429 bytes | SHA-256 BBAD180B7F217125F8B006F9B8FBEF0CB638D825A025043CFCFDD3B932F7814D
+docs/audits/A2.1/representative_examples.md | 6246 bytes | SHA-256 1953F2C50C8DF596F81A530B56C04D977E4E8092CC05D1C5C9ADDE1443BCBF9E
+docs/audits/A2.1/sha256_before_after.csv | 4396 bytes | SHA-256 B0ADB8E3A048E6484D74FB44E3EFA912776030B2282208EF4730C1FFF1C5525D
+
+CHECKS ACTUALLY RUN
+------------------------------------------------------------------------
+- Read and parsed all 17 pond CSV files with Python csv (utf-8, CRLF preserved on disk).
+- Hashed all 27 source files before and after; compared SHA-256 values.
+- Verified archive size and SHA-256 against ACQUISITION-MANIFEST.md.
+- Computed row counts, timestamp formats, interval deltas, duplicate groups, gaps, missing values, zero values and QC flag counts.
+- Parsed Key_Events.csv device IDs and workbook sheet names (read-only zip/XML).
+- Ran read-only Git status/diff/log/remote/check-ignore commands.
+- Did NOT run data cleaning, deduplication, imputation, interpolation, timestamp normalisation or any database/API/UI command.
+
+NOT DONE / OUT OF SCOPE
+------------------------------------------------------------------------
+- No A2.2 work, schema design, Alembic setup, migrations, database tables, ORM models, API or UI.
+- No ARA, retracted Nellore or other dataset opened, merged or analysed.
+- No raw file moved, renamed, edited, overwritten, deleted or re-downloaded.
+- No Git staging, commit, push, amend, reset or rebase.
+- No presentation, README, A1 deferred item or unrelated file changed.
+- No dataset uploaded or redistributed.
+
+STATUS
+------------------------------------------------------------------------
+READY FOR OWNER REVIEW — A2.1 only.
+Not self-approved. A2.1 not marked complete. A2.2 not authorised or started.
+
+FINAL GIT STATUS (after audit artefacts were written)
+------------------------------------------------------------------------
+?? FINORA_Presentation_Review/FINORA_Slide_Montage.png
+?? FINORA_Presentation_Review/FINORA_Speaker_Notes.md
+?? FINORA_Presentation_Review/FINORA_Tech_Expo_2027.pdf
+?? FINORA_Presentation_Review/FINORA_Tech_Expo_2027.pptx
+?? FINORA_Presentation_Review/QA_REPORT.md
+?? Tech_Expo_2027_TEMPLATE.pptx
+?? docs/audits/A2.1/A2.1_Source_Inventory_and_Data_Quality_Report.md
+?? docs/audits/A2.1/a2_1_audit.py
+?? docs/audits/A2.1/file_inventory.csv
+?? docs/audits/A2.1/pond_file_summary.csv
+?? docs/audits/A2.1/quality_summary.json
+?? docs/audits/A2.1/representative_examples.md
+?? docs/audits/A2.1/run_evidence.txt
+?? docs/audits/A2.1/sha256_before_after.csv

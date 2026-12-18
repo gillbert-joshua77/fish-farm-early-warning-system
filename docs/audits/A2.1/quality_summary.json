@@ -1,0 +1,1109 @@
+{
+  "record": {
+    "title": "A2.1 — Source Inventory and Data-Quality Audit",
+    "status": "READY FOR OWNER REVIEW — A2.1 only",
+    "phase": "A2.1 only",
+    "track": "A — Laptop A",
+    "executor": "OpenCode",
+    "started_at_ist": "2026-12-14T09:14:38+05:30",
+    "ended_at_ist": "2026-12-14T09:14:47+05:30",
+    "duration_seconds": 9.058,
+    "working_directory": "C:\\Users\\User\\Desktop\\College\\TechExpo 2027",
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "authority": {
+    "consolidated_plan_approval": "2026-12-14 08:30 IST — Track A Phase A2 — Owner Approval — Consolidated Plan",
+    "exact_prompt_approval": "2026-12-14 08:48 IST — Track A Phase A2.1 — Owner Approval — Exact OpenCode Prompt",
+    "prompt_release": "2026-12-14 08:49 IST — Track A Phase A2.1 — Owner Approval — Prompt Release",
+    "execution_authorisation": "2026-12-14 08:57 IST — Track A Phase A2.1 — Owner Approval — Execution Authorisation",
+    "a1_closure": "2026-12-12 23:5 IST — Track A Phase A1 — Owner Approval — CLOSED PASS WITH DOCUMENTED LIMITATIONS",
+    "a2_1_prior_execution_record_found": false,
+    "repo_status_snapshot_found": []
+  },
+  "source_snapshot": {
+    "repository": "https://github.com/fish-welfare-initiative/Data-Campaign-Data",
+    "pinned_commit": "4cfa138e725db541e7ae14b89170909bef7dafb1",
+    "archive_url": "https://github.com/fish-welfare-initiative/Data-Campaign-Data/archive/4cfa138e725db541e7ae14b89170909bef7dafb1.zip",
+    "source_directory": "data/raw/fwi-continuous-water-quality",
+    "source_files": 27,
+    "source_bytes": 4908837,
+    "manifest_expected_files": 27,
+    "manifest_expected_bytes": 4908837,
+    "manifest_file_count_match": true,
+    "manifest_byte_count_match": true,
+    "archive": {
+      "path": "data/raw/_source-archives/Data-Campaign-Data-4cfa138e725db541e7ae14b89170909bef7dafb1.zip",
+      "exists": true,
+      "bytes": 2294435,
+      "sha256": "B13E8DA14B14A339F1ACD13A7F3658150E4E96E8E01AD5C728BB0A49EABDDE52",
+      "expected_bytes": 2294435,
+      "expected_sha256": "B13E8DA14B14A339F1ACD13A7F3658150E4E96E8E01AD5C728BB0A49EABDDE52",
+      "size_match": true,
+      "sha256_match": true
+    },
+    "readme_device_claim": 16,
+    "readme_pond_file_claim": 17,
+    "workbook_sheets": 20,
+    "workbook_sheet_names": [
+      "Key_Events",
+      "QC_Flags",
+      "ara2_3b2f3973",
+      "ara2_858b914c",
+      "ara2_148f1633",
+      "ara2_29660d32",
+      "ara2_3eab831e",
+      "ara2_c9cdacda",
+      "ara2_573a2826",
+      "ara2_4f79fc8d",
+      "ara2_0f143c64",
+      "ara2_0677080b",
+      "ara2_ca187575",
+      "ara2_3ed4df8e",
+      "ara2_b3d128ac",
+      "ara2_45e1cde5",
+      "ara2_176528d3",
+      "ara2_d52ddb31",
+      "ara2_6ca69422",
+      "ProDSS & Photometer"
+    ],
+    "workbook_pond_sheets_matching_csvs": 17
+  },
+  "inventory": {
+    "files": [
+      {
+        "relative_path": ".gitignore",
+        "category": "gitignore",
+        "bytes": 191,
+        "sha256": "FD146ACF70A62098AE90DEBF05BE9D68695547561280A5E300D8F379735A14A8",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "",
+        "data_rows": ""
+      },
+      {
+        "relative_path": "Analysis ProDSS vs Continuous Monitors.xlsx",
+        "category": "excel",
+        "bytes": 12883,
+        "sha256": "9107CC6B99FCE0CF94323E6C030A00A82011D30070B20496C07667C7D6E1148A",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "",
+        "data_rows": ""
+      },
+      {
+        "relative_path": "Comparison ProDSS vs Continuous Monitors.xlsx",
+        "category": "excel",
+        "bytes": 10775,
+        "sha256": "235D35922BDB7000FD38DF77488AD9AB49AA8DA94EC365D7F972DC1586AA9C8F",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "",
+        "data_rows": ""
+      },
+      {
+        "relative_path": "csv/ara2_0677080b.csv",
+        "category": "pond_timeseries",
+        "bytes": 121285,
+        "sha256": "E69A7DC69382DFA667145D6C1B7DF83D4321466F5952EDC858E167E8F3815D12",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 3042
+      },
+      {
+        "relative_path": "csv/ara2_0f143c64.csv",
+        "category": "pond_timeseries",
+        "bytes": 182347,
+        "sha256": "7B9F7E1665B61DA56CD0642867F7EECBD9BF699CB59247BAECF3A115B13FBDB7",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 4470
+      },
+      {
+        "relative_path": "csv/ara2_148f1633.csv",
+        "category": "pond_timeseries",
+        "bytes": 94838,
+        "sha256": "CD555A71F0F8FA29B48AB75CD80843146360E6DD7FC99524AC67FB937BF2BF99",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 2298
+      },
+      {
+        "relative_path": "csv/ara2_176528d3.csv",
+        "category": "pond_timeseries",
+        "bytes": 168038,
+        "sha256": "8EBA754832EADD72DA88C98D00EDDF077A3C04322856F5C510A688BE6A1407A9",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 4149
+      },
+      {
+        "relative_path": "csv/ara2_29660d32.csv",
+        "category": "pond_timeseries",
+        "bytes": 223333,
+        "sha256": "8D6269575EFA48F356215654C9EEC6EE73C5F50ACBBB79CF9B9277F75F2AFCA4",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 5592
+      },
+      {
+        "relative_path": "csv/ara2_3b2f3973.csv",
+        "category": "pond_timeseries",
+        "bytes": 204582,
+        "sha256": "D22EF53090F710FAC8B44701D95DBAC056207C30C60B5E420F3446752451A2C2",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 4930
+      },
+      {
+        "relative_path": "csv/ara2_3eab831e.csv",
+        "category": "pond_timeseries",
+        "bytes": 227932,
+        "sha256": "4B4877713F8B90FCE73D16F8DCD29C7FEB7EF05C4181707A3A851E1910659A7C",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 5584
+      },
+      {
+        "relative_path": "csv/ara2_3ed4df8e.csv",
+        "category": "pond_timeseries",
+        "bytes": 188465,
+        "sha256": "35F18E11CB25A2E6158CDF6FD376D2B03E0387D4B57E536EC2FCDBDE16520C13",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 4665
+      },
+      {
+        "relative_path": "csv/ara2_45e1cde5.csv",
+        "category": "pond_timeseries",
+        "bytes": 178369,
+        "sha256": "24AE63279D940069A4C04FD633E6864EA25CE6289460EDFA1244ABFC76628539",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 4414
+      },
+      {
+        "relative_path": "csv/ara2_4f79fc8d.csv",
+        "category": "pond_timeseries",
+        "bytes": 177750,
+        "sha256": "2042CE218795C7C87A1C78916789ACE760217F458D6DF05CCF60EC7514D774CD",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 4436
+      },
+      {
+        "relative_path": "csv/ara2_573a2826.csv",
+        "category": "pond_timeseries",
+        "bytes": 183105,
+        "sha256": "FF5E6F179005CAE545BD0D76281F7A1D025A1B4EF4286F6FF6BC10B9F6486DDA",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 4480
+      },
+      {
+        "relative_path": "csv/ara2_6ca69422.csv",
+        "category": "pond_timeseries",
+        "bytes": 155416,
+        "sha256": "7B53EAE09F8E38893C432ACED38E02D4592D6651B878A633B9BBE63D7C7E0A43",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 3776
+      },
+      {
+        "relative_path": "csv/ara2_858b914c.csv",
+        "category": "pond_timeseries",
+        "bytes": 92786,
+        "sha256": "1E0CFB075CF85607061B873A0948533AC1D9955A9777F29800A3DBCFABA1D45E",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 2338
+      },
+      {
+        "relative_path": "csv/ara2_b3d128ac.csv",
+        "category": "pond_timeseries",
+        "bytes": 177314,
+        "sha256": "38A25BB701103222037891D47E79881DF712CD47CEC748D52E16726F1AAD9F55",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 4435
+      },
+      {
+        "relative_path": "csv/ara2_c9cdacda.csv",
+        "category": "pond_timeseries",
+        "bytes": 220288,
+        "sha256": "E9284DB18FE004FB36B679B76A7F561B6E501C9E185A833BB587DA8EF3240D3A",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 5477
+      },
+      {
+        "relative_path": "csv/ara2_ca187575.csv",
+        "category": "pond_timeseries",
+        "bytes": 175796,
+        "sha256": "099A3296F51239033999EA129CA4644D959A6A98F751F6CA01AEFCFABCB68F4E",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 4206
+      },
+      {
+        "relative_path": "csv/ara2_d52ddb31.csv",
+        "category": "pond_timeseries",
+        "bytes": 178932,
+        "sha256": "507091226AA25C1D03C6CDB925FA7658013D0C2EC8D89BDB50D386E1B6AF2085",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date/Time (IST) | DO (mg/L) | pH | Temperature (°C) | QC_Flag_DateTime | QC_Flag_DO | QC_Flag_pH",
+        "data_rows": 4458
+      },
+      {
+        "relative_path": "csv/Continuous_Monitor_vs_ProDSS_Comparison.csv",
+        "category": "comparison",
+        "bytes": 3532,
+        "sha256": "3BD7C665BC2F9A1CDC00590C4DB256B76A5B56FF5E7B9E238AEB92532552E5F7",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Date | Pond ID | Time | DO  |  |  | pH |  |  | Temperature |  |  | QC_Flag",
+        "data_rows": 50
+      },
+      {
+        "relative_path": "csv/Key_Events.csv",
+        "category": "metadata_or_reference",
+        "bytes": 2105,
+        "sha256": "9F39301DAEF6697639872F55777B684BC8DD021DC52C65D5D5546B20B387324E",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Device Installation, Calibration, and Key Event Summary for Data Campaign |  |  |  | ",
+        "data_rows": 22
+      },
+      {
+        "relative_path": "csv/ProDSS_and_Photometer.csv",
+        "category": "metadata_or_reference",
+        "bytes": 11659,
+        "sha256": "265D91722024CE17D8653D5BB268B2BAB52EB6863CD85A2C9D733E8C4166C7B1",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Pond ID | Date | Time (IST) | Ammonia (Photometer—TAN NH3-N) | Chl-a (ProDSS—ug/L) | DO (ProDSS—mg/L) | pH (ProDSS/Pen*) | Temperature (ProDSS—C) | QC_Flag",
+        "data_rows": 287
+      },
+      {
+        "relative_path": "csv/ProDSS_vs_Continuous_Monitors_Comparison.csv",
+        "category": "comparison",
+        "bytes": 6917,
+        "sha256": "7653B3558558739D14DF4DED6B92A31A927B2D56383F5285282BA8C77A17FBF9",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": " |  |  |  |  | Time of Data Collection |  |  | DO (mg/L) |  |  | pH (-) |  |  |  | Temperature (℃) |  |  |  |  |  |  |  | Event_Flag",
+        "data_rows": 32
+      },
+      {
+        "relative_path": "csv/QC_Flags.csv",
+        "category": "metadata_or_reference",
+        "bytes": 2094,
+        "sha256": "0385494F85C04E9C0DF866ED92E5FC8591D63D00D23F01D767B4491960AF3B31",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "Flag_Color | Flag_Name | Description",
+        "data_rows": 10
+      },
+      {
+        "relative_path": "Data Campaign Data.xlsx",
+        "category": "excel",
+        "bytes": 1901653,
+        "sha256": "F0EB128BCC48EFD2AE9B5F0AC6A09DEA1EF039DCE92E8D11F346CD9190A18094",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "",
+        "data_rows": ""
+      },
+      {
+        "relative_path": "README.md",
+        "category": "readme",
+        "bytes": 6452,
+        "sha256": "A799FF086738A5771CA98806E0B40533D50943459525B8A156CC0ABDE161C0F7",
+        "last_write_time_utc": "2026-08-07T01:42:50+00:00",
+        "csv_header": "",
+        "data_rows": ""
+      }
+    ],
+    "categories": {
+      "gitignore": 1,
+      "excel": 3,
+      "pond_timeseries": 17,
+      "comparison": 2,
+      "metadata_or_reference": 3,
+      "readme": 1
+    }
+  },
+  "pond_ids": {
+    "pond_csv_count": 17,
+    "pond_ids": [
+      "ara2_0677080b",
+      "ara2_0f143c64",
+      "ara2_148f1633",
+      "ara2_176528d3",
+      "ara2_29660d32",
+      "ara2_3b2f3973",
+      "ara2_3eab831e",
+      "ara2_3ed4df8e",
+      "ara2_45e1cde5",
+      "ara2_4f79fc8d",
+      "ara2_573a2826",
+      "ara2_6ca69422",
+      "ara2_858b914c",
+      "ara2_b3d128ac",
+      "ara2_c9cdacda",
+      "ara2_ca187575",
+      "ara2_d52ddb31"
+    ],
+    "key_events_ids": [
+      "ara2_3b2f3973",
+      "ara2_858b914c",
+      "ara2_148f1633",
+      "ara2_29660d32",
+      "ara2_3eab831e",
+      "ara2_c9cdacda",
+      "ara2_573a2826",
+      "ara2_4f79fc8d",
+      "ara2_0f143c64",
+      "ara2_0677080b",
+      "ara2_ca187575",
+      "ara2_3ed4df8e",
+      "ara2_b3d128ac",
+      "ara2_45e1cde5",
+      "ara2_176528d3",
+      "ara2_d52ddb31",
+      "ara2_6ca69422",
+      "ara2_e985ca4a",
+      "ara2_6857ac3f",
+      "ara2_1d5dce9e",
+      "ara2_f5e499f4"
+    ],
+    "key_events_continuous_ids": [
+      "ara2_3b2f3973",
+      "ara2_858b914c",
+      "ara2_148f1633",
+      "ara2_29660d32",
+      "ara2_3eab831e",
+      "ara2_c9cdacda",
+      "ara2_573a2826",
+      "ara2_4f79fc8d",
+      "ara2_0f143c64",
+      "ara2_0677080b",
+      "ara2_ca187575",
+      "ara2_3ed4df8e",
+      "ara2_b3d128ac",
+      "ara2_45e1cde5",
+      "ara2_176528d3",
+      "ara2_d52ddb31",
+      "ara2_6ca69422"
+    ],
+    "key_events_prodss_only_ids": [
+      "ara2_e985ca4a",
+      "ara2_6857ac3f",
+      "ara2_1d5dce9e",
+      "ara2_f5e499f4"
+    ],
+    "key_events_continuous_count": 17,
+    "key_events_prodss_only_count": 4,
+    "pond_ids_match_key_events_continuous": true,
+    "missing_from_key_events": [],
+    "extra_in_key_events": []
+  },
+  "columns": {
+    "header": [
+      "Date/Time (IST)",
+      "DO (mg/L)",
+      "pH",
+      "Temperature (°C)",
+      "QC_Flag_DateTime",
+      "QC_Flag_DO",
+      "QC_Flag_pH"
+    ],
+    "measurement_columns": [
+      "DO (mg/L)",
+      "pH",
+      "Temperature (°C)"
+    ],
+    "flag_columns": [
+      "QC_Flag_DateTime",
+      "QC_Flag_DO",
+      "QC_Flag_pH"
+    ],
+    "units": {
+      "DO (mg/L)": "mg/L",
+      "pH": "unitless",
+      "Temperature (°C)": "degrees Celsius"
+    },
+    "row_width": 7,
+    "all_rows_have_expected_width": true,
+    "header_mismatch_files": []
+  },
+  "timestamps": {
+    "format_expected": "YYYY-MM-DD HH:MM:SS",
+    "format_match_count": 72750,
+    "blank_timestamp_count": 0,
+    "malformed_timestamp_count": 0,
+    "nonzero_seconds_count": 18028,
+    "seconds_value_distribution": {
+      "01": 1571,
+      "02": 1106,
+      "03": 1172,
+      "04": 855,
+      "05": 1022,
+      "06": 865,
+      "07": 1251,
+      "08": 1463,
+      "09": 816,
+      "10": 535,
+      "11": 590,
+      "12": 390,
+      "13": 444,
+      "14": 447,
+      "15": 398,
+      "16": 432,
+      "17": 367,
+      "18": 325,
+      "19": 344,
+      "20": 361,
+      "21": 365,
+      "22": 339,
+      "23": 330,
+      "24": 160,
+      "25": 171,
+      "26": 150,
+      "27": 165,
+      "28": 126,
+      "29": 144,
+      "30": 143,
+      "31": 150,
+      "32": 136,
+      "33": 161,
+      "34": 147,
+      "35": 130,
+      "36": 131,
+      "37": 140,
+      "38": 147,
+      "39": 22,
+      "47": 1,
+      "59": 16
+    },
+    "files_with_nonzero_seconds": {
+      "ara2_148f1633.csv": 2168,
+      "ara2_29660d32.csv": 975,
+      "ara2_3b2f3973.csv": 1296,
+      "ara2_3eab831e.csv": 5542,
+      "ara2_3ed4df8e.csv": 353,
+      "ara2_858b914c.csv": 2221,
+      "ara2_c9cdacda.csv": 5445,
+      "ara2_ca187575.csv": 28
+    },
+    "off_grid_minutes_count": 1059,
+    "min_timestamp_text": "2025-11-28 21:30:00",
+    "max_timestamp_text": "2026-01-30 23:45:39",
+    "timezone_label": "IST (header: Date/Time (IST); README: IST; India has no DST)",
+    "utc_offset_in_text": false,
+    "normalisation_applied": false,
+    "out_of_order_count": 0,
+    "cross_file_same_timestamp_values": 5995,
+    "cross_file_rows_involved": 57453
+  },
+  "qc_flags": {
+    "flag_rows": {
+      "QC_Flag_DateTime": 3840,
+      "QC_Flag_DO": 4702,
+      "QC_Flag_pH": 595
+    },
+    "flag_tokens": {
+      "QC_Flag_DateTime": {
+        "flyover_window": 769,
+        "time_gap_>20min": 3116
+      },
+      "QC_Flag_DO": {
+        "DO_jump_>2": 3338,
+        "DO_<0.1": 272,
+        "DO_>10_before_noon": 1193
+      },
+      "QC_Flag_pH": {
+        "pH_jump_>1": 75,
+        "pH_out_of_range": 541
+      }
+    },
+    "rows_any_flag": 8814,
+    "time_gap_flag_measurements": 3116,
+    "computed_gaps_gt_20min": 1645,
+    "note": "QC flags are source text flags applied per measurement; no flag was added, removed or reinterpreted."
+  },
+  "missing_values": {
+    "counts": {
+      "DO (mg/L)": 0,
+      "pH": 0,
+      "Temperature (°C)": 0
+    },
+    "malformed_numeric": {
+      "DO (mg/L)": 0,
+      "pH": 0,
+      "Temperature (°C)": 0
+    },
+    "blank_timestamps": 0,
+    "rows_with_any_missing_measurement": 0,
+    "note": "No missing measurement values were found in the 17 pond CSVs."
+  },
+  "zero_values": {
+    "counts": {
+      "DO (mg/L)": 131,
+      "pH": 516,
+      "Temperature (°C)": 111
+    },
+    "rows_any_zero": 631,
+    "rows_all_three_zero": 17,
+    "top_zero_dates": [
+      [
+        "2026-01-26",
+        96
+      ],
+      [
+        "2026-01-30",
+        96
+      ],
+      [
+        "2026-01-27",
+        94
+      ],
+      [
+        "2026-01-28",
+        93
+      ],
+      [
+        "2026-01-29",
+        93
+      ],
+      [
+        "2026-01-08",
+        78
+      ],
+      [
+        "2026-01-07",
+        28
+      ],
+      [
+        "2026-01-25",
+        23
+      ],
+      [
+        "2025-12-10",
+        15
+      ],
+      [
+        "2026-01-05",
+        4
+      ],
+      [
+        "2025-11-29",
+        3
+      ],
+      [
+        "2025-12-09",
+        3
+      ],
+      [
+        "2026-01-09",
+        2
+      ],
+      [
+        "2025-12-29",
+        1
+      ],
+      [
+        "2025-11-30",
+        1
+      ]
+    ],
+    "per_file": {
+      "ara2_0677080b.csv": {
+        "DO": 1,
+        "pH": 1,
+        "Temperature": 1,
+        "rows_any_zero": 1
+      },
+      "ara2_0f143c64.csv": {
+        "DO": 1,
+        "pH": 1,
+        "Temperature": 1,
+        "rows_any_zero": 1
+      },
+      "ara2_148f1633.csv": {
+        "DO": 1,
+        "pH": 1,
+        "Temperature": 1,
+        "rows_any_zero": 1
+      },
+      "ara2_176528d3.csv": {
+        "DO": 1,
+        "pH": 1,
+        "Temperature": 1,
+        "rows_any_zero": 1
+      },
+      "ara2_29660d32.csv": {
+        "DO": 2,
+        "pH": 1,
+        "Temperature": 1,
+        "rows_any_zero": 3
+      },
+      "ara2_3b2f3973.csv": {
+        "DO": 4,
+        "pH": 5,
+        "Temperature": 3,
+        "rows_any_zero": 6
+      },
+      "ara2_3eab831e.csv": {
+        "DO": 21,
+        "pH": 3,
+        "Temperature": 3,
+        "rows_any_zero": 21
+      },
+      "ara2_3ed4df8e.csv": {
+        "DO": 96,
+        "pH": 3,
+        "Temperature": 96,
+        "rows_any_zero": 97
+      },
+      "ara2_45e1cde5.csv": {
+        "DO": 1,
+        "pH": 1,
+        "Temperature": 1,
+        "rows_any_zero": 1
+      },
+      "ara2_4f79fc8d.csv": {
+        "DO": 1,
+        "pH": 1,
+        "Temperature": 1,
+        "rows_any_zero": 1
+      },
+      "ara2_573a2826.csv": {
+        "DO": 0,
+        "pH": 0,
+        "Temperature": 0,
+        "rows_any_zero": 0
+      },
+      "ara2_6ca69422.csv": {
+        "DO": 1,
+        "pH": 1,
+        "Temperature": 1,
+        "rows_any_zero": 1
+      },
+      "ara2_858b914c.csv": {
+        "DO": 0,
+        "pH": 0,
+        "Temperature": 0,
+        "rows_any_zero": 0
+      },
+      "ara2_b3d128ac.csv": {
+        "DO": 0,
+        "pH": 1,
+        "Temperature": 0,
+        "rows_any_zero": 1
+      },
+      "ara2_c9cdacda.csv": {
+        "DO": 0,
+        "pH": 0,
+        "Temperature": 0,
+        "rows_any_zero": 0
+      },
+      "ara2_ca187575.csv": {
+        "DO": 0,
+        "pH": 495,
+        "Temperature": 0,
+        "rows_any_zero": 495
+      },
+      "ara2_d52ddb31.csv": {
+        "DO": 1,
+        "pH": 1,
+        "Temperature": 1,
+        "rows_any_zero": 1
+      }
+    },
+    "note": "Zeros are preserved as source values and were not converted to null or replaced."
+  },
+  "duplicates": {
+    "adjacent_duplicate_timestamps": 258,
+    "duplicate_timestamp_groups": 254,
+    "duplicate_excess_rows": 258,
+    "full_row_duplicate_excess": 0,
+    "files_with_duplicate_timestamps": {
+      "ara2_3ed4df8e.csv": {
+        "adjacent": 224,
+        "groups": 220,
+        "excess": 224,
+        "full_row_excess": 0
+      },
+      "ara2_6ca69422.csv": {
+        "adjacent": 34,
+        "groups": 34,
+        "excess": 34,
+        "full_row_excess": 0
+      }
+    },
+    "note": "Duplicate timestamps remain separate source rows; no winner was selected and no averaging was applied."
+  },
+  "intervals": {
+    "total_intervals": 72733,
+    "exact_15min": 70220,
+    "irregular_incl_duplicates": 2513,
+    "out_of_order": 0,
+    "buckets": {
+      "exact_900": 70220,
+      "1201_to_3600": 1501,
+      "3601_to_86400": 138,
+      "over_86400": 6,
+      "901_to_1200": 346,
+      "0_to_899": 264,
+      "zero_duplicate": 258
+    },
+    "gaps_gt_20min": 1645,
+    "gaps_gt_1hour": 144,
+    "gaps_gt_24hours": 6,
+    "longest_gap_seconds": 841500,
+    "top_gaps": [
+      {
+        "file": "ara2_3b2f3973.csv",
+        "prev_data_row": 1918,
+        "next_data_row": 1919,
+        "prev_timestamp": "2025-12-20 15:00:00",
+        "next_timestamp": "2025-12-30 08:45:00",
+        "delta_seconds": 841500,
+        "delta_hours": 233.75
+      },
+      {
+        "file": "ara2_0677080b.csv",
+        "prev_data_row": 2543,
+        "next_data_row": 2544,
+        "prev_timestamp": "2026-01-18 02:15:00",
+        "next_timestamp": "2026-01-25 17:30:00",
+        "delta_seconds": 659700,
+        "delta_hours": 183.25
+      },
+      {
+        "file": "ara2_0677080b.csv",
+        "prev_data_row": 1164,
+        "next_data_row": 1165,
+        "prev_timestamp": "2025-12-27 07:30:00",
+        "next_timestamp": "2026-01-03 11:45:00",
+        "delta_seconds": 620100,
+        "delta_hours": 172.25
+      },
+      {
+        "file": "ara2_6ca69422.csv",
+        "prev_data_row": 3067,
+        "next_data_row": 3068,
+        "prev_timestamp": "2026-01-19 15:00:00",
+        "next_timestamp": "2026-01-23 12:30:00",
+        "delta_seconds": 336600,
+        "delta_hours": 93.5
+      },
+      {
+        "file": "ara2_ca187575.csv",
+        "prev_data_row": 3711,
+        "next_data_row": 3712,
+        "prev_timestamp": "2026-01-22 17:00:00",
+        "next_timestamp": "2026-01-25 18:15:00",
+        "delta_seconds": 263700,
+        "delta_hours": 73.25
+      },
+      {
+        "file": "ara2_29660d32.csv",
+        "prev_data_row": 1152,
+        "next_data_row": 1153,
+        "prev_timestamp": "2025-12-11 18:30:02",
+        "next_timestamp": "2025-12-14 01:15:00",
+        "delta_seconds": 197098,
+        "delta_hours": 54.749
+      },
+      {
+        "file": "ara2_3ed4df8e.csv",
+        "prev_data_row": 1442,
+        "next_data_row": 1443,
+        "prev_timestamp": "2025-12-29 05:15:00",
+        "next_timestamp": "2025-12-30 00:15:00",
+        "delta_seconds": 68400,
+        "delta_hours": 19.0
+      },
+      {
+        "file": "ara2_6ca69422.csv",
+        "prev_data_row": 184,
+        "next_data_row": 185,
+        "prev_timestamp": "2025-12-19 05:30:00",
+        "next_timestamp": "2025-12-20 00:00:00",
+        "delta_seconds": 66600,
+        "delta_hours": 18.5
+      },
+      {
+        "file": "ara2_29660d32.csv",
+        "prev_data_row": 1151,
+        "next_data_row": 1152,
+        "prev_timestamp": "2025-12-11 05:15:07",
+        "next_timestamp": "2025-12-11 18:30:02",
+        "delta_seconds": 47695,
+        "delta_hours": 13.249
+      },
+      {
+        "file": "ara2_858b914c.csv",
+        "prev_data_row": 72,
+        "next_data_row": 73,
+        "prev_timestamp": "2025-11-29 15:45:01",
+        "next_timestamp": "2025-11-30 00:00:01",
+        "delta_seconds": 29700,
+        "delta_hours": 8.25
+      },
+      {
+        "file": "ara2_b3d128ac.csv",
+        "prev_data_row": 754,
+        "next_data_row": 755,
+        "prev_timestamp": "2025-12-22 00:30:00",
+        "next_timestamp": "2025-12-22 08:00:00",
+        "delta_seconds": 27000,
+        "delta_hours": 7.5
+      },
+      {
+        "file": "ara2_3ed4df8e.csv",
+        "prev_data_row": 790,
+        "next_data_row": 791,
+        "prev_timestamp": "2025-12-22 01:00:00",
+        "next_timestamp": "2025-12-22 08:15:03",
+        "delta_seconds": 26103,
+        "delta_hours": 7.251
+      },
+      {
+        "file": "ara2_3eab831e.csv",
+        "prev_data_row": 1969,
+        "next_data_row": 1970,
+        "prev_timestamp": "2025-12-22 01:00:13",
+        "next_timestamp": "2025-12-22 08:15:14",
+        "delta_seconds": 26101,
+        "delta_hours": 7.25
+      },
+      {
+        "file": "ara2_0677080b.csv",
+        "prev_data_row": 745,
+        "next_data_row": 746,
+        "prev_timestamp": "2025-12-22 00:45:00",
+        "next_timestamp": "2025-12-22 08:00:00",
+        "delta_seconds": 26100,
+        "delta_hours": 7.25
+      },
+      {
+        "file": "ara2_176528d3.csv",
+        "prev_data_row": 745,
+        "next_data_row": 746,
+        "prev_timestamp": "2025-12-22 00:45:00",
+        "next_timestamp": "2025-12-22 08:00:00",
+        "delta_seconds": 26100,
+        "delta_hours": 7.25
+      },
+      {
+        "file": "ara2_45e1cde5.csv",
+        "prev_data_row": 750,
+        "next_data_row": 751,
+        "prev_timestamp": "2025-12-22 00:45:00",
+        "next_timestamp": "2025-12-22 08:00:00",
+        "delta_seconds": 26100,
+        "delta_hours": 7.25
+      },
+      {
+        "file": "ara2_4f79fc8d.csv",
+        "prev_data_row": 746,
+        "next_data_row": 747,
+        "prev_timestamp": "2025-12-22 01:00:00",
+        "next_timestamp": "2025-12-22 08:15:00",
+        "delta_seconds": 26100,
+        "delta_hours": 7.25
+      },
+      {
+        "file": "ara2_858b914c.csv",
+        "prev_data_row": 2121,
+        "next_data_row": 2122,
+        "prev_timestamp": "2025-12-22 01:00:08",
+        "next_timestamp": "2025-12-22 08:15:08",
+        "delta_seconds": 26100,
+        "delta_hours": 7.25
+      },
+      {
+        "file": "ara2_c9cdacda.csv",
+        "prev_data_row": 1741,
+        "next_data_row": 1742,
+        "prev_timestamp": "2025-12-22 01:00:07",
+        "next_timestamp": "2025-12-22 08:15:07",
+        "delta_seconds": 26100,
+        "delta_hours": 7.25
+      },
+      {
+        "file": "ara2_d52ddb31.csv",
+        "prev_data_row": 751,
+        "next_data_row": 752,
+        "prev_timestamp": "2025-12-22 00:45:00",
+        "next_timestamp": "2025-12-22 08:00:00",
+        "delta_seconds": 26100,
+        "delta_hours": 7.25
+      }
+    ],
+    "note": "No gap was filled, no timestamp was normalised, and no 15-minute series was fabricated."
+  },
+  "value_ranges": {
+    "min": {
+      "DO (mg/L)": 0.0,
+      "pH": 0.0,
+      "Temperature (°C)": 0.0
+    },
+    "max": {
+      "DO (mg/L)": 25.56,
+      "pH": 9.24,
+      "Temperature (°C)": 36.0
+    },
+    "negative_counts": {
+      "DO (mg/L)": 0,
+      "pH": 0,
+      "Temperature (°C)": 0
+    }
+  },
+  "reference_comparison": {
+    "pond_csv_files": {
+      "reference": 17,
+      "actual": 17,
+      "difference": 0,
+      "matches": true
+    },
+    "raw_records": {
+      "reference": 72750,
+      "actual": 72750,
+      "difference": 0,
+      "matches": true
+    },
+    "exact_15min_intervals": {
+      "reference": 70220,
+      "actual": 70220,
+      "difference": 0,
+      "matches": true
+    },
+    "irregular_intervals_incl_duplicates": {
+      "reference": 2513,
+      "actual": 2513,
+      "difference": 0,
+      "matches": true
+    },
+    "exact_duplicate_timestamps": {
+      "reference": 258,
+      "actual": 258,
+      "difference": 0,
+      "matches": true
+    }
+  },
+  "readme_discrepancy": {
+    "readme_device_claim": 16,
+    "readme_pond_file_claim": 17,
+    "actual_pond_csv_files": 17,
+    "key_events_continuous_ids": 17,
+    "key_events_prodss_only_ids": [
+      "ara2_e985ca4a",
+      "ara2_6857ac3f",
+      "ara2_1d5dce9e",
+      "ara2_f5e499f4"
+    ],
+    "workbook_pond_sheets_matching_csvs": 17,
+    "resolved": false,
+    "finding": "README says 16 continuous monitoring devices; it also says 17 pond time-series files. Key_Events lists 17 continuous-monitor device IDs and 4 additional ProDSS-only pond IDs; the workbook has 17 pond sheets matching the 17 CSVs. No source statement explicitly resolves the 16-vs-17 wording, so the discrepancy remains unresolved and is reported."
+  },
+  "integrity": {
+    "source_hashes_before_after_unchanged": true,
+    "source_changed_paths": [],
+    "source_files_hashed": 27,
+    "protected_paths_unchanged": true,
+    "protected_changed_paths": [],
+    "archive_size_match": true,
+    "archive_sha256_match": true,
+    "output_directory": "docs/audits/A2.1",
+    "source_moved_renamed_edited_deleted_or_redownloaded": false,
+    "ara_or_nellore_opened_or_merged": false,
+    "database_schema_migration_api_ui_or_a3_work": false,
+    "git_staging_commit_push_or_history_change": false
+  },
+  "preflight": {
+    "commands": [
+      {
+        "command": "git rev-parse --show-toplevel",
+        "exit_code": 0,
+        "stdout": "C:/Users/User/Desktop/College/TechExpo 2027",
+        "stderr": ""
+      },
+      {
+        "command": "git rev-parse --abbrev-ref HEAD",
+        "exit_code": 0,
+        "stdout": "main",
+        "stderr": ""
+      },
+      {
+        "command": "git rev-parse HEAD",
+        "exit_code": 0,
+        "stdout": "eb673b36b749e030e8e5a610295cf51bc8ccd933",
+        "stderr": ""
+      },
+      {
+        "command": "git remote -v",
+        "exit_code": 0,
+        "stdout": "origin\thttps://github.com/gillbert-joshua77/fish-farm-early-warning-system (fetch)\norigin\thttps://github.com/gillbert-joshua77/fish-farm-early-warning-system (push)",
+        "stderr": ""
+      },
+      {
+        "command": "git status --porcelain=v1 -uall",
+        "exit_code": 0,
+        "stdout": "?? FINORA_Presentation_Review/FINORA_Slide_Montage.png\n?? FINORA_Presentation_Review/FINORA_Speaker_Notes.md\n?? FINORA_Presentation_Review/FINORA_Tech_Expo_2027.pdf\n?? FINORA_Presentation_Review/FINORA_Tech_Expo_2027.pptx\n?? FINORA_Presentation_Review/QA_REPORT.md\n?? Tech_Expo_2027_TEMPLATE.pptx",
+        "stderr": ""
+      },
+      {
+        "command": "git diff --name-only",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": "git diff --cached --name-only",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": "git log -1 --oneline",
+        "exit_code": 0,
+        "stdout": "eb673b3 feat: establish fish farm desktop application foundation",
+        "stderr": ""
+      },
+      {
+        "command": "git check-ignore -v data\\raw\\fwi-continuous-water-quality\\csv\\ara2_0677080b.csv",
+        "exit_code": 0,
+        "stdout": ".gitignore:79:data/raw/\t\"data\\\\raw\\\\fwi-continuous-water-quality\\\\csv\\\\ara2_0677080b.csv\"",
+        "stderr": ""
+      },
+      {
+        "command": "git check-ignore -v data\\raw\\fwi-continuous-water-quality",
+        "exit_code": 0,
+        "stdout": ".gitignore:79:data/raw/\t\"data\\\\raw\\\\fwi-continuous-water-quality\"",
+        "stderr": ""
+      },
+      {
+        "command": "git --version",
+        "exit_code": 0,
+        "stdout": "git version 2.52.0.windows.1",
+        "stderr": ""
+      }
+    ],
+    "status_snapshot_files_found": [],
+    "postflight_commands": [
+      {
+        "command": "git status --porcelain=v1 -uall",
+        "exit_code": 0,
+        "stdout": "?? FINORA_Presentation_Review/FINORA_Slide_Montage.png\n?? FINORA_Presentation_Review/FINORA_Speaker_Notes.md\n?? FINORA_Presentation_Review/FINORA_Tech_Expo_2027.pdf\n?? FINORA_Presentation_Review/FINORA_Tech_Expo_2027.pptx\n?? FINORA_Presentation_Review/QA_REPORT.md\n?? Tech_Expo_2027_TEMPLATE.pptx",
+        "stderr": ""
+      },
+      {
+        "command": "git diff --name-only",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": "git diff --cached --name-only",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  }
+}

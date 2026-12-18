@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.router import api_router
 from app.config import get_settings
-from app.db import check_database_connection
+from app.db import check_database_connection, dispose_engine
 from app.logging_config import configure_logging
 
 settings = get_settings()
@@ -17,11 +17,14 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    check_database_connection()
-    logger.info("SQLite connection check passed.")
-    logger.info("Starting %s v%s", settings.app_name, settings.app_version)
-    yield
-    logger.info("Application shutdown complete.")
+    try:
+        check_database_connection()
+        logger.info("SQLite connection check passed.")
+        logger.info("Starting %s v%s", settings.app_name, settings.app_version)
+        yield
+    finally:
+        dispose_engine()
+        logger.info("Application shutdown complete.")
 
 
 app = FastAPI(
