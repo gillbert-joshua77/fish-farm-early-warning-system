@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "types": [],
+    "incremental": false
+  },
+  "include": [
+    "apps/desktop/src/i18n/**/*.ts",
+    "apps/desktop/src/i18n/**/*.tsx"
+  ],
+  "files": [
+    "../apps/desktop/src/i18n/messages/en.ts",
+    "../apps/desktop/src/i18n/messages/gu.ts",
+    "../apps/desktop/src/i18n/messages/ta.ts",
+    "../apps/desktop/src/i18n/types.ts",
+    "../apps/desktop/src/i18n/useTranslation.ts"
+  ]
+}

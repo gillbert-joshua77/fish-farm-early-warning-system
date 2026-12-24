@@ -11,7 +11,11 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "verify:health": "electron scripts/verify-health.cjs"
+    "verify:health": "electron scripts/verify-health.cjs",
+    "verify:live": "electron scripts/verify-live.cjs",
+    "verify:forecast": "electron scripts/verify-forecast.cjs",
+    "verify:weather": "electron scripts/verify-weather.cjs",
+    "verify:replay": "electron scripts/verify-replay.cjs"
   },
   "dependencies": {
     "react": "^19.3.1",

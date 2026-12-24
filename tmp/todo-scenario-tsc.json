@@ -1,0 +1,7 @@
+.type-scenario-selector-tsc-helper-files:
+  - apps/desktop/src/components/ScenarioContextSelector.tsx
+  - apps/desktop/src/components/ScenarioContextSelector.module.css
+  - apps/desktop/src/components/pages/WeatherPage.tsx
+  - apps/desktop/src/i18n/messages/en.ts
+  - apps/desktop/src/i18n/messages/gu.ts
+  - apps/desktop/src/i18n/messages/ta.ts

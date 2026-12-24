@@ -156,6 +156,300 @@ npm run verify:health
 Run it once with the backend running and once with the backend stopped. It uses the
 real `http://127.0.0.1:8000/api/v1/health` endpoint and never fakes a connection.
 
+## 7a. Simulated live demo stream (Task 5)
+
+The Live Monitoring page reads a local simulated demo JSON stream. It is not a
+physical sensor and the UI always labels it `SIMULATED DEMO SENSOR STREAM`.
+
+The live stream uses its own SQLite database outside the repository. It never
+opens the historical archive database or the protected A1 file, and it never
+falls back to `FISHFARM_DATABASE_URL`.
+
+Endpoints:
+
+- `GET /api/v1/live/readings?limit=30` — latest reading, recent history and
+  stream status.
+- `GET /api/v1/live/stream-status` — demo stream state, last successful
+  ingestion time and data freshness.
+
+The demo active pond defaults to `demo_active_pond_01` and can be changed with
+`FINORA_LIVE_DEMO_POND_ID`. Freshness uses
+`FINORA_LIVE_STALE_AFTER_SECONDS` (default: three intervals, at least 15 s).
+Records persist across backend restarts. When `FINORA_LIVE_DATABASE_URL` is
+unset, the live endpoints return HTTP 503 with a clear message.
+
+## 7b. Live demo run guide
+
+This is the short run-through for a demo on one laptop. Use three terminals.
+
+**Terminal 1 — start the backend with the demo stream on.**
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
+$env:FISHFARM_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/Temp/finora_dev/dev.db"
+$env:FINORA_LIVE_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/FINORA/live_demo.db"
+$env:FINORA_LIVE_STREAM_ENABLED = "1"
+$env:FINORA_LIVE_STREAM_INTERVAL_SECONDS = "5"
+..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+**Terminal 2 — check the stream from the command line.**
+
+```powershell
+(Invoke-RestMethod http://127.0.0.1:8000/api/v1/live/stream-status).data_freshness
+```
+
+Expected: `fresh` while the stream runs. Stop terminal 1 and wait longer than
+the stale window (`max(15 s, 3 x interval)`); a new backend reports `stale`.
+
+**Terminal 3 — start the desktop UI.**
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+npm run dev
+```
+
+In the window, open **Live Monitoring** in the sidebar. Check these points:
+
+1. The banner reads `SIMULATED DEMO SENSOR STREAM`. It must always be visible.
+2. The pond ID is `demo_active_pond_01`; the mode is `simulated_demo_stream`.
+3. Stream state is `running` and freshness is `fresh`.
+4. The three metric cards show DO, pH and temperature with quality `ok` and a
+   unit. The page updates about every 5 s without a manual refresh.
+5. The history table gains a new row at each update.
+
+Do not call these values pond measurements. They are a repeatable demo waveform.
+
+**Check the real page from a script.** With the backend running:
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+npm run build
+npm run verify:live
+```
+
+The harness opens the built renderer, clicks **Live Monitoring**, prints the
+visible live values and writes a screenshot to
+`%TEMP%\a5-live-page.png`. It exits with code 1 when the page shows an error or
+no data.
+
+## 7c. Quality-fault demo
+
+This shows what the pipeline does with bad simulated input. Use a fresh backend
+with the stream **off**, so a healthy reading does not replace the fault reading.
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
+$env:FISHFARM_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/Temp/finora_dev/dev.db"
+$env:FINORA_LIVE_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/FINORA/live_demo.db"
+$env:FINORA_LIVE_STREAM_ENABLED = "0"
+..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal:
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
+$env:FINORA_LIVE_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/FINORA/live_demo.db"
+..\..\.venv\Scripts\python.exe scripts\demo_live_quality_faults.py
+```
+
+Expected console output:
+
+```text
+- quality fault event: accepted (stored)
+- mislabelled physical event: rejected (demo events must set is_simulated=true; ...)
+```
+
+The script writes one simulated event with three faults:
+
+| Parameter | Fault | Result |
+| --- | --- | --- |
+| DO | source status `unreliable` | quality `unreliable`, no number shown |
+| pH | source status `missing` | quality `missing`, no number shown |
+| Temperature | unit `°F` instead of `°C` | quality `invalid`, value refused, not converted |
+
+The second event claims `is_simulated=false`. It is rejected as a whole and is
+not stored. On the Live Monitoring page the metric cards show the quality
+labels, and the stream card shows state `stopped` and freshness `stale`. No
+number, threshold or advice is invented for a bad reading.
+
+## 7d. Experimental forecast (Task 6)
+
+The Forecast page shows experimental DO, pH and temperature forecasts for the
+active demo pond. The method is a persistence baseline, selected on validation
+data only. The forecasts use the simulated demo stream as input. They are never
+shown as measured readings.
+
+Use the normal demo backend with the stream on (section 7b). Then in a second
+terminal:
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+npm run dev
+```
+
+Open **Forecast**. The page shows:
+
+- the banner `EXPERIMENTAL FORECAST — NOT A MEASUREMENT`;
+- the method, model version and horizon selector (12, 24 or 48 hours);
+- three cards, each labelled `Forecast value, not a measured reading`;
+- the forecast origin, target time and eligible input count.
+
+Quick API check with the backend running:
+
+```powershell
+Invoke-RestMethod "http://127.0.0.1:8000/api/v1/forecast/live?horizon_hours=12"
+```
+
+What happens with bad input:
+
+| Condition | API and page result |
+| --- | --- |
+| No stored demo readings | `status=unavailable`, reason `no_input_observations` |
+| Readings older than 30 minutes | `status=unavailable`, reason `input_stale` |
+| Only missing, unreliable or invalid readings | `status=unavailable`, reason `no_eligible_observations` |
+| Readings out of order | `status=unavailable`, reason `out_of_order_input` |
+| Horizon not 12, 24 or 48 | HTTP 400 |
+| Method other than persistence | HTTP 400 |
+
+An unavailable card shows the word `Unavailable` and the reason. It never shows a
+number.
+
+To check the page automatically with the built app:
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+npm run build
+npm run verify:forecast
+```
+
+The script prints the page facts and writes screenshots to `%TEMP%`.
+
+Evidence for this task is in `docs/audits/A6/`.
+
+## 7e. Live weather context (Task 7)
+
+The Weather page shows current weather and a short forecast from WeatherAPI.com.
+The request goes through the backend only. Weather is external context, not pond
+data.
+
+### Configure the API key
+
+The key is backend-only. Put it in `apps/api/.env` (ignored by Git):
+
+```text
+WEATHERAPI_API_KEY=your-key-here
+```
+
+or set it in the shell before you start the backend:
+
+```powershell
+$env:WEATHERAPI_API_KEY = "your-key-here"
+```
+
+Start uvicorn from `apps\api` so that `apps\api\.env` is loaded. Never commit
+the key and never put it in the desktop app.
+
+### Start the weather page
+
+Start the backend (section 3), then:
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+npm run dev
+```
+
+Open **Weather**. The banner shows one of these labels:
+
+- `LIVE WEATHER DATA` for provider data. A stale cached copy also says `STALE`.
+- `SIMULATED / DEMO WEATHER` when the key is missing or the provider fails.
+- `WEATHER DATA UNAVAILABLE` when the local backend does not answer.
+
+Quick API check with the backend running:
+
+```powershell
+Invoke-RestMethod "http://127.0.0.1:8000/api/v1/weather/current"
+```
+
+What happens with bad input and failures:
+
+| Condition | API and page result |
+| --- | --- |
+| No API key configured | HTTP 200, `data_mode=simulated_demo`, reason `provider_not_configured` |
+| Provider timeout or network error | HTTP 200, demo payload, reason `timeout` or `network_error` |
+| Provider quota reached (HTTP 429) | HTTP 200, demo payload, reason `rate_limited` |
+| Location not found | HTTP 200, demo payload, reason `invalid_location` |
+| Empty or too long `location` query | HTTP 400 |
+| Provider failed but a cache entry exists | Cached payload, `data_status=stale`, `cache.stale=true` |
+
+Optional environment overrides:
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `FINORA_WEATHER_LOCATION` | `Rajkot, Gujarat, India` | Default requested location |
+| `FINORA_WEATHER_CACHE_TTL_SECONDS` | `600` | Backend cache time. Allowed 60 to 3600 |
+| `FINORA_WEATHER_TIMEOUT_SECONDS` | `5` | Provider HTTP timeout. Allowed 1 to 15 |
+| `FINORA_WEATHER_FORECAST_DAYS` | `3` | Forecast days. Allowed 1 to 3 |
+
+To check the page automatically with the built app:
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+npm run build
+npm run verify:weather
+```
+
+The script prints the page facts and writes screenshots to `%TEMP%`.
+
+Weather never writes into the live pond database, the historical FWI archive,
+the A4 alert thresholds or the Task 6 forecast input.
+
+Evidence for this task is in `docs/audits/A7/`.
+
+## 7f. Historical replay controls (A5-MVP-02)
+
+Open **Historical Analytics** and load a verified pond. The panel has a replay
+section with these controls: enter replay, exit replay, play, pause, previous
+timestamp, next timestamp, a slider over distinct recorded timestamps, return to
+beginning and jump to end.
+
+Replay rules:
+
+- Replay starts outside the mode. Entering replay always starts paused at the
+  first recorded timestamp. Nothing plays on page load.
+- Playback steps through recorded source timestamps at a fixed cadence of 900 ms
+  per step. It is not a real-time clock and it changes no observation time.
+- The chart shows only records at or before the cursor. Later records do not
+affect the chart values, axis domain, marker count or notes.
+- Records with the same source timestamp form one step and are revealed together.
+  Every record stays a separate row in source order.
+- Latest-value cards are hidden during replay, because they cover the full
+  archive and would show later values. The panel says so.
+- Timestamps stay original source text. The clock label stays `IST (timezone
+  unverified)` and no timezone conversion is applied.
+- Replay uses a strict `YYYY-MM-DD HH:MM:SS` check. If a timestamp is malformed or
+  the source order is not chronological, replay is disabled with an explanation.
+  The source rows are never sorted, repaired or merged.
+- No historical weather is shown. The panel states that historical weather
+  context is unavailable. Current weather stays on the Weather page.
+
+Replay stays inside the existing read-only endpoint and client. It adds no new
+route, database table, dependency or contract field.
+
+To check the built app (backend on port 8000, one verified pond):
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+npm run build
+npm run verify:replay
+```
+
+The script opens replay, steps, seeks, plays, pauses and jumps to the end. It
+writes `%TEMP%\a5-replay-start.png`, `a5-replay-mid.png` and `a5-replay-end.png`.
+
+Evidence for this task is in `docs/audits/A5/`.
+
 ## 8. Folder structure
 
 ```text
@@ -188,6 +482,9 @@ tests/                  Reserved for cross-cutting test assets
   an explicit per-command `sqlalchemy.url` override. The migration guard applies the
   same canonical target validation.
 - Copy `apps\api\.env.example` to `apps\api\.env` only if local overrides are needed.
+- `WEATHERAPI_API_KEY` is backend-only and optional. Without it, the Weather page
+  shows a labelled demo fallback. The key is read from the environment or from
+  `apps\api\.env`; it is never sent to the desktop app or written to logs.
 - Frontend build-time overrides use `VITE_API_BASE_URL`; see
   `apps\desktop\.env.example`.
 - `.env` files are ignored by Git. Never commit secrets, tokens, or credentials.

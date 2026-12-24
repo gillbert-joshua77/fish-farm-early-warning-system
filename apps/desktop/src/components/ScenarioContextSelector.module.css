@@ -1,0 +1,182 @@
+.scenario {
+  border: 1px solid var(--color-border-2);
+  background: var(--color-surface);
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  max-width: 760px;
+}
+
+.scenario.hidden {
+  display: none;
+}
+
+.scenarioHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.scenarioKicker {
+  font-size: var(--text-xs);
+  letter-spacing: var(--text-xs-track);
+  text-transform: uppercase;
+  color: var(--color-fg-muted);
+}
+
+.scenarioTitle {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-emphasis);
+}
+
+.scenarioDescription {
+  margin: 0 0 1rem;
+  color: var(--color-fg-subtle);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-loose);
+}
+
+.scenarioLabel {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--text-xs-track);
+  color: var(--color-fg-muted);
+}
+
+.scenarioRow {
+  display: flex;
+  gap: 0.33rem;
+  flex-wrap: wrap;
+}
+
+.scenarioChip {
+  flex: 1 1 160px;
+  appearance: none;
+  border: 1px solid var(--color-border-1);
+  background: var(--color-surface-2);
+  color: var(--color-fg-emphasis);
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+  text-align: left;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.scenarioChip:hover {
+  border-color: var(--color-primary);
+}
+
+.scenarioChip:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.scenarioChip[aria-pressed="true"] {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-fg-emphasis);
+}
+
+.scenarioChip[aria-pressed="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  vertical-align: middle;
+}
+
+.scenarioCueWrap {
+  margin: 1rem 0 0.25rem;
+}
+
+.scenarioCue {
+  display: block;
+  color: var(--color-fg-emphasis);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-base);
+}
+
+.scenarioExplanation {
+  margin: 0.25rem 0 1rem;
+  color: var(--color-fg-subtle);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-loose);
+}
+
+.scenarioNote {
+  margin: 0 0 0.4rem;
+  color: var(--color-fg-muted);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-loose);
+}
+
+.scenarioBanner {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--color-border-1);
+  color: var(--color-banner-fg);
+  background: var(--color-banner-bg);
+  border: 1px solid var(--color-banner-border);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.9rem;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.01em;
+}
+
+.scenarioClearRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.scenarioClear {
+  appearance: none;
+  border: 1px solid var(--color-border-1);
+  background: var(--color-surface-2);
+  color: var(--color-fg-emphasis);
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.scenarioClear:hover {
+  background: var(--color-surface-3);
+  border-color: var(--color-fg-muted);
+}
+
+.scenarioClear:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.scenarioHint {
+  color: var(--color-fg-muted);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-loose);
+}
+
+.scenarioEmpty {
+  margin-top: 0.75rem;
+  color: var(--color-fg-subtle);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Hide the neutral empty state while a scenario is selected. */
+.scenario:has(.scenarioBanner) .scenarioEmpty {
+  display: none;
+}

@@ -1,0 +1,12 @@
+import React from 'react';
+import ReactDOMServer from 'react-dom/server';
+import { ScenarioContextSelector } from '../apps/desktop/src/components/ScenarioContextSelector';
+
+const scenarioLines = [];
+let capture = false;
+for (const line of require('fs').readFileSync('../apps/desktop/src/i18n/messages/gu.ts', 'utf8').split('\n')) {
+  if (line.includes('scenario.kicker')) capture = true;
+  if (capture) scenarioLines.push(line);
+  if (line.includes('scenario.cyclone.explanation')) { capture = false; break; }
+}
+console.log(scenarioLines.join('\n'));

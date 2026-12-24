@@ -1,0 +1,190 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.banner {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width-strong) solid var(--warning-border);
+  border-radius: var(--radius-md);
+  background: var(--warning-soft);
+  color: var(--warning-text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.pondId {
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background: var(--surface-inset, var(--surface-card));
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+}
+
+.metaItem {
+  min-width: 0;
+}
+
+.metaItem dt {
+  margin: 0 0 var(--space-1);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.metaItem dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.streamNote {
+  margin: var(--space-4) 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.metric {
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-subtle);
+}
+
+.metric[data-quality="missing"],
+.metric[data-quality="unreliable"],
+.metric[data-quality="invalid"] {
+  border-style: dashed;
+  border-color: var(--warning-border);
+}
+
+.metricLabel {
+  margin: 0 0 var(--space-2);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.metricValue {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.metricNumber {
+  font-family: var(--font-mono);
+}
+
+.metricUnit {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.metricState {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--warning-text);
+}
+
+.metricMeta {
+  margin: var(--space-2) 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.metricReason {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.caption {
+  padding-bottom: var(--space-2);
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-width) solid var(--border-subtle, var(--border-default));
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table thead th {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.table tbody th {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.table td[data-quality="missing"],
+.table td[data-quality="unreliable"],
+.table td[data-quality="invalid"] {
+  color: var(--warning-text);
+  font-style: italic;
+}
+
+.emptyHistory {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.safeNote {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}

@@ -1,0 +1,367 @@
+/**
+ * FINORA theme palettes.
+ *
+ * Every [data-theme] block defines the complete semantic token set used by
+ * the shell, Water Quality panel, Alert Summary panel and SVG chart.
+ * All text/background pairs meet WCAG AA contrast (see theme tests).
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --app-bg: #f2f6fa;
+  --surface-sidebar: #e8eff6;
+  --surface-primary: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-card: #ffffff;
+  --surface-input: #ffffff;
+  --surface-subtle: #f5f8fc;
+  --surface-inset: #f7fafc;
+
+  --border-default: #c7d5e3;
+  --border-control: #7890a6;
+  --border-strong: #6f8499;
+  --divider: #d8e3ee;
+
+  --text-primary: #102438;
+  --text-secondary: #3a5268;
+  --text-muted: #4f677d;
+
+  --accent: #0b6f8f;
+  --accent-hover: #08576f;
+  --accent-soft: #e0f2f7;
+  --accent-soft-hover: #c7e8f1;
+  --accent-border: #3f8fa8;
+  --accent-text: #07566f;
+  --accent-on-solid: #ffffff;
+  --focus-ring: #0b6f8f;
+
+  --success: #137a4b;
+  --success-soft: #e3f6ec;
+  --success-border: #509771;
+  --success-text: #0b5c37;
+
+  --warning: #9a6100;
+  --warning-soft: #fff4dd;
+  --warning-border: #a7833c;
+  --warning-text: #704400;
+
+  --danger: #b02a2a;
+  --danger-soft: #fdeaea;
+  --danger-border: #b67070;
+  --danger-text: #8c1d1d;
+
+  --info: #0b6f8f;
+  --info-soft: #e0f2f7;
+  --info-border: #4ba6c2;
+  --info-text: #07566f;
+
+  --qc-pass: #0b5c37;
+  --qc-no-flag: #704400;
+  --qc-warning: #8a4200;
+  --qc-fail: #8c1d1d;
+  --qc-unknown: #4f677d;
+
+  --chart-line: #0b6f8f;
+  --chart-grid: #7890a6;
+  --chart-axis: #6b88a2;
+  --chart-zero-lane: #9a6100;
+  --chart-point-stroke: #102438;
+  --chart-lane-label: #704400;
+
+  --brand-mark-bg: #0b6f8f;
+  --brand-mark-text: #ffffff;
+
+  --control-disabled-bg: #e8eff6;
+  --control-disabled-text: #3a5268;
+  --control-disabled-border: #c7d5e3;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --app-bg: #0b1220;
+  --surface-sidebar: #0e1728;
+  --surface-primary: #111d30;
+  --surface-elevated: #16243a;
+  --surface-card: #111d30;
+  --surface-input: #0c1626;
+  --surface-subtle: #142238;
+  --surface-inset: #0c1728;
+
+  --border-default: #2c415c;
+  --border-control: #5a6f88;
+  --border-strong: #4f698a;
+  --divider: #263952;
+
+  --text-primary: #edf4fc;
+  --text-secondary: #c2d3e6;
+  --text-muted: #9bb2ca;
+
+  --accent: #5cc8e8;
+  --accent-hover: #7cd6f0;
+  --accent-soft: #13344a;
+  --accent-soft-hover: #1a4764;
+  --accent-border: #3e85a5;
+  --accent-text: #a5e4f7;
+  --accent-on-solid: #072133;
+  --focus-ring: #7cd6f0;
+
+  --success: #4bd397;
+  --success-soft: #103429;
+  --success-border: #2b8a62;
+  --success-text: #84e8bc;
+
+  --warning: #f0c46c;
+  --warning-soft: #362a13;
+  --warning-border: #a68035;
+  --warning-text: #f7d999;
+
+  --danger: #ff8f8f;
+  --danger-soft: #3b1a1f;
+  --danger-border: #b34f57;
+  --danger-text: #ffb9b9;
+
+  --info: #6fc9e8;
+  --info-soft: #13344a;
+  --info-border: #347fa0;
+  --info-text: #a5e4f7;
+
+  --qc-pass: #7ef0b8;
+  --qc-no-flag: #f0cf7a;
+  --qc-warning: #ffb27a;
+  --qc-fail: #ff9d9d;
+  --qc-unknown: #9bb2ca;
+
+  --chart-line: #6fc9e8;
+  --chart-grid: #576b82;
+  --chart-axis: #6b88a8;
+  --chart-zero-lane: #f0cf7a;
+  --chart-point-stroke: #edf4fc;
+  --chart-lane-label: #f0cf7a;
+
+  --brand-mark-bg: #16729a;
+  --brand-mark-text: #f2fbff;
+
+  --control-disabled-bg: #18283d;
+  --control-disabled-text: #9bb2ca;
+  --control-disabled-border: #2c415c;
+}
+
+[data-theme="ocean"] {
+  color-scheme: dark;
+
+  --app-bg: #061a29;
+  --surface-sidebar: #082133;
+  --surface-primary: #0b2a3e;
+  --surface-elevated: #103449;
+  --surface-card: #0b2a3e;
+  --surface-input: #071f30;
+  --surface-subtle: #0e3146;
+  --surface-inset: #072335;
+
+  --border-default: #22516b;
+  --border-control: #587d91;
+  --border-strong: #3a7896;
+  --divider: #1c445b;
+
+  --text-primary: #e8f9fb;
+  --text-secondary: #b8dbe4;
+  --text-muted: #92bfcc;
+
+  --accent: #4fd1c5;
+  --accent-hover: #71e0d7;
+  --accent-soft: #0d3a40;
+  --accent-soft-hover: #125056;
+  --accent-border: #2d948c;
+  --accent-text: #8be8df;
+  --accent-on-solid: #04292b;
+  --focus-ring: #71e0d7;
+
+  --success: #50d9a3;
+  --success-soft: #0d3a34;
+  --success-border: #2b9674;
+  --success-text: #8ceac2;
+
+  --warning: #f3c86e;
+  --warning-soft: #3b3016;
+  --warning-border: #a6873c;
+  --warning-text: #f8dd9f;
+
+  --danger: #ff9a9a;
+  --danger-soft: #3d1f27;
+  --danger-border: #b35562;
+  --danger-text: #ffc1c1;
+
+  --info: #6fd8e0;
+  --info-soft: #0d3a40;
+  --info-border: #2d948c;
+  --info-text: #9de9ee;
+
+  --qc-pass: #7ef0bd;
+  --qc-no-flag: #f2d486;
+  --qc-warning: #ffb882;
+  --qc-fail: #ffa3a3;
+  --qc-unknown: #92bfcc;
+
+  --chart-line: #4fd1c5;
+  --chart-grid: #54788c;
+  --chart-axis: #639cb0;
+  --chart-zero-lane: #f2d486;
+  --chart-point-stroke: #e8f9fb;
+  --chart-lane-label: #f2d486;
+
+  --brand-mark-bg: #0b7a77;
+  --brand-mark-text: #f0fffd;
+
+  --control-disabled-bg: #13394d;
+  --control-disabled-text: #92bfcc;
+  --control-disabled-border: #22516b;
+}
+
+[data-theme="freshwater"] {
+  color-scheme: light;
+
+  --app-bg: #f1f7f2;
+  --surface-sidebar: #e4efe6;
+  --surface-primary: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-card: #ffffff;
+  --surface-input: #ffffff;
+  --surface-subtle: #f4faf5;
+  --surface-inset: #f6faf7;
+
+  --border-default: #c3d8c8;
+  --border-control: #7b8f83;
+  --border-strong: #728e79;
+  --divider: #d5e6d9;
+
+  --text-primary: #10291d;
+  --text-secondary: #355544;
+  --text-muted: #4b6d59;
+
+  --accent: #146b45;
+  --accent-hover: #0e5234;
+  --accent-soft: #e1f2e7;
+  --accent-soft-hover: #cbe8d5;
+  --accent-border: #46966c;
+  --accent-text: #0d5436;
+  --accent-on-solid: #ffffff;
+  --focus-ring: #146b45;
+
+  --success: #146b45;
+  --success-soft: #e1f2e7;
+  --success-border: #46966c;
+  --success-text: #0d5436;
+
+  --warning: #8c5700;
+  --warning-soft: #fff3db;
+  --warning-border: #ad853c;
+  --warning-text: #6e4300;
+
+  --danger: #ad2c2c;
+  --danger-soft: #fdeaea;
+  --danger-border: #bd7474;
+  --danger-text: #8a1f1f;
+
+  --info: #12687a;
+  --info-soft: #dff2f5;
+  --info-border: #4da0b0;
+  --info-text: #0b5261;
+
+  --qc-pass: #0d5436;
+  --qc-no-flag: #6e4300;
+  --qc-warning: #854100;
+  --qc-fail: #8a1f1f;
+  --qc-unknown: #4b6d59;
+
+  --chart-line: #146b45;
+  --chart-grid: #7b8f83;
+  --chart-axis: #6d937b;
+  --chart-zero-lane: #8c5700;
+  --chart-point-stroke: #10291d;
+  --chart-lane-label: #6e4300;
+
+  --brand-mark-bg: #146b45;
+  --brand-mark-text: #ffffff;
+
+  --control-disabled-bg: #e4efe6;
+  --control-disabled-text: #355544;
+  --control-disabled-border: #c3d8c8;
+}
+
+[data-theme="high-contrast"] {
+  color-scheme: dark;
+
+  --focus-ring-width: 3px;
+  --border-width: 2px;
+  --border-width-strong: 3px;
+
+  --app-bg: #000000;
+  --surface-sidebar: #000000;
+  --surface-primary: #000000;
+  --surface-elevated: #0a0a0a;
+  --surface-card: #000000;
+  --surface-input: #000000;
+  --surface-subtle: #101010;
+  --surface-inset: #000000;
+
+  --border-default: #ffffff;
+  --border-control: #ffffff;
+  --border-strong: #ffffff;
+  --divider: #ffffff;
+
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-muted: #f2f2f2;
+
+  --accent: #ffeb3b;
+  --accent-hover: #fff59d;
+  --accent-soft: #1a1a00;
+  --accent-soft-hover: #2b2b00;
+  --accent-border: #ffeb3b;
+  --accent-text: #ffeb3b;
+  --accent-on-solid: #000000;
+  --focus-ring: #ffeb3b;
+
+  --success: #00ff9c;
+  --success-soft: #002b1a;
+  --success-border: #00ff9c;
+  --success-text: #00ff9c;
+
+  --warning: #ffd54f;
+  --warning-soft: #2b2000;
+  --warning-border: #ffd54f;
+  --warning-text: #ffd54f;
+
+  --danger: #ff6b6b;
+  --danger-soft: #2b0000;
+  --danger-border: #ff6b6b;
+  --danger-text: #ff8f8f;
+
+  --info: #66e0ff;
+  --info-soft: #00222b;
+  --info-border: #66e0ff;
+  --info-text: #66e0ff;
+
+  --qc-pass: #00ff9c;
+  --qc-no-flag: #ffd54f;
+  --qc-warning: #ffad66;
+  --qc-fail: #ff8f8f;
+  --qc-unknown: #ffffff;
+
+  --chart-line: #ffeb3b;
+  --chart-grid: #ffffff;
+  --chart-axis: #ffffff;
+  --chart-zero-lane: #ffd54f;
+  --chart-point-stroke: #ffffff;
+  --chart-lane-label: #ffd54f;
+
+  --brand-mark-bg: #ffeb3b;
+  --brand-mark-text: #000000;
+
+  --control-disabled-bg: #1a1a1a;
+  --control-disabled-text: #f2f2f2;
+  --control-disabled-border: #ffffff;
+}

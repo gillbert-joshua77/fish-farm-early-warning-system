@@ -1,0 +1,119 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-width: 0;
+  border: var(--border-width) solid transparent;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.badge {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
+.inline {
+  padding: 0;
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+}
+
+.md {
+  font-size: 12px;
+}
+
+.sm {
+  font-size: 11px;
+}
+
+.marker {
+  flex: none;
+  font-size: 0.85em;
+  line-height: 1;
+}
+
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.normal {
+  border-color: var(--success-border);
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.warning {
+  border-color: var(--warning-border);
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.critical {
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.missing {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--qc-unknown);
+}
+
+.unreliable {
+  border-color: var(--warning-border);
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.unconfigured {
+  border-color: var(--warning-border);
+  background: var(--surface-subtle);
+  color: var(--warning-text);
+}
+
+.pass {
+  border-color: var(--success-border);
+  background: var(--success-soft);
+  color: var(--qc-pass);
+}
+
+.fail {
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
+  color: var(--qc-fail);
+}
+
+.noFlag {
+  border-color: var(--warning-border);
+  background: var(--warning-soft);
+  color: var(--qc-no-flag);
+}
+
+.unknown {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--qc-unknown);
+}
+
+.status.inline {
+  border-color: transparent;
+  background: transparent;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1.router import api_router
 from app.config import get_settings
 from app.db import check_database_connection, dispose_engine
+from app.live.stream import start_configured_demo_stream, stop_demo_stream
 from app.logging_config import configure_logging
 
 settings = get_settings()
@@ -21,8 +22,10 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         check_database_connection()
         logger.info("SQLite connection check passed.")
         logger.info("Starting %s v%s", settings.app_name, settings.app_version)
+        start_configured_demo_stream()
         yield
     finally:
+        stop_demo_stream()
         dispose_engine()
         logger.info("Application shutdown complete.")
 
