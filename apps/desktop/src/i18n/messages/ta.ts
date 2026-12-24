@@ -12,6 +12,7 @@
 import type { TranslationKey } from "./en";
 
 export const ta = {
+  "app.brandName": "FINORA",
   "app.brandKicker": "டிராக் A · லேப்டாப் A",
   "app.brandTitle": "மீன் வளர்ப்பு முன்னெச்சரிக்கை",
   "app.sidebarFooter":

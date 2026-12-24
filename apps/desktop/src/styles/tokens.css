@@ -30,6 +30,10 @@
   --shadow-card: 0 12px 32px rgba(2, 12, 24, 0.12);
   --shadow-subtle: 0 4px 14px rgba(2, 12, 24, 0.08);
 
+  --topbar-height: 56px;
+  --sidebar-width: 232px;
+  --sidebar-width-collapsed: 72px;
+
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
   --border-width: 1px;

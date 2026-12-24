@@ -1,4 +1,6 @@
-﻿import { useTranslation } from "../../i18n/useTranslation";
+﻿import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+
+import { useTranslation } from "../../i18n/useTranslation";
 import { NAV_ITEMS, type AppPageId } from "./navigation";
 import styles from "./AppSidebar.module.css";
 
@@ -19,18 +21,8 @@ export default function AppSidebar({
 
   return (
     <aside className={styles.sidebar} data-collapsed={collapsed ? "true" : "false"}>
-      <div className={styles.brandRow}>
-        <div className={styles.brand}>
-          <span className={styles.brandMark} aria-hidden="true">
-            ◈
-          </span>
-          {!collapsed && (
-            <div className={styles.brandText}>
-              <p className={styles.brandKicker}>{t("app.brandKicker")}</p>
-              <h1 className={styles.brandTitle}>{t("app.brandTitle")}</h1>
-            </div>
-          )}
-        </div>
+      <div className={styles.sidebarTop}>
+        {!collapsed && <span className={styles.sidebarHeading}>{t("nav.ariaLabel")}</span>}
         <button
           type="button"
           className={styles.collapseButton}
@@ -39,7 +31,11 @@ export default function AppSidebar({
           aria-expanded={!collapsed}
           data-testid="sidebar-toggle"
         >
-          <span aria-hidden="true">{collapsed ? "›" : "‹"}</span>
+          {collapsed ? (
+            <PanelLeftOpen size={18} strokeWidth={1.9} aria-hidden="true" />
+          ) : (
+            <PanelLeftClose size={18} strokeWidth={1.9} aria-hidden="true" />
+          )}
         </button>
       </div>
 
@@ -47,6 +43,7 @@ export default function AppSidebar({
         <ul className={styles.navList} id="app-primary-nav">
           {NAV_ITEMS.map((item) => {
             const active = item.id === activePage;
+            const Icon = item.icon;
             return (
               <li key={item.id} className={styles.navListItem}>
                 <button
@@ -57,14 +54,9 @@ export default function AppSidebar({
                   data-testid={`nav-${item.id}`}
                   title={collapsed ? t(item.labelKey) : undefined}
                 >
-                  <span className={styles.navIcon} aria-hidden="true">
-                    {item.icon}
-                  </span>
+                  <Icon className={styles.navIcon} size={19} strokeWidth={1.9} aria-hidden="true" />
                   {!collapsed && (
-                    <span className={styles.navText}>
-                      <span className={styles.navLabel}>{t(item.labelKey)}</span>
-                      <span className={styles.navNote}>{t(item.noteKey)}</span>
-                    </span>
+                    <span className={styles.navLabel}>{t(item.labelKey)}</span>
                   )}
                 </button>
               </li>
@@ -73,7 +65,7 @@ export default function AppSidebar({
         </ul>
       </nav>
 
-      {!collapsed && <p className={styles.sidebarFooter}>{t("app.sidebarFooter")}</p>}
+      {!collapsed && <p className={styles.sidebarFooter}>{t("footer.localOnly")}</p>}
     </aside>
   );
 }

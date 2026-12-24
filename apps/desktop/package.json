@@ -18,6 +18,7 @@
     "verify:replay": "electron scripts/verify-replay.cjs"
   },
   "dependencies": {
+    "lucide-react": "^0.500.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

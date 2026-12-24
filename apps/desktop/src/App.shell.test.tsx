@@ -56,25 +56,25 @@ function renderWithProviders(node: React.ReactNode) {
 describe("App shell navigation (Task 4)", () => {
   afterEach(() => { vi.unstubAllGlobals(); });
 
-  it("renders 7 working nav destinations with Historical Analytics as default active page", () => {
+  it("renders 6 working nav destinations with Overview as default active page", () => {
     vi.stubGlobal("window", { desktop: { versions: { electron: "0.0.0-test" } } });
     const { html } = renderApp();
-    const navIds = ["overview", "live", "historical", "forecast", "alerts", "weather", "settings"];
+    const navIds = ["overview", "live", "historical", "forecast", "weather", "settings"];
     for (const id of navIds) {
       expect(html).toContain(`data-testid="nav-${id}"`);
     }
-    // default active = historical
-    expect(html).toContain('data-testid="nav-historical"');
+    // default active = overview
+    expect(html).toContain('data-testid="nav-overview"');
     expect(html).toContain('aria-current="page"');
     const navBlock = html.slice(html.indexOf('data-testid="app-nav"'), html.indexOf('</nav>'));
     expect(navBlock).toContain('aria-current="page"');
-    expect(navBlock).toMatch(/data-testid="nav-historical"[^>]*aria-current="page"|aria-current="page"[^>]*data-testid="nav-historical"/);
-    expect(html).toContain('data-testid="page-historical"');
-    expect(html).toContain('data-testid="historical-series-card"');
-    expect(html).toContain('data-testid="historical-summary-card"');
+    expect(navBlock).toMatch(/data-testid="nav-overview"[^>]*aria-current="page"|aria-current="page"[^>]*data-testid="nav-overview"/);
+    expect(html).toContain('data-testid="page-overview"');
+    expect(html).toContain('data-testid="backend-health-status"');
+    expect(html).not.toContain('data-testid="phase-badge"');
   });
 
-  it("uses semantic nav landmark and button controls (no disabled placeholder divs)", () => {
+  it("uses semantic nav landmark and button controls with Lucide icons and no sub-tags", () => {
     vi.stubGlobal("window", { desktop: { versions: { electron: "0.0.0-test" } } });
     const { html } = renderApp();
     expect(html).toContain('<nav');
@@ -82,17 +82,22 @@ describe("App shell navigation (Task 4)", () => {
     expect(html).toContain('data-testid="app-nav"');
     // active is indicated via aria-current=page on a button
     expect(html).toContain('aria-current="page"');
-    // old placeholder phase notes should not be rendered in nav
+    expect(html).toContain('<svg');
+    // no developer text or sub-tag notes in the shell
+    expect(html).not.toContain("Track A");
+    expect(html).not.toContain("Phase A1");
     expect(html).not.toContain(">Phase A2<");
     expect(html).not.toContain(">Phase A5<");
+    expect(html).toContain("FINORA");
   });
 
-  it("keeps backend health as API/backend connectivity (not sensor/live freshness)", () => {
+  it("keeps backend health as a slim API/backend status dot (not sensor/live freshness)", () => {
     vi.stubGlobal("window", { desktop: { versions: { electron: "0.0.0-test" } } });
     const { html } = renderApp();
     expect(html).toContain("Backend connection");
-    expect(html).toContain("Local API");
-    expect(html).toContain('data-testid="backend-health-card"');
+    expect(html).toContain('data-testid="backend-health-status"');
+    expect(html).toContain('data-health-state="checking"');
+    expect(html).not.toContain('data-testid="backend-health-card"');
     expect(html).not.toContain("Sensor connected");
     expect(html).not.toContain("sensor health");
     expect(html).not.toContain("Live data freshness");

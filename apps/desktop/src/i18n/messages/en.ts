@@ -9,7 +9,8 @@
  * and Tamil translations of these keys are DRAFT — FLUENT REVIEW REQUIRED.
  */
 export const en = {
-  "app.brandKicker": "Track A · Laptop A",
+  "app.brandName": "FINORA",
+  "app.brandKicker": "FINORA",
   "app.brandTitle": "Fish Farm Early-Warning",
   "app.sidebarFooter":
     "Historical water-quality and alert preview data shown in this app is read-only historical replay, not live monitoring.",
