@@ -44,7 +44,11 @@ export function loadLanguagePreference(storage?: Storage | null): Locale {
       return DEFAULT_LOCALE;
     }
     const parsed: unknown = JSON.parse(raw);
-    return isLanguageSettings(parsed) ? parsed.language : DEFAULT_LOCALE;
+    if (!isLanguageSettings(parsed)) {
+      return DEFAULT_LOCALE;
+    }
+    // Normalise any previously saved non-English preference to English.
+    return DEFAULT_LOCALE;
   } catch {
     return DEFAULT_LOCALE;
   }

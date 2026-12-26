@@ -2,9 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 
 import {
   loadThemePreference,
-  saveThemePreference,
   SETTINGS_VERSION,
   THEME_SETTINGS_KEY,
+  type ThemePreference,
 } from "../lib/settings";
 import {
   applyThemeToDocument,
@@ -72,67 +72,66 @@ function createQuery(initialMatches: boolean): {
 }
 
 describe("theme state", () => {
-  it("resolves system mode from the OS preference and keeps explicit themes fixed", () => {
-    expect(resolveTheme("system", false)).toBe("light");
-    expect(resolveTheme("system", true)).toBe("dark");
+  it("resolves light and dark themes based on preference", () => {
+    expect(resolveTheme("light", false)).toBe("light");
     expect(resolveTheme("light", true)).toBe("light");
     expect(resolveTheme("dark", false)).toBe("dark");
-    expect(resolveTheme("ocean", true)).toBe("ocean");
-    expect(resolveTheme("freshwater", false)).toBe("freshwater");
-    expect(resolveTheme("high-contrast", true)).toBe("high-contrast");
+    expect(resolveTheme("dark", true)).toBe("dark");
   });
 
-  it("defaults to system and resolves from matchMedia on startup", () => {
+  it("defaults to dark and resolves from matchMedia on startup", () => {
     const storage = createMemoryStorage();
     const dark = createQuery(true);
     const initial = loadInitialThemeState(storage, dark.query);
     expect(initial).toEqual({
-      preference: "system",
+      preference: "dark",
       prefersDark: true,
       resolvedTheme: "dark",
     });
 
     const light = createQuery(false);
+    // Preference is now dark; resolvedTheme follows the stored preference.
     expect(loadInitialThemeState(storage, light.query).resolvedTheme).toBe(
-      "light",
+      "dark",
     );
   });
 
-  it("restores a persisted preference on startup", () => {
+  it("restores a persisted preference and normalises legacy values on startup", () => {
     const storage = createMemoryStorage();
-    saveThemePreference("freshwater", storage);
+    // Legacy theme "freshwater" stored as raw serialized value.
+    storage.setItem(THEME_SETTINGS_KEY, JSON.stringify({ version: SETTINGS_VERSION, theme: "freshwater" }));
     const query = createQuery(true);
     expect(loadInitialThemeState(storage, query.query)).toEqual({
-      preference: "freshwater",
+      preference: "light",
       prefersDark: true,
-      resolvedTheme: "freshwater",
+      resolvedTheme: "light",
     });
   });
 
-  it("switches themes, persists valid selections and ignores invalid ones", () => {
+  it("switches themes, persists valid selections and normalises legacy values", () => {
     const storage = createMemoryStorage();
-    const first = selectThemePreference("ocean", false, storage);
+    const first = selectThemePreference("light", false, storage);
     expect(first).toEqual({
-      preference: "ocean",
+      preference: "light",
       prefersDark: false,
-      resolvedTheme: "ocean",
+      resolvedTheme: "light",
     });
     expect(JSON.parse(storage.getItem(THEME_SETTINGS_KEY) ?? "{}")).toEqual({
       version: SETTINGS_VERSION,
-      theme: "ocean",
+      theme: "light",
     });
 
-    const backToSystem = selectThemePreference("system", true, storage);
-    expect(backToSystem.resolvedTheme).toBe("dark");
-    expect(loadThemePreference(storage)).toBe("system");
+    const backToDark = selectThemePreference("dark", true, storage);
+    expect(backToDark.resolvedTheme).toBe("dark");
+    expect(loadThemePreference(storage)).toBe("dark");
 
     const invalid = selectThemePreference(
-      "not-a-theme" as "light",
+      "neon" as unknown as ThemePreference,
       false,
       storage,
     );
-    expect(invalid.preference).toBe("system");
-    expect(loadThemePreference(storage)).toBe("system");
+    expect(invalid.preference).toBe("dark");
+    expect(loadThemePreference(storage)).toBe("dark");
   });
 
   it("listens for OS preference changes and unsubscribes cleanly", () => {
@@ -209,24 +208,23 @@ describe("theme state", () => {
       documentElement: { setAttribute },
     } as unknown as Document;
 
-    applyThemeToDocument("high-contrast", "high-contrast", documentTarget);
-    expect(setAttribute).toHaveBeenCalledWith("data-theme", "high-contrast");
+    applyThemeToDocument("dark", "dark", documentTarget);
+    expect(setAttribute).toHaveBeenCalledWith("data-theme", "dark");
     expect(setAttribute).toHaveBeenCalledWith(
       "data-theme-mode",
-      "high-contrast",
+      "dark",
     );
 
-    applyThemeToDocument("dark", "system", documentTarget);
-    expect(setAttribute).toHaveBeenCalledWith("data-theme", "dark");
-    expect(setAttribute).toHaveBeenCalledWith("data-theme-mode", "system");
+    applyThemeToDocument("light", "light", documentTarget);
+    expect(setAttribute).toHaveBeenCalledWith("data-theme", "light");
+    expect(setAttribute).toHaveBeenCalledWith("data-theme-mode", "light");
   });
 
   it("is safe when matchMedia, storage or document are unavailable", () => {
     expect(getSystemThemeQuery(null)).toBeNull();
     expect(getSystemThemeQuery(undefined)).toBeNull();
     expect(() => subscribeToSystemTheme(() => {})()).not.toThrow();
-    expect(() => applyThemeToDocument("light", "system", null)).not.toThrow();
-    expect(loadInitialThemeState(null, null).resolvedTheme).toBe("light");
+    expect(loadInitialThemeState(null, null).resolvedTheme).toBe("dark");
 
     const throwingStorage = {
       getItem: () => {
@@ -236,9 +234,7 @@ describe("theme state", () => {
         throw new Error("unavailable");
       },
     } as unknown as Storage;
-    expect(loadInitialThemeState(throwingStorage, null).preference).toBe(
-      "system",
-    );
-    expect(() => selectThemePreference("ocean", false, null)).not.toThrow();
+    expect(loadInitialThemeState(throwingStorage, null).preference).toBe("dark");
+    expect(() => selectThemePreference("light", false, null)).not.toThrow();
   });
 });

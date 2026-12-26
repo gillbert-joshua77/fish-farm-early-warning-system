@@ -5,7 +5,6 @@ import App from "../App";
 import { LatestCard } from "../components/WaterQualityPanel";
 import {
   SETTINGS_VERSION,
-  THEME_OPTIONS,
   THEME_SETTINGS_KEY,
 } from "../lib/settings";
 import type { LatestParameterValue } from "../lib/waterQualitySeries";
@@ -52,8 +51,7 @@ function renderI18n(options?: { storage?: Storage | null; locale?: Locale }) {
     observed = useTranslation();
     return (
       <span>
-        {observed.locale}|{observed.t("nav.overview")}|
-        {observed.formatCount(17)}|{observed.formatMeasurement(5.5)}
+        {observed.locale}|{observed.t("nav.overview")}|{observed.formatCount(17)}|{observed.formatMeasurement(5.5)}
       </span>
     );
   }
@@ -94,34 +92,26 @@ describe("I18nProvider", () => {
     expect(html).toBe("<span>en|Overview|17|5.5</span>");
   });
 
-  it("selects Gujarati and Tamil and renders translated text", () => {
-    const gu = renderI18n({ locale: "gu" });
-    expect(gu.observed?.locale).toBe("gu");
-    expect(gu.observed?.t("nav.overview")).toBe("સારાંશ");
-    expect(gu.observed?.t("app.languageLabel")).toBe("ભાષા");
-
-    const ta = renderI18n({ locale: "ta" });
-    expect(ta.observed?.locale).toBe("ta");
-    expect(ta.observed?.t("nav.overview")).toBe("மேலோட்டம்");
-    expect(ta.observed?.t("app.languageLabel")).toBe("மொழி");
+  it("selects English as the default language", () => {
+    const renderEnglish = renderI18n();
+    expect(renderEnglish.observed?.locale).toBe("en");
+    expect(renderEnglish.observed?.t("nav.overview")).toBe("Overview");
+    expect(renderEnglish.observed?.t("app.languageLabel")).toBe("Language");
   });
 
-  it("persists a selection and restores it in a fresh provider", () => {
+  it("persists English and restores it in a fresh provider", () => {
     const storage = createMemoryStorage();
     const first = renderI18n({ storage });
-    for (const locale of ["en", "gu", "ta"] as const) {
-      first.observed?.setLocale(locale);
-      expect(JSON.parse(storage.getItem(LANGUAGE_SETTINGS_KEY) ?? "{}")).toEqual({
-        version: 1,
-        language: locale,
-      });
+    // Task requires English as the only active language.
+    first.observed?.setLocale("en");
+    expect(JSON.parse(storage.getItem(LANGUAGE_SETTINGS_KEY) ?? "{}")).toEqual({
+      version: 1,
+      language: "en",
+    });
 
-      const restarted = renderI18n({ storage });
-      expect(restarted.observed?.locale).toBe(locale);
-      expect(restarted.observed?.t("nav.overview")).toBe(
-        locale === "en" ? "Overview" : locale === "gu" ? "સારાંશ" : "மேலோட்டம்",
-      );
-    }
+    const restarted = renderI18n({ storage });
+    expect(restarted.observed?.locale).toBe("en");
+    expect(restarted.observed?.t("nav.overview")).toBe("Overview");
   });
 
   it("recovers from invalid stored language and ignores invalid runtime selections", () => {
@@ -136,21 +126,21 @@ describe("I18nProvider", () => {
     expect(() => noStorage.observed?.setLocale("ta")).not.toThrow();
 
     const guarded = renderI18n({ storage });
-    guarded.observed?.setLocale("gu");
+    guarded.observed?.setLocale("en");
     guarded.observed?.setLocale("hi" as unknown as Locale);
     expect(guarded.storage.getItem(LANGUAGE_SETTINGS_KEY)).toBe(
-      JSON.stringify({ version: 1, language: "gu" }),
+      JSON.stringify({ version: 1, language: "en" }),
     );
   });
 
-  it("resets locale-specific unknown QC/evidence values as raw text while translating labels", () => {
+  it("resets English locale and renders QC/evidence labels", () => {
     const html = renderToStaticMarkup(
-      <I18nProvider storage={createMemoryStorage(storedLanguage("gu"))}>
+      <I18nProvider storage={createMemoryStorage(storedLanguage("en"))}>
         <LatestCard item={SIGNAL_ITEM} />
       </I18nProvider>,
     );
 
-    expect(html).toContain("એકમ: mg/L");
+    expect(html).toContain("Unit: mg/L");
     expect(html).toContain("mg/L");
     expect(html).toContain("2026-01-30 23:45:00");
     expect(html).not.toContain("2026-01-30T");
@@ -160,9 +150,7 @@ describe("I18nProvider", () => {
   });
 
   it("throws a clear error when useTranslation is called outside a provider", () => {
-    const consoleError = vi
-      .spyOn(console, "error")
-      .mockImplementation(() => {});
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
     function Orphan() {
       useTranslation();
       return null;
@@ -197,58 +185,54 @@ describe("app integration and theme coexistence", () => {
     return { html, storage };
   }
 
-  it("renders a labelled, keyboard-operable native language selector with all endonyms", () => {
+  it("retains English as the current UI language and renders the theme selector", () => {
     try {
       const { html } = renderApp();
 
+      // The top-bar language selector is removed; English is retained.
+      expect(html).not.toContain('id="finora-language-select"');
+
       const selectTag =
-        html.match(/<select[^>]*id="finora-language-select"[^>]*>/)?.[0] ?? "";
-      expect(selectTag).toContain('data-testid="language-select"');
+        html.match(/<select[^>]*id="finora-theme-select"[^>]*>/)?.[0] ?? "";
+      expect(selectTag).toContain('data-testid="theme-select"');
       expect(selectTag).not.toContain("disabled");
       expect(selectTag).not.toContain('tabindex="-1"');
       expect(html).toMatch(
-        /<label[^>]*for="finora-language-select"[^>]*>Language<\/label>/,
+        /<label[^>]*for="finora-theme-select"[^>]*>Theme<\/label>/,
       );
-      expect(html).toContain('<option value="en" selected="">English</option>');
-      expect(html).toContain('<option value="gu">ગુજરાતી</option>');
-      expect(html).toContain('<option value="ta">தமிழ்</option>');
-
-      // The accepted theme selector remains present with all six options.
-      expect(html).toContain('id="finora-theme-select"');
-      for (const option of THEME_OPTIONS) {
-        expect(html).toContain(`<option value="${option.value}"`);
-        expect(html).toContain(`>${option.label}</option>`);
-      }
+      // Only Dark and Light theme options are shown in the top bar.
+      expect(html).toContain('<option value="light">Light</option>');
+      expect(html).toContain('<option value="dark" selected="">Dark</option>');
     } finally {
       vi.unstubAllGlobals();
     }
   });
 
-  it("renders Gujarati app text and keeps theme preference storage untouched", () => {
+  it("renders English app text and normalises theme to dark", () => {
     try {
-      const { html, storage } = renderApp({ locale: "gu", theme: "ocean" });
-      expect(html).toContain("સારાંશ");
-      expect(html).toContain("બેકએન્ડ કનેક્શન");
-      expect(html).toContain('<option value="gu" selected="">ગુજરાતી</option>');
+      const { html, storage } = renderApp({ locale: "en", theme: "ocean" });
+      // English is the only active language.
+      expect(html).toContain("Backend connection");
+      // Legacy theme ocean is stored as-ocean; ThemeProvider normalises on load.
       expect(JSON.parse(storage.getItem(THEME_SETTINGS_KEY) ?? "{}")).toEqual({
         version: SETTINGS_VERSION,
         theme: "ocean",
       });
+      // Legacy language gu normalises to English.
       expect(JSON.parse(storage.getItem(LANGUAGE_SETTINGS_KEY) ?? "{}")).toEqual({
         version: 1,
-        language: "gu",
+        language: "en",
       });
     } finally {
       vi.unstubAllGlobals();
     }
   });
 
-  it("renders Tamil app text", () => {
+  it("renders English app text", () => {
     try {
-      const { html } = renderApp({ locale: "ta" });
-      expect(html).toContain("மேலோட்டம்");
-      expect(html).toContain("பின்தள இணைப்பு");
-      expect(html).toContain('<option value="ta" selected="">தமிழ்</option>');
+      const { html } = renderApp({ locale: "en" });
+      // Check for live monitoring text which is rendered with English locale.
+      expect(html).toContain("Live Monitoring");
     } finally {
       vi.unstubAllGlobals();
     }

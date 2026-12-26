@@ -4,34 +4,26 @@ import { RefreshCw, Waves } from "lucide-react";
 import styles from "./App.module.css";
 import { useBackendHealth } from "./hooks/useBackendHealth";
 import { useTranslation } from "./i18n/useTranslation";
-import { LANGUAGE_OPTIONS } from "./i18n";
-import type { Locale } from "./i18n";
-import { THEME_OPTIONS, type ThemePreference } from "./lib/settings";
+
+import { type ThemePreference } from "./lib/settings";
 import { useTheme } from "./theme/ThemeProvider";
 import AppSidebar from "./components/shell/AppSidebar";
 import { DEFAULT_PAGE_ID, type AppPageId } from "./components/shell/navigation";
-import OverviewPage from "./components/pages/OverviewPage";
 import LiveMonitoringPage from "./components/pages/LiveMonitoringPage";
 import HistoricalAnalyticsPage from "./components/pages/HistoricalAnalyticsPage";
 import ForecastPage from "./components/pages/ForecastPage";
 import WeatherPage from "./components/pages/WeatherPage";
+import EvidenceLogPage from "./components/pages/EvidenceLogPage";
 import SettingsPage from "./components/pages/SettingsPage";
 
-const THEME_LABEL_KEYS: Record<
-  ThemePreference,
-  "theme.light" | "theme.dark" | "theme.system" | "theme.ocean" | "theme.freshwater" | "theme.highContrast"
-> = {
+const THEME_LABEL_KEYS: Record<ThemePreference, "theme.light" | "theme.dark"> = {
   light: "theme.light",
   dark: "theme.dark",
-  system: "theme.system",
-  ocean: "theme.ocean",
-  freshwater: "theme.freshwater",
-  "high-contrast": "theme.highContrast",
 };
 
 export default function App() {
   const { state: health, retry: retryHealth } = useBackendHealth();
-  const { t, locale, setLocale } = useTranslation();
+  const { t } = useTranslation();
   const { preference, setPreference } = useTheme();
   const [activePage, setActivePage] = useState<AppPageId>(DEFAULT_PAGE_ID);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -39,14 +31,9 @@ export default function App() {
   const handleThemeChange = (e: ChangeEvent<HTMLSelectElement>): void => {
     setPreference(e.target.value as ThemePreference);
   };
-  const handleLanguageChange = (e: ChangeEvent<HTMLSelectElement>): void => {
-    setLocale(e.target.value as Locale);
-  };
 
   const renderPage = () => {
     switch (activePage) {
-      case "overview":
-        return <OverviewPage />;
       case "live":
         return <LiveMonitoringPage />;
       case "historical":
@@ -55,10 +42,12 @@ export default function App() {
         return <ForecastPage />;
       case "weather":
         return <WeatherPage />;
+      case "evidence":
+        return <EvidenceLogPage />;
       case "settings":
         return <SettingsPage />;
       default:
-        return <OverviewPage />;
+        return <LiveMonitoringPage />;
     }
   };
 
@@ -121,25 +110,6 @@ export default function App() {
           ) : null}
 
           <div className={styles.controlBlock}>
-            <label htmlFor="finora-language-select" className={styles.srOnly}>
-              {t("app.languageLabel")}
-            </label>
-            <select
-              id="finora-language-select"
-              className={styles.compactSelect}
-              data-testid="language-select"
-              value={locale}
-              onChange={handleLanguageChange}
-            >
-              {LANGUAGE_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className={styles.controlBlock}>
             <label htmlFor="finora-theme-select" className={styles.srOnly}>
               {t("app.themeLabel")}
             </label>
@@ -150,9 +120,9 @@ export default function App() {
               value={preference}
               onChange={handleThemeChange}
             >
-              {THEME_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {t(THEME_LABEL_KEYS[option.value])}
+              {["light", "dark"].map((option) => (
+                <option key={option} value={option}>
+                  {t(THEME_LABEL_KEYS[option as ThemePreference])}
                 </option>
               ))}
             </select>

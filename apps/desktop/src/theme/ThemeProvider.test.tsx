@@ -5,8 +5,6 @@ import App from "../App";
 import { I18nProvider } from "../i18n/I18nProvider";
 import {
   SETTINGS_VERSION,
-  THEME_OPTIONS,
-  THEME_PREFERENCES,
   THEME_SETTINGS_KEY,
   type ThemePreference,
 } from "../lib/settings";
@@ -64,16 +62,16 @@ afterEach(() => {
 });
 
 describe("ThemeProvider", () => {
-  it("defaults to system and resolves light when the OS prefers light", () => {
+  it("defaults to dark and resolves from matchMedia on startup", () => {
     const { html, observed } = renderThemeContext();
-    expect(html).toBe('<span data-mode="system">light</span>');
-    expect(observed?.preference).toBe("system");
-    expect(observed?.resolvedTheme).toBe("light");
+    expect(html).toBe('<span data-mode="dark">dark</span>');
+    expect(observed?.preference).toBe("dark");
+    expect(observed?.resolvedTheme).toBe("dark");
   });
 
-  it("resolves system to dark when the OS prefers dark", () => {
+  it("resolves dark to dark when the OS prefers dark", () => {
     const { html, observed } = renderThemeContext({ query: createQuery(true) });
-    expect(html).toBe('<span data-mode="system">dark</span>');
+    expect(html).toBe('<span data-mode="dark">dark</span>');
     expect(observed?.resolvedTheme).toBe("dark");
   });
 
@@ -88,8 +86,9 @@ describe("ThemeProvider", () => {
       storage,
       query: createQuery(true),
     });
-    expect(observed?.preference).toBe("ocean");
-    expect(observed?.resolvedTheme).toBe("ocean");
+    // Task: Legacy theme ocean normalises to dark.
+    expect(observed?.preference).toBe("dark");
+    expect(observed?.resolvedTheme).toBe("dark");
   });
 
   it("recovers from invalid stored settings and unavailable browser APIs", () => {
@@ -97,19 +96,19 @@ describe("ThemeProvider", () => {
       [THEME_SETTINGS_KEY]: JSON.stringify({ version: 999, theme: "invalid" }),
     });
     const invalid = renderThemeContext({ storage, query: null });
-    expect(invalid.observed?.preference).toBe("system");
-    expect(invalid.observed?.resolvedTheme).toBe("light");
+    expect(invalid.observed?.preference).toBe("dark");
+    expect(invalid.observed?.resolvedTheme).toBe("dark");
 
     const noApis = renderThemeContext({ storage: null, query: null });
-    expect(noApis.observed?.preference).toBe("system");
-    expect(noApis.observed?.resolvedTheme).toBe("light");
-    expect(() => noApis.observed?.setPreference("high-contrast")).not.toThrow();
+    expect(noApis.observed?.preference).toBe("dark");
+    expect(noApis.observed?.resolvedTheme).toBe("dark");
+    expect(() => noApis.observed?.setPreference("high-contrast" as unknown as ThemePreference)).not.toThrow();
   });
 
   it("persists theme switching through the context setter for every theme and restores it after a restart", () => {
     const storage = createMemoryStorage();
 
-    for (const theme of THEME_PREFERENCES) {
+    for (const theme of ["light", "dark"] as const) {
       const first = renderThemeContext({ storage });
       first.observed?.setPreference(theme);
       expect(JSON.parse(storage.getItem(THEME_SETTINGS_KEY) ?? "{}")).toEqual({
@@ -120,26 +119,24 @@ describe("ThemeProvider", () => {
       // A fresh provider simulates an application restart with the same storage.
       const restarted = renderThemeContext({ storage });
       expect(restarted.observed?.preference).toBe(theme);
-      expect(restarted.observed?.resolvedTheme).toBe(
-        theme === "system" ? "light" : theme,
-      );
+      expect(restarted.observed?.resolvedTheme).toBe(theme);
     }
   });
 
   it("ignores invalid theme values at runtime without overwriting the stored preference", () => {
     const storage = createMemoryStorage();
     const { observed } = renderThemeContext({ storage });
-    observed?.setPreference("ocean");
+    observed?.setPreference("light");
 
     observed?.setPreference("neon" as unknown as ThemePreference);
     expect(JSON.parse(storage.getItem(THEME_SETTINGS_KEY) ?? "{}")).toEqual({
       version: SETTINGS_VERSION,
-      theme: "ocean",
+      theme: "light",
     });
   });
 
   it("keeps an explicit theme when the OS preference is dark", () => {
-    for (const theme of ["light", "freshwater", "high-contrast"] as const) {
+    for (const theme of ["light", "dark"] as const) {
       const storage = createMemoryStorage();
       const first = renderThemeContext({ storage, query: createQuery(false) });
       first.observed?.setPreference(theme);
@@ -152,7 +149,7 @@ describe("ThemeProvider", () => {
     }
   });
 
-  it("renders a labelled, keyboard-operable native theme selector with all six options", () => {
+  it("renders a labelled, keyboard-operable native theme selector with light and dark options", () => {
     const storage = createMemoryStorage();
     vi.stubGlobal("window", {
       desktop: { versions: { electron: "0.0.0-test", chrome: "0.0.0-test" } },
@@ -171,15 +168,12 @@ describe("ThemeProvider", () => {
       expect(selectTag).toContain('data-testid="theme-select"');
       expect(selectTag).not.toContain("disabled");
       expect(selectTag).not.toContain('tabindex="-1"');
-      expect(html).toContain('<option value="system" selected="">System</option>');
       expect(html).toMatch(
         /<label[^>]*for="finora-theme-select"[^>]*>Theme<\/label>/,
       );
-
-      for (const option of THEME_OPTIONS) {
-        expect(html).toContain(`<option value="${option.value}"`);
-        expect(html).toContain(`>${option.label}</option>`);
-      }
+      // Only Dark and Light theme options are shown in the top bar.
+      expect(html).toContain('<option value="light">Light</option>');
+      expect(html).toContain('<option value="dark" selected="">Dark</option>');
     } finally {
       vi.unstubAllGlobals();
     }

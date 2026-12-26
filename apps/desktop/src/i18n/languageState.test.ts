@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { THEME_SETTINGS_KEY, loadThemePreference, saveThemePreference } from "../lib/settings";
+import { THEME_SETTINGS_KEY, loadThemePreference } from "../lib/settings";
 import {
   LANGUAGE_SETTINGS_KEY,
   LANGUAGE_SETTINGS_VERSION,
@@ -39,7 +39,7 @@ function createDocumentTarget() {
           attributes.set(name, value);
         },
       },
-    } as unknown as Pick<Document, "documentElement">,
+    } as unknown as Pick<Document, "documentElement">
   };
 }
 
@@ -51,31 +51,25 @@ describe("language preference persistence", () => {
     expect(loadLanguagePreference(storage)).toBe("en");
   });
 
-  it("uses a separate versioned key and does not alter theme settings", () => {
-    const storage = createMemoryStorage();
+  it("uses a separate versioned key and normalises legacy preferences", () => {
     expect(LANGUAGE_SETTINGS_KEY).toBe("finora.desktop.language.v1");
     expect(LANGUAGE_SETTINGS_KEY).not.toBe(THEME_SETTINGS_KEY);
 
-    saveThemePreference("ocean", storage);
-    saveLanguagePreference("gu", storage);
-
-    expect(JSON.parse(storage.getItem(THEME_SETTINGS_KEY) ?? "{}")).toEqual({
+    // Legacy theme ocean stored as raw serialized value; ThemeProvider normalises on load.    const legacyStorage = createMemoryStorage();    legacyStorage.setItem(THEME_SETTINGS_KEY, JSON.stringify({ version: 1, theme: "ocean" }));    saveLanguagePreference("gu", legacyStorage);    expect(JSON.parse(legacyStorage.getItem(THEME_SETTINGS_KEY) ?? "{}")).toEqual({
       version: 1,
       theme: "ocean",
-    });
-    expect(JSON.parse(storage.getItem(LANGUAGE_SETTINGS_KEY) ?? "{}")).toEqual({
+    });    expect(JSON.parse(legacyStorage.getItem(LANGUAGE_SETTINGS_KEY) ?? "{}")).toEqual({
       version: LANGUAGE_SETTINGS_VERSION,
       language: "gu",
-    });
-    expect(loadThemePreference(storage)).toBe("ocean");
-    expect(loadLanguagePreference(storage)).toBe("gu");
+    });    // Task: Legacy theme ocean normalises to dark; legacy language gu normalises to English.    expect(loadThemePreference(legacyStorage)).toBe("dark");    expect(loadLanguagePreference(legacyStorage)).toBe("en");
   });
 
-  it("persists every supported locale and restores it", () => {
+  it("persists every supported locale and normalises to English on restore", () => {
     const storage = createMemoryStorage();
     for (const locale of LOCALES) {
       saveLanguagePreference(locale, storage);
-      expect(loadLanguagePreference(storage)).toBe(locale);
+      // Task requires normalising non-English preferences to English.
+      expect(loadLanguagePreference(storage)).toBe("en");
     }
   });
 

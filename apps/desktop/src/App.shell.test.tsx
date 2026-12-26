@@ -14,6 +14,8 @@ import ForecastPage from "./components/pages/ForecastPage";
 import AlertsPage from "./components/pages/AlertsPage";
 import WeatherPage from "./components/pages/WeatherPage";
 import SettingsPage from "./components/pages/SettingsPage";
+import EvidenceLogPage from "./components/pages/EvidenceLogPage";
+import { EVIDENCE_DISCLAIMER } from "./lib/evidence";
 
 function createMemoryStorage(initial?: Record<string, string>): Storage {
   const data = new Map<string, string>(Object.entries(initial ?? {}));
@@ -56,20 +58,21 @@ function renderWithProviders(node: React.ReactNode) {
 describe("App shell navigation (Task 4)", () => {
   afterEach(() => { vi.unstubAllGlobals(); });
 
-  it("renders 6 working nav destinations with Overview as default active page", () => {
+  it("renders 6 working nav destinations with Live Monitoring as default active page", () => {
     vi.stubGlobal("window", { desktop: { versions: { electron: "0.0.0-test" } } });
     const { html } = renderApp();
-    const navIds = ["overview", "live", "historical", "forecast", "weather", "settings"];
+    const navIds = ["live", "historical", "forecast", "weather", "evidence", "settings"];
     for (const id of navIds) {
       expect(html).toContain(`data-testid="nav-${id}"`);
     }
-    // default active = overview
-    expect(html).toContain('data-testid="nav-overview"');
+    expect(html).not.toContain('data-testid="nav-overview"');
+    // default active = live
+    expect(html).toContain('data-testid="nav-live"');
     expect(html).toContain('aria-current="page"');
     const navBlock = html.slice(html.indexOf('data-testid="app-nav"'), html.indexOf('</nav>'));
     expect(navBlock).toContain('aria-current="page"');
-    expect(navBlock).toMatch(/data-testid="nav-overview"[^>]*aria-current="page"|aria-current="page"[^>]*data-testid="nav-overview"/);
-    expect(html).toContain('data-testid="page-overview"');
+    expect(navBlock).toMatch(/data-testid="nav-live"[^>]*aria-current="page"|aria-current="page"[^>]*data-testid="nav-live"/);
+    expect(html).toContain('data-testid="page-live"');
     expect(html).toContain('data-testid="backend-health-status"');
     expect(html).not.toContain('data-testid="phase-badge"');
   });
@@ -83,11 +86,14 @@ describe("App shell navigation (Task 4)", () => {
     // active is indicated via aria-current=page on a button
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('<svg');
-    // no developer text or sub-tag notes in the shell
-    expect(html).not.toContain("Track A");
-    expect(html).not.toContain("Phase A1");
-    expect(html).not.toContain(">Phase A2<");
-    expect(html).not.toContain(">Phase A5<");
+    // FINORA logo SVG is actually displayed in the sidebar
+    expect(html).toContain('data-testid="finora-logo"');
+    // no developer text or sub-tag notes in the shell (page content excluded)
+    const shellHtml = html.slice(0, html.indexOf('<main'));
+    expect(shellHtml).not.toContain("Track A");
+    expect(shellHtml).not.toContain("Phase A1");
+    expect(shellHtml).not.toContain(">Phase A2<");
+    expect(shellHtml).not.toContain(">Phase A5<");
     expect(html).toContain("FINORA");
   });
 
@@ -103,13 +109,21 @@ describe("App shell navigation (Task 4)", () => {
     expect(html).not.toContain("Live data freshness");
   });
 
-  it("renders truthful Overview page (no fabricated metrics)", () => {
+  it("renders truthful Overview page with separated simulated and historical sections", () => {
     const html = renderWithProviders(<OverviewPage />);
     expect(html).toContain('data-testid="page-overview"');
-    expect(html).toContain("Overview workspace not implemented yet");
-    expect(html).toContain("Historical Analytics is available");
-    expect(html).not.toContain("mg/L");
+    expect(html).toContain('data-testid="overview-live-section"');
+    expect(html).toContain('data-testid="overview-simulated-badge"');
+    expect(html).toContain("Simulated");
+    expect(html).toContain('data-testid="overview-historical-section"');
+    expect(html).toContain('data-testid="overview-historical-badge"');
+    expect(html).toContain("Historical");
+    expect(html).toContain("Read-only historical replay — not current pond status");
+    expect(html).toContain('data-testid="overview-historical-pond"');
+    expect(html).toContain("Historical date range");
     expect(html).not.toContain("Last sensor update");
+    expect(html).not.toContain("Active alerts: 0");
+    expect(html).not.toContain("Overview workspace not implemented yet");
   });
 
   it("renders Live Monitoring as a simulated demo stream request (no historical-as-live)", () => {
@@ -149,8 +163,31 @@ describe("App shell navigation (Task 4)", () => {
   it("renders Settings with existing language/theme controls", () => {
     const html = renderWithProviders(<SettingsPage />);
     expect(html).toContain('data-testid="page-settings"');
-    expect(html).toContain('data-testid="settings-language-select"');
+    // No language selector; only theme selector remains.
+    expect(html).not.toContain('data-testid="settings-language-select"');
     expect(html).toContain('data-testid="settings-theme-select"');
     expect(html).toContain("No account, cloud sync, or remote settings service is used by these controls.");
+  });
+
+  it("renders the Evidence Log area with the exact disclaimer and no automatic requests", () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const html = renderWithProviders(<EvidenceLogPage />);
+    expect(html).toContain('data-testid="page-evidence"');
+    expect(html).toContain('data-testid="evidence-pond-input"');
+    expect(html).toContain('data-testid="evidence-create-form"');
+    expect(html).toContain("Save record");
+    expect(html).toContain(EVIDENCE_DISCLAIMER);
+    expect(html).not.toContain('data-testid="evidence-feedback"');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("does not create evidence when an unrelated alerts page renders", () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const html = renderWithProviders(<AlertsPage />);
+    expect(html).toContain('data-testid="page-alerts"');
+    expect(html).not.toContain('data-testid="evidence-create-form"');
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
