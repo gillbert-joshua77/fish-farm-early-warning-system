@@ -1,9 +1,24 @@
-# Development guide — Phase A1 foundation
+# Development guide — Track A desktop application and API
 
-This guide covers the local Windows development workflow for the Track A desktop
-application and API. Phase A1 is an application foundation only: one health endpoint,
-a desktop shell, placeholders, and a SQLite connection check. It does not implement
-monitoring, forecasts, alerts, weather, replay, evidence, or ML features.
+This guide covers the local Windows development workflow, demo run-throughs, tests and
+packaging for the Track A desktop application and API on the `ui-redesign` branch.
+Track A has an Electron + React/TypeScript/Vite desktop application and a FastAPI
+backend. Working capabilities include the local simulated demo live stream, Historical
+Analytics with replay controls, an experimental forecast, live weather context and a
+local Evidence Log. Section 7 has the run guides for each area.
+
+This is a prototype, not a finished product or a release-ready build. Several limits
+apply throughout this guide:
+
+- The simulated demo stream is not a physical sensor. Its values are not pond
+  measurements. Real Sensor Mode and Scenario Simulation are not implemented.
+- Forecasts are experimental and are not validated production predictions.
+- Weather is external context, not pond data.
+- The application does not diagnose fish disease and does not predict fish mortality.
+- Live alerts and automated incident creation are not implemented. The historical
+  alert preview is read-only and covers recorded history only.
+- The desktop screens are working implementations and may differ from the approved
+  Stitch UI target.
 
 ## 1. Prerequisites
 
@@ -88,14 +103,21 @@ npm run dev
 This starts the Vite dev server on `http://127.0.0.1:5173` and then launches Electron.
 The window loads the React shell and calls the real FastAPI health endpoint.
 
-The Overview screen shows one of three states:
+The window opens on the default page, **Live Monitoring**. The sidebar opens six
+pages: **Live Monitoring** (default), **Historical Analytics**, **Forecast**,
+**Weather**, **Evidence log** and **Settings**. There is no Overview page in the
+sidebar on this branch.
+
+The top bar shows the backend connection status in one of three states:
 
 - **Checking backend connection…** — the request is in flight.
 - **Connected to backend** — the API returned a valid health response.
 - **Backend unavailable** — the request failed, timed out, or returned an invalid payload.
 
-Click **Check again** to retry. To verify the disconnected state, stop the backend
-terminal with `Ctrl+C`, then click **Check again**. The UI must not show connected.
+When the backend is unavailable, a **Check again** button retries the request. To
+verify the disconnected state, stop the backend terminal with `Ctrl+C`, then click
+**Check again**. The UI must not show connected. The top bar also holds the light/dark
+theme selector.
 
 ## 5. Stop everything
 
@@ -145,8 +167,8 @@ npm test
 npm run build
 ```
 
-The automated UI verification harness loads the built renderer and prints the visible
-health state plus a temporary screenshot path:
+The automated UI verification harness loads the built renderer, prints a status line
+and writes a screenshot to `%TEMP%\a1-health-state.png`:
 
 ```powershell
 cd "<project-root>\apps\desktop"
@@ -155,6 +177,11 @@ npm run verify:health
 
 Run it once with the backend running and once with the backend stopped. It uses the
 real `http://127.0.0.1:8000/api/v1/health` endpoint and never fakes a connection.
+
+Note: this harness reads the element with test id `health-status`. The current top bar
+uses the test id `backend-health-status`, so the harness prints
+`A1_VERIFY_STATUS=MISSING` until its selector is updated. Check the health state in
+the top bar of the running app window.
 
 ## 7a. Simulated live demo stream (Task 5)
 
@@ -547,10 +574,10 @@ health request fails, and the Live Monitoring page still shows its error
 state without inventing freshness. Old readings are never relabelled as
 fresh by the desktop runtime.
 
-Known limitation: the strict desktop parser in
-`src/lib/liveMonitoring.ts` does not yet accept the six stream status fields
-added in A7-MVP-02, so the Live Monitoring page currently reports an
-unexpected live response. Fixing that renderer parser is a separate task.
+The strict desktop parser in `src/lib/liveMonitoring.ts` accepts the six stream
+status fields added in A7-MVP-02 (`last_success_at`, `error_count`,
+`consecutive_failures`, `retry_count`, `retry_scheduled` and
+`retry_backoff_seconds`) and ignores unknown additive fields.
 
 Focused supervisor tests run from `apps\desktop`:
 
@@ -683,19 +710,22 @@ netstat -ano | findstr ":8000"
 ```text
 apps/
   api/                  FastAPI service and backend tests
-    app/
-      api/v1/           Versioned REST routes
-      schemas/          Pydantic response models
-      config.py         Local settings with no default database target
-      db.py             Canonical SQLite resolver, guarded runtime engine, connection check
-      main.py           FastAPI application, startup logging and engine disposal
-    tests/              Pytest health and database checks
+    app/                API routes, schemas, alerts, forecasting, live stream,
+                        weather, evidence, snapshot adapter, config and guarded
+                        database engine
+    alembic/            A2.2 schema migrations
+    packaging/          PyInstaller bundle entry point and spec
+    scripts/            Demo quality-fault script
+    tests/              Pytest suites with disposable isolated data
+    requirements*.txt   Runtime, development and packaging pins
   desktop/              Electron + React + TypeScript + Vite client
-    electron/           Main process and restricted preload bridge
-    src/                React renderer, health client, styles, unit test
-    scripts/            Local Electron health-state verification harness
+    electron/           Main process, restricted preload bridge, managed demo API runtime
+    src/                Renderer pages, components, API clients, i18n, theme, unit tests
+    scripts/            Local Electron verification harnesses
+    package.json        Desktop scripts, tests and electron-builder config
 docs/
-  architecture/         Proposed domain schema (not approved, not created)
+  architecture/         API handoff notes and non-authoritative schema drafts
+  audits/               Task audit and implementation reports
   development.md        This guide
 tests/                  Reserved for cross-cutting test assets
 ```
