@@ -1,9 +1,10 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 
-import { fetchWaterQualitySeries } from "../api/client";
+import { fetchDemoHistoryPonds, fetchWaterQualitySeries } from "../api/client";
 import { localizeKnownMessage, type TranslationKey } from "../i18n/types";
 import { useTranslation } from "../i18n/useTranslation";
 import { HISTORICAL_PONDS } from "../lib/historicalPonds";
+import type { DemoHistoryPond } from "../lib/liveMonitoring";
 import {
   IDLE_REPLAY_STATE,
   REPLAY_STEP_MS,
@@ -136,8 +137,15 @@ function qcClass(status: string): string {
   }
 }
 
-export function LatestCard({ item }: { item: LatestParameterValue }) {
+export function LatestCard({
+  item,
+  clock,
+}: {
+  item: LatestParameterValue;
+  clock?: string;
+}) {
   const { t, formatMeasurement } = useTranslation();
+  const clockText = clock ?? t("wq.clock.istUnverified");
   return (
     <article
       className={styles.latestCard}
@@ -194,7 +202,7 @@ export function LatestCard({ item }: { item: LatestParameterValue }) {
           </dd>
         </div>
         <div>
-          <dt>{t("wq.recordedAt")}</dt>
+          <dt>{t("wq.recordedAt", { clock: clockText })}</dt>
           <dd data-testid={`latest-timestamp-${item.parameter}`}>
             {item.timestamp ?? "—"}
           </dd>
@@ -684,6 +692,13 @@ export function WaterQualityResults({ data }: { data: WaterQualitySeriesResponse
   const { t, formatCount } = useTranslation();
   const chartId = useId();
 
+  // The isolated demo store records verified UTC instants. The pinned archive
+  // has no timezone offset. Only the clock wording changes; data is unchanged.
+  const isDemoHistory = data.timestamp_clock.timezone_status === "verified_utc";
+  const clockText = isDemoHistory
+    ? t("wq.clock.utcVerified")
+    : t("wq.clock.istUnverified");
+
   // Replay is read-only. The timeline is built once per loaded series and is
   // never sorted, deduplicated or repaired.
   const plan = useMemo(() => buildReplayPlan(data.records), [data.records]);
@@ -742,7 +757,7 @@ export function WaterQualityResults({ data }: { data: WaterQualitySeriesResponse
       data-replay-active={replayActive ? "true" : "false"}
     >
       <p className={styles.banner} data-testid="series-nonlive-banner">
-        {t("wq.results.banner")}
+        {isDemoHistory ? t("wq.results.demoBanner") : t("wq.results.banner")}
       </p>
 
       <p className={styles.meta}>
@@ -751,7 +766,8 @@ export function WaterQualityResults({ data }: { data: WaterQualitySeriesResponse
         <strong data-testid="series-record-count">
           {formatCount(data.record_count)}
         </strong>{" "}
-        · {t("wq.meta.verifiedPonds")} {formatCount(data.available_pond_count)}
+        · {isDemoHistory ? t("wq.meta.demoPonds") : t("wq.meta.verifiedPonds")}{" "}
+        {formatCount(data.available_pond_count)}
       </p>
 
       <ReplayControls
@@ -759,6 +775,7 @@ export function WaterQualityResults({ data }: { data: WaterQualitySeriesResponse
         state={replay}
         totalRecords={data.records.length}
         handlers={handlers}
+        clock={clockText}
       />
 
       {replayActive ? (
@@ -768,7 +785,7 @@ export function WaterQualityResults({ data }: { data: WaterQualitySeriesResponse
       ) : (
         <div className={styles.latestGrid} data-testid="latest-grid">
           {data.latest.map((item) => (
-            <LatestCard key={item.parameter} item={item} />
+            <LatestCard key={item.parameter} item={item} clock={clockText} />
           ))}
         </div>
       )}
@@ -879,13 +896,44 @@ export function SeriesStatus({
 export default function WaterQualityPanel() {
   const [pondId, setPondId] = useState("");
   const [status, setStatus] = useState<ViewState>({ phase: "empty" });
+  // Ponds that already have stored readings in the isolated demo store. It
+  // stays null outside explicit demo mode, so the archive list is unchanged.
+  const [demoPonds, setDemoPonds] = useState<DemoHistoryPond[] | null>(null);
   const requestIdRef = useRef(0);
   const controllerRef = useRef<AbortController | null>(null);
   const headingId = useId();
-  const { t } = useTranslation();
+  const { t, formatCount } = useTranslation();
 
   useEffect(() => {
+    const controller = new AbortController();
+
+    // The route exists only in explicit demo mode. Any other runtime keeps the
+    // existing archive pond list and makes no extra request result visible.
+    void fetchDemoHistoryPonds(controller.signal)
+      .then((response) => {
+        if (controller.signal.aborted || response === null) {
+          return;
+        }
+        const ponds =
+          response.ponds.length > 0
+            ? response.ponds
+            : [
+                {
+                  pond_id: response.configured_pond_id,
+                  record_count: 0,
+                  first_observed_at: "",
+                  last_observed_at: "",
+                },
+              ];
+        setDemoPonds(ponds);
+        setPondId(ponds[0].pond_id);
+      })
+      .catch(() => {
+        // Demo history is unavailable here. Keep the archive pond list.
+      });
+
     return () => {
+      controller.abort();
       controllerRef.current?.abort();
     };
   }, []);
@@ -950,11 +998,20 @@ export default function WaterQualityPanel() {
             onChange={(event) => setPondId(event.target.value)}
           >
             <option value="">{t("wq.selectPond")}</option>
-            {HISTORICAL_PONDS.map((pond) => (
-              <option key={pond.pondId} value={pond.pondId}>
-                {pond.label}
-              </option>
-            ))}
+            {demoPonds !== null
+              ? demoPonds.map((pond) => (
+                  <option key={pond.pond_id} value={pond.pond_id}>
+                    {t("wq.demoPondOption", {
+                      pond: pond.pond_id,
+                      records: formatCount(pond.record_count),
+                    })}
+                  </option>
+                ))
+              : HISTORICAL_PONDS.map((pond) => (
+                  <option key={pond.pondId} value={pond.pondId}>
+                    {pond.label}
+                  </option>
+                ))}
           </select>
         </div>
 

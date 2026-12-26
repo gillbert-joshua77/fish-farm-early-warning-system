@@ -232,6 +232,44 @@ describe("parseWaterQualitySeries", () => {
     expect(parseWaterQualitySeries({ ...payload, records })).toBeNull();
   });
 
+  it("accepts the verified UTC clock used by the isolated demo store", () => {
+    const payload = makePayload({
+      timestamp_clock: { label: "UTC", timezone_status: "verified_utc" },
+    });
+
+    const parsed = parseWaterQualitySeries(payload);
+
+    expect(parsed?.timestamp_clock).toEqual({
+      label: "UTC",
+      timezone_status: "verified_utc",
+    });
+    expect(parsed?.records.map((record) => record.timestamp)).toEqual([
+      "2026-01-30 23:30:00",
+      "2026-01-30 23:45:00",
+    ]);
+  });
+
+  it("rejects clock pairs outside the two supported descriptions", () => {
+    expect(
+      parseWaterQualitySeries({
+        ...makePayload(),
+        timestamp_clock: { label: "UTC", timezone_status: "unverified" },
+      }),
+    ).toBeNull();
+    expect(
+      parseWaterQualitySeries({
+        ...makePayload(),
+        timestamp_clock: { label: "IST", timezone_status: "verified_utc" },
+      }),
+    ).toBeNull();
+    expect(
+      parseWaterQualitySeries({
+        ...makePayload(),
+        timestamp_clock: { label: "CET", timezone_status: "verified_utc" },
+      }),
+    ).toBeNull();
+  });
+
   it("keeps the fixed parameter list stable", () => {
     expect(SERIES_PARAMETERS).toEqual([
       "dissolved_oxygen_mg_l",

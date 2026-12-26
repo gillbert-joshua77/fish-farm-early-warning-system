@@ -23,10 +23,16 @@ export interface SeriesSource {
   licence_note: string;
 }
 
-export interface TimestampClock {
-  label: "IST";
-  timezone_status: "unverified";
-}
+/**
+ * Source clock description.
+ *
+ * The pinned FWI archive has no timezone offset (`IST` / `unverified`). The
+ * isolated demo store records verified UTC instants (`UTC` / `verified_utc`).
+ * No other pair is accepted.
+ */
+export type TimestampClock =
+  | { label: "IST"; timezone_status: "unverified" }
+  | { label: "UTC"; timezone_status: "verified_utc" };
 
 export interface LatestTiedValue {
   value: number | null;
@@ -175,10 +181,13 @@ function parseClock(value: unknown): TimestampClock | null {
   if (!isRecord(value) || !hasExactKeys(value, CLOCK_KEYS)) {
     return null;
   }
-  if (value.label !== "IST" || value.timezone_status !== "unverified") {
-    return null;
+  if (value.label === "IST" && value.timezone_status === "unverified") {
+    return { label: "IST", timezone_status: "unverified" };
   }
-  return { label: "IST", timezone_status: "unverified" };
+  if (value.label === "UTC" && value.timezone_status === "verified_utc") {
+    return { label: "UTC", timezone_status: "verified_utc" };
+  }
+  return null;
 }
 
 function parseTiedValue(value: unknown): LatestTiedValue | null {

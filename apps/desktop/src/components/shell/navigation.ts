@@ -2,7 +2,7 @@
   Activity,
   ChartLine,
   CloudSun,
-  LayoutDashboard,
+  FileText,
   Settings,
   TrendingUp,
   type LucideIcon,
@@ -16,6 +16,7 @@ export type AppPageId =
   | "historical"
   | "forecast"
   | "weather"
+  | "evidence"
   | "settings";
 
 export interface NavItem {
@@ -25,12 +26,12 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { id: "overview", labelKey: "nav.overview", icon: LayoutDashboard },
   { id: "live", labelKey: "nav.liveMonitoring", icon: Activity },
   { id: "historical", labelKey: "nav.historicalAnalytics", icon: ChartLine },
   { id: "forecast", labelKey: "nav.forecast", icon: TrendingUp },
   { id: "weather", labelKey: "nav.weather", icon: CloudSun },
+  { id: "evidence", labelKey: "nav.evidenceLog", icon: FileText },
   { id: "settings", labelKey: "nav.settings", icon: Settings },
 ] as const;
 
-export const DEFAULT_PAGE_ID: AppPageId = "overview";
+export const DEFAULT_PAGE_ID: AppPageId = "live";

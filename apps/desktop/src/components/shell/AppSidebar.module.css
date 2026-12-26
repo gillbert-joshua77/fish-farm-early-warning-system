@@ -20,6 +20,12 @@
   padding: 0 6px;
 }
 
+.sidebarLogo {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+}
+
 .sidebarHeading {
   color: var(--text-muted);
   font-size: 11px;

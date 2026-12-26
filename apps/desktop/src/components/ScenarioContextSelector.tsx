@@ -18,6 +18,15 @@ export const scenarioOptions: Scenario[] = [
   "cyclone",
 ];
 
+export const scenarioEmoji: Record<Scenario, string> = {
+  heavyRain: "🌧️",
+  extremeHeat: "☀️",
+  cloudy: "☁️",
+  elNino: "🌊",
+  laNina: "🌱",
+  cyclone: "🌀",
+};
+
 export type Props = {
   selected: string | null;
   onScenarioChange: (value: string | null) => void;
@@ -49,22 +58,31 @@ export const ScenarioContextSelector = (props: Props) => {
         role="group"
         aria-labelledby="scenarioSelectorLabel"
       >
-        {scenarioOptions.map((option) => (
-          <button
-            key={option}
-            type="button"
-            className={styles.scenarioChip}
-            aria-pressed={selectedScenario === option}
-            aria-label={`Select scenario: ${t(`scenario.${option}.label`)}`}
-            onClick={() =>
-              props.onScenarioChange(
-                selectedScenario === option ? null : option
-              )
-            }
-          >
-            {t(`scenario.${option}.label`)}
-          </button>
-        ))}
+        {scenarioOptions.map((option) => {
+          const isSelected = selectedScenario === option;
+          const label = t(`scenario.${option}.label`);
+          return (
+            <button
+              key={option}
+              type="button"
+              className={styles.scenarioChip}
+              data-scenario={option}
+              aria-pressed={isSelected}
+              aria-label={`Select scenario: ${label}`}
+              onClick={() =>
+                props.onScenarioChange(isSelected ? null : option)
+              }
+            >
+              <span className={styles.scenarioEmoji} aria-hidden="true">
+                {scenarioEmoji[option]}
+              </span>
+              <span className={styles.scenarioChipLabel}>{label}</span>
+              <span className={styles.scenarioCheck} aria-hidden="true">
+                ✓
+              </span>
+            </button>
+          );
+        })}
       </div>
       <div className={styles.scenarioEmpty}>
         <p>{t("scenario.noSelection.title")}</p>

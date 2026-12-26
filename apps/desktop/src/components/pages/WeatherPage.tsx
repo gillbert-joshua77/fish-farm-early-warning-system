@@ -19,21 +19,13 @@ export default function WeatherPage() {
         </p>
       </header>
 
-      <section className={styles.weatherLive} aria-labelledby="liveHeading">
-        <h2 id="liveHeading">Current conditions</h2>
-        <WeatherView state={weather} />
-      </section>
+      <WeatherView state={weather} />
 
       <ScenarioContextSelector
         selected={scenario}
         onScenarioChange={setScenario}
         hide={historyMode}
       />
-
-      <section className={styles.weatherForecast} aria-labelledby="forecastHeading">
-        <h2 id="forecastHeading">3-day forecast</h2>
-        <WeatherView state={weather} />
-      </section>
 
       <section className={styles.weatherReplay} aria-labelledby="replayHeading">
         <h2 id="replayHeading">Weather replay</h2>

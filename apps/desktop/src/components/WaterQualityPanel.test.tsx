@@ -21,6 +21,7 @@ import WaterQualityPanel, {
 
 vi.mock("../api/client", () => ({
   fetchWaterQualitySeries: vi.fn(),
+  fetchDemoHistoryPonds: vi.fn(async () => null),
 }));
 
 const mockedFetch = vi.mocked(fetchWaterQualitySeries);

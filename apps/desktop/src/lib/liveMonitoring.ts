@@ -76,6 +76,12 @@ export interface LiveStreamStatus {
   stopped_at: string | null;
   last_error: string | null;
   last_error_at: string | null;
+  last_success_at?: string | null;
+  error_count?: number;
+  consecutive_failures?: number;
+  retry_count?: number;
+  retry_scheduled?: boolean;
+  retry_backoff_seconds?: number;
   accepted_count: number;
   duplicate_count: number;
   rejected_count: number;
@@ -178,6 +184,108 @@ const STREAM_KEYS: ReadonlySet<string> = new Set([
   "note",
 ]);
 
+/** One pond that already has stored readings in the isolated demo store. */
+export interface DemoHistoryPond {
+  pond_id: string;
+  record_count: number;
+  first_observed_at: string;
+  last_observed_at: string;
+}
+
+export interface DemoHistoryPondsResponse {
+  data_mode: typeof LIVE_DATA_MODE;
+  is_simulated: true;
+  source_label: typeof LIVE_SOURCE_LABEL;
+  ponds: DemoHistoryPond[];
+  configured_pond_id: string;
+  configured_pond_has_readings: boolean;
+}
+
+const DEMO_PONDS_KEYS: ReadonlySet<string> = new Set([
+  "data_mode",
+  "is_simulated",
+  "source_label",
+  "ponds",
+  "configured_pond_id",
+  "configured_pond_has_readings",
+]);
+
+const DEMO_POND_KEYS: ReadonlySet<string> = new Set([
+  "pond_id",
+  "record_count",
+  "first_observed_at",
+  "last_observed_at",
+]);
+
+function hasExactKeys(
+  value: Record<string, unknown>,
+  expected: ReadonlySet<string>,
+): boolean {
+  const keys = Object.keys(value);
+  return keys.length === expected.size && keys.every((key) => expected.has(key));
+}
+
+function parseDemoHistoryPond(value: unknown): DemoHistoryPond | null {
+  if (!isRecord(value) || !hasExactKeys(value, DEMO_POND_KEYS)) {
+    return null;
+  }
+  if (
+    !isText(value.pond_id) ||
+    !isCount(value.record_count) ||
+    !isText(value.first_observed_at) ||
+    !isText(value.last_observed_at)
+  ) {
+    return null;
+  }
+  return {
+    pond_id: value.pond_id,
+    record_count: value.record_count,
+    first_observed_at: value.first_observed_at,
+    last_observed_at: value.last_observed_at,
+  };
+}
+
+/**
+ * Return a validated demo-history pond list, or null for any payload that is
+ * not the isolated demo store contract. Simulated labels are mandatory, so
+ * demo records can never be presented as FWI archive data.
+ */
+export function parseDemoHistoryPonds(
+  value: unknown,
+): DemoHistoryPondsResponse | null {
+  if (!isRecord(value) || !hasExactKeys(value, DEMO_PONDS_KEYS)) {
+    return null;
+  }
+  if (
+    value.data_mode !== LIVE_DATA_MODE ||
+    value.is_simulated !== true ||
+    value.source_label !== LIVE_SOURCE_LABEL ||
+    !Array.isArray(value.ponds) ||
+    !isText(value.configured_pond_id) ||
+    typeof value.configured_pond_has_readings !== "boolean"
+  ) {
+    return null;
+  }
+
+  const ponds: DemoHistoryPond[] = [];
+  for (const item of value.ponds) {
+    const parsed = parseDemoHistoryPond(item);
+    if (parsed === null) {
+      return null;
+    }
+    ponds.push(parsed);
+  }
+
+  return {
+    data_mode: LIVE_DATA_MODE,
+    is_simulated: true,
+    source_label: LIVE_SOURCE_LABEL,
+    ponds,
+    configured_pond_id: value.configured_pond_id,
+    configured_pond_has_readings: value.configured_pond_has_readings,
+  };
+}
+
 const QUALITY_SET: ReadonlySet<string> = new Set<string>(LIVE_QUALITIES);
 const STREAM_STATE_SET: ReadonlySet<string> = new Set<string>(LIVE_STREAM_STATES);
 const FRESHNESS_SET: ReadonlySet<string> = new Set<string>(LIVE_FRESHNESS);
@@ -187,12 +295,53 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function hasExactKeys(
+function hasOwn(value: Record<string, unknown>, key: string): boolean {
+  return Object.prototype.hasOwnProperty.call(value, key);
+}
+
+/**
+ * Every required key must be present. Additional additive fields are ignored,
+ * so a newer backend response can add fields without breaking older clients.
+ */
+function hasRequiredKeys(
   value: Record<string, unknown>,
-  expected: ReadonlySet<string>,
+  required: ReadonlySet<string>,
 ): boolean {
-  const keys = Object.keys(value);
-  return keys.length === expected.size && keys.every((key) => expected.has(key));
+  for (const key of required) {
+    if (!hasOwn(value, key)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function hasValidDiagnostics(value: Record<string, unknown>): boolean {
+  if (hasOwn(value, "last_success_at") && !isTextOrNull(value.last_success_at)) {
+    return false;
+  }
+  if (hasOwn(value, "error_count") && !isCount(value.error_count)) {
+    return false;
+  }
+  if (
+    hasOwn(value, "consecutive_failures") &&
+    !isCount(value.consecutive_failures)
+  ) {
+    return false;
+  }
+  if (hasOwn(value, "retry_count") && !isCount(value.retry_count)) {
+    return false;
+  }
+  if (hasOwn(value, "retry_scheduled") && typeof value.retry_scheduled !== "boolean") {
+    return false;
+  }
+  if (
+    hasOwn(value, "retry_backoff_seconds") &&
+    (!isFiniteNumber(value.retry_backoff_seconds) ||
+      (value.retry_backoff_seconds as number) < 0)
+  ) {
+    return false;
+  }
+  return true;
 }
 
 function isText(value: unknown): value is string {
@@ -220,7 +369,7 @@ function isQuality(value: unknown): value is LiveQuality {
 }
 
 function parseReading(value: unknown): LiveReadingRecord | null {
-  if (!isRecord(value) || !hasExactKeys(value, READING_KEYS)) {
+  if (!isRecord(value) || !hasRequiredKeys(value, READING_KEYS)) {
     return null;
   }
   if (
@@ -251,7 +400,7 @@ function parseReading(value: unknown): LiveReadingRecord | null {
 }
 
 function parseParameterState(value: unknown): LiveParameterState | null {
-  if (!isRecord(value) || !hasExactKeys(value, PARAMETER_KEYS)) {
+  if (!isRecord(value) || !hasRequiredKeys(value, PARAMETER_KEYS)) {
     return null;
   }
   if (
@@ -272,7 +421,11 @@ function parseParameterState(value: unknown): LiveParameterState | null {
 }
 
 function parseStream(value: unknown): LiveStreamStatus | null {
-  if (!isRecord(value) || !hasExactKeys(value, STREAM_KEYS)) {
+  if (
+    !isRecord(value) ||
+    !hasRequiredKeys(value, STREAM_KEYS) ||
+    !hasValidDiagnostics(value)
+  ) {
     return null;
   }
   if (
@@ -304,7 +457,7 @@ function parseStream(value: unknown): LiveStreamStatus | null {
 }
 
 function parseSource(value: unknown): LiveSource | null {
-  if (!isRecord(value) || !hasExactKeys(value, SOURCE_KEYS)) {
+  if (!isRecord(value) || !hasRequiredKeys(value, SOURCE_KEYS)) {
     return null;
   }
   if (
@@ -320,7 +473,7 @@ function parseSource(value: unknown): LiveSource | null {
 
 /** Return a validated live response, or null for any non-conforming payload. */
 export function parseLiveReadings(value: unknown): LiveReadingsResponse | null {
-  if (!isRecord(value) || !hasExactKeys(value, TOP_KEYS)) {
+  if (!isRecord(value) || !hasRequiredKeys(value, TOP_KEYS)) {
     return null;
   }
   if (

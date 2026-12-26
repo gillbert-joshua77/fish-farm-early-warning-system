@@ -27,6 +27,12 @@ export interface ReplayControlsProps {
   state: ReplayState;
   totalRecords: number;
   handlers: ReplayHandlers;
+  /**
+   * Localized clock description for the readout labels. Defaults to the
+   * pinned archive wording, so the demo store can state its verified UTC
+   * clock without changing any other caller.
+   */
+  clock?: string;
 }
 
 /**
@@ -41,8 +47,10 @@ export function ReplayControls({
   state,
   totalRecords,
   handlers,
+  clock,
 }: ReplayControlsProps) {
   const { t, formatCount } = useTranslation();
+  const clockText = clock ?? t("wq.clock.istUnverified");
   const groupId = useId();
   const cursorId = `${groupId}-cursor`;
   const recordsId = `${groupId}-records`;
@@ -114,7 +122,7 @@ export function ReplayControls({
         <>
           <dl className={styles.readout}>
             <div>
-              <dt id={cursorId}>{t("wq.replay.cursorLabel")}</dt>
+              <dt id={cursorId}>{t("wq.replay.cursorLabel", { clock: clockText })}</dt>
               <dd data-testid="replay-cursor-timestamp">{step.timestamp}</dd>
             </div>
             <div>
@@ -156,7 +164,10 @@ export function ReplayControls({
               max={Math.max(stepTotal - 1, 0)}
               step={1}
               value={state.stepIndex}
-              aria-valuetext={t("wq.replay.sliderValue", { timestamp: step.timestamp })}
+              aria-valuetext={t("wq.replay.sliderValue", {
+                timestamp: step.timestamp,
+                clock: clockText,
+              })}
               disabled={stepTotal <= 1}
               onChange={(event) => handlers.onSeek(Number(event.target.value))}
             />
