@@ -10,6 +10,7 @@
 # Existing presentation material is preserved in place and excluded from Git.
 /Fish Farm Early Warning System - Tech Expo 2027 PPT/
 /Fish_Farm_Early_Warning_System_Tech_Expo_2027.pptx
+/FINORA_Presentation_Review/FINORA_Tech_Expo_2027_before_edit_backup.pptx
 
 # --- Secrets and local configuration --------------------------------------
 .env
@@ -99,6 +100,9 @@ datasets/
 /apps/desktop/pyi/
 /apps/api/build/
 /apps/api/dist/
+
+# --- Local temporary development artefacts --------------------------------
+/tmp/
 
 # --- Editor and OS temporary files ----------------------------------------
 .vscode/
