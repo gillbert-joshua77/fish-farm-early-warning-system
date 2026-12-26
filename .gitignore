@@ -95,6 +95,10 @@ datasets/
 # Build output directories are covered by the Node/frontend block above.
 # PyInstaller .spec files are authored configuration and are intentionally
 # not ignored.
+# A7-MVP-05 local packaging output (PyInstaller bundle and work directory).
+/apps/desktop/pyi/
+/apps/api/build/
+/apps/api/dist/
 
 # --- Editor and OS temporary files ----------------------------------------
 .vscode/

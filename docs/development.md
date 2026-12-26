@@ -51,13 +51,13 @@ Open a PowerShell terminal:
 ```powershell
 cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
 $env:FISHFARM_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/Temp/finora_dev/dev.db"
-..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload --workers 1
 ```
 
 The example points to a disposable local development file outside the repository. The
 runtime guard resolves the URL canonically, rejects protected/ambiguous/unsupported
 targets before engine creation, and revalidates the target before every connection.
-Leave this terminal running. The API binds only to `127.0.0.1`.
+Leave this terminal running. The API binds only to `127.0.0.1`. Use one worker for the evidence store. Do not add multiple workers or run a second API process against the same evidence directory.
 
 Verify the real endpoint from a second terminal:
 
@@ -190,7 +190,7 @@ $env:FISHFARM_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/Temp/finora_
 $env:FINORA_LIVE_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/FINORA/live_demo.db"
 $env:FINORA_LIVE_STREAM_ENABLED = "1"
 $env:FINORA_LIVE_STREAM_INTERVAL_SECONDS = "5"
-..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
 **Terminal 2 — check the stream from the command line.**
@@ -243,7 +243,7 @@ cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
 $env:FISHFARM_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/Temp/finora_dev/dev.db"
 $env:FINORA_LIVE_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/FINORA/live_demo.db"
 $env:FINORA_LIVE_STREAM_ENABLED = "0"
-..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
 In a second terminal:
@@ -449,6 +449,234 @@ The script opens replay, steps, seeks, plays, pauses and jumps to the end. It
 writes `%TEMP%\a5-replay-start.png`, `a5-replay-mid.png` and `a5-replay-end.png`.
 
 Evidence for this task is in `docs/audits/A5/`.
+
+## 7g. Safe demo-mode startup and stream recovery (A7-MVP-02)
+
+Set `FINORA_DEMO_MODE=1` to start the backend without the primary database
+check. Demo mode never connects to `apps/api/var/fishfarm.db` or any default
+database. It does not create a database, run migrations or seed data.
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
+$env:FINORA_DEMO_MODE = "1"
+$env:FINORA_LIVE_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/FINORA/live_demo.db"
+$env:FINORA_LIVE_STREAM_ENABLED = "1"
+..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+In demo mode:
+
+- The simulated live stream, the Evidence Log and the weather fallback stay
+  independent and work as before.
+- A route that needs the primary database returns HTTP 503 with the stable
+  detail `Primary database is unavailable or not configured for this runtime.`
+  when no safe database is configured. No path or secret is returned.
+- Normal mode is unchanged: without `FINORA_DEMO_MODE=1`, a missing or
+  protected `FISHFARM_DATABASE_URL` still stops startup.
+
+`GET /api/v1/health` now returns `mode` (`normal` or `demo`) and a `components`
+list. Each component has a `status` of `ready`, `degraded` or `unavailable` and
+an optional safe `detail`. Overall `status` is `ok` only when every requested
+component is ready; otherwise it is `degraded`. In demo mode the `database`
+component shows `unavailable` with detail `primary_database_not_used_in_demo_mode`
+and does not make overall health degraded. The desktop health client is unchanged
+and still accepts `status: "ok"`.
+
+The simulated demo stream now recovers from one unexpected ingestion error.
+It records the error in the stream status, waits with a capped backoff (1 s,
+doubling to a cap of 10 s), and retries. The backoff resets after a successful
+cycle. Shutdown stops a pending retry at once. The last stored reading and its
+timestamp do not change while the stream fails, so stale data stays stale.
+
+`GET /api/v1/live/stream-status` and the `stream` object in
+`GET /api/v1/live/readings` now also show `last_success_at`, `error_count`,
+`consecutive_failures`, `retry_count`, `retry_scheduled` and
+`retry_backoff_seconds`. A successful cycle clears `last_error` and
+`last_error_at` but keeps the counters.
+
+Use one worker only. Do not start a second stream against the same live
+backend.
+
+## 7h. Electron-managed demo API runtime (A7-MVP-03)
+
+The Electron main process can start and stop the local API for the operator.
+In development, `npm run dev` starts Vite and then Electron. Electron starts
+one Uvicorn worker on `http://127.0.0.1:8000` in explicit demo mode.
+
+The managed child process:
+
+- receives `FINORA_DEMO_MODE=1`, `FINORA_LIVE_STREAM_ENABLED=1`,
+  `FINORA_LIVE_STREAM_INTERVAL_SECONDS=5`, a dedicated disposable
+  `FINORA_EVIDENCE_DIR` and a dedicated `FINORA_LIVE_DATABASE_URL` under the
+  operating system temp directory (`finora-desktop-runtime`), outside the
+  repository;
+- receives no `FISHFARM_DATABASE_URL`, weather credentials or other parent
+  secrets; its environment is rebuilt from a short OS allowlist;
+- runs with the repository root as the working directory and
+  `PYTHONPATH=apps/api`. If a repository-root `.env` exists, the supervisor
+  refuses to start and reports `root_env_present`; it never reads the file;
+- binds only to `127.0.0.1` with `--workers 1`.
+
+Startup checks that port 8000 is free before it spawns anything. If another
+process already owns the port, it reports `port_in_use` and does not touch
+that process. Electron logs `managed API not ready (...)`, still opens the
+window, and the existing UI shows `Backend unavailable`.
+
+Readiness polls `GET /api/v1/health` with a bounded timeout (30 s) and
+backoff. The API is ready only when health reports `status: "ok"`,
+`mode: "demo"`, `database` unavailable with
+`primary_database_not_used_in_demo_mode`, and `live_stream` and
+`evidence_store` ready.
+
+Electron keeps the child handle and PID. Duplicate starts return the active
+start promise or report `alreadyRunning`. If the owned child exits after the
+API was ready, Electron restarts it with a short delay, up to three times in
+one app session, then reports `restart_limit_reached` and stops retrying.
+Initial startup failure is not retried automatically.
+
+On quit, Electron stops the API before exiting and waits a bounded period.
+On Windows the venv `python.exe` is a launcher for the real Uvicorn worker,
+so shutdown ends the owned process tree with `taskkill /PID <pid> /T /F`
+(only the tree rooted at the child spawned by this app). On other platforms
+it sends `SIGTERM` first and `SIGKILL` after the timeout. Shutdown is
+idempotent. The main process also kills the owned child in a `process` exit
+hook.
+
+The renderer is unchanged. It still treats the API as unavailable when a
+health request fails, and the Live Monitoring page still shows its error
+state without inventing freshness. Old readings are never relabelled as
+fresh by the desktop runtime.
+
+Known limitation: the strict desktop parser in
+`src/lib/liveMonitoring.ts` does not yet accept the six stream status fields
+added in A7-MVP-02, so the Live Monitoring page currently reports an
+unexpected live response. Fixing that renderer parser is a separate task.
+
+Focused supervisor tests run from `apps\desktop`:
+
+```powershell
+npx vitest run electron/apiRuntime.test.ts
+```
+
+## 7i. Standalone Windows packaging (A7-MVP-05)
+
+The desktop app can be packaged as a portable Windows x64 folder. The copy runs
+without the repository, without Vite, without a manual Uvicorn start, and
+without Python installed on the machine.
+
+Approved toolchain, pinned in `apps\api\requirements-packaging.txt` and
+`apps\desktop\package.json`:
+
+```text
+PyInstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+electron-builder@26.18.1
+```
+
+### Build the portable folder
+
+From `apps\desktop`, with a clean `git status` review first:
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+npm run package:app
+```
+
+That command runs the renderer and Electron build, freezes the backend, and
+builds the unpacked application. The steps are:
+
+1. `npm run build` — typecheck, compile `electron/` to `dist-electron/`, and
+   build the React renderer to `dist/`.
+2. `npm run package:backend` — PyInstaller one-folder bundle from
+   `apps\api\packaging\finora_backend.spec` into `apps\desktop\pyi\backend\`.
+3. `npx electron-builder --win --x64` — writes
+   `apps\desktop\release\win-unpacked\`.
+
+The backend bundle is copied to
+`release\win-unpacked\resources\backend\finora-backend\`. Build output folders
+(`pyi/`, `release/`) are ignored by Git and must not be committed.
+
+To rebuild only the backend bundle:
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+npm run package:backend
+```
+
+### Memory-limited hosts
+
+Electron-builder rewrites the 250 MB Electron executable to add version
+metadata and ASAR integrity. That step needs more than 500 MB of process
+memory. On a host with a low per-process memory limit, package with these
+overrides instead:
+
+```powershell
+cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+npx electron-builder --win --x64 -c.win.signAndEditExecutable=false -c.disableAsarIntegrity=true
+```
+
+With the overrides the bundle is functionally complete, but the executable
+keeps the Electron icon and version metadata, and the ASAR integrity record is
+absent. Use the normal command on a machine with enough memory.
+
+### Development and packaged runtime
+
+Development mode is unchanged. `npm run dev` starts Vite and Electron, and the
+supervisor launches `.venv\Scripts\python.exe -m uvicorn app.main:app` from the
+repository.
+
+Packaged mode launches the bundled backend executable directly:
+
+```text
+<app>\resources\backend\finora-backend\finora-backend.exe --host 127.0.0.1 --port 8000 --workers 1
+```
+
+There is no fallback to system Python. If the executable is missing, the
+supervisor reports `backend_executable_missing` and the window opens with the
+backend unavailable. `PYTHONPATH` is not set in packaged mode, the working
+directory is the app-owned runtime folder, and only a short OS environment
+allowlist plus the `FINORA_*` demo settings is passed to the child.
+
+Readiness, duplicate-start prevention, bounded restarts, port checks and owned
+tree shutdown are the same as section 7h.
+
+### Packaged data locations
+
+All writable state goes under the Electron user-data directory
+(`%APPDATA%\fish-farm-desktop` by default):
+
+| Data | Path |
+| --- | --- |
+| Live demo SQLite | `<userData>\runtime\live\live_demo.db` |
+| Evidence Log store | `<userData>\evidence-log` |
+| Backend log | `<userData>\logs\backend.log` |
+| Desktop log | `<userData>\logs\desktop.log` |
+
+Nothing is written into `resources`, the repository or a working directory. No
+`.env` file is packaged or read, and no `FISHFARM_DATABASE_URL`,
+`WEATHERAPI_API_KEY` or `VITE_*` value is passed to the child.
+
+### Verify a packaged copy
+
+```powershell
+$out = "$env:TEMP\finora-a7mvp05"
+Copy-Item "apps\desktop\release\win-unpacked" "$out\clean-app" -Recurse
+& "$out\clean-app\FINORA.exe"
+```
+
+Check that health reports demo mode with the primary database not used:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/api/v1/health
+```
+
+Then check the sidebar pages, close the window, and confirm that no
+`finora-backend.exe` process and no listener on port 8000 remain:
+
+```powershell
+get-process finora-backend -ErrorAction SilentlyContinue
+netstat -ano | findstr ":8000"
+```
 
 ## 8. Folder structure
 
