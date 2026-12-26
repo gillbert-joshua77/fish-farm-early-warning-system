@@ -1,3 +1,4 @@
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -5,6 +6,19 @@ from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 API_DIR = Path(__file__).resolve().parent.parent
+
+
+DEMO_MODE_ENV = "FINORA_DEMO_MODE"
+
+
+def demo_mode_enabled() -> bool:
+    """Return True only when the explicit demo runtime profile is opted in.
+
+    Demo mode is read from the process environment so it can be set per start
+    without changing the normal database settings path.
+    """
+    raw = (os.environ.get(DEMO_MODE_ENV) or "").strip().lower()
+    return raw in {"1", "true", "yes", "on"}
 
 
 class Settings(BaseSettings):

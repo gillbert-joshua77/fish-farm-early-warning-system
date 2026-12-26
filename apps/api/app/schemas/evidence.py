@@ -17,6 +17,7 @@ from app.evidence.validation import (
     normalise_pond_id,
     parse_aware_timestamp,
     timestamp_offset_label,
+    utc_iso,
     validate_display_filename,
     validate_media_type,
 )
@@ -78,6 +79,10 @@ IntegrityStatus = Literal[
     "not_checked",
 ]
 
+CANONICAL_POND_READING_PARAMETERS = frozenset(
+    {"dissolved_oxygen_mg_l", "ph", "temperature_c"}
+)
+
 
 def _require_aware(value: str, label: str) -> None:
     try:
@@ -129,25 +134,34 @@ class ContextReference(BaseModel):
                 )
             self.source_timezone = None
 
-        if self.data_mode == "unavailable":
-            if (
-                self.value is not None
-                or self.unit is not None
-                or self.quality_status is not None
-            ):
-                raise ValueError(
-                    "Unavailable context must not include a value, unit or quality status."
-                )
+        if self.data_mode == "unavailable" and (
+            self.value is not None
+            or self.unit is not None
+            or self.quality_status is not None
+        ):
+            raise ValueError(
+                "Unavailable context must not include a value, unit or quality status."
+            )
 
         if self.context_type == "pond_reading":
-            if not self.parameter or not self.unit or not self.quality_status:
+            if (
+                self.parameter is not None
+                and self.parameter not in CANONICAL_POND_READING_PARAMETERS
+            ):
                 raise ValueError(
-                    "Pond reading references require parameter, unit and quality_status."
+                    "Pond reading parameter must be one of: "
+                    f"{', '.join(sorted(CANONICAL_POND_READING_PARAMETERS))}."
                 )
-            if self.data_mode != "unavailable" and self.value is None:
-                raise ValueError(
-                    "Pond reading references require a value unless data_mode is 'unavailable'."
-                )
+            if self.data_mode != "unavailable":
+                if not self.parameter or not self.unit or not self.quality_status:
+                    raise ValueError(
+                        "Pond reading references require parameter, unit and quality_status."
+                    )
+                if self.value is None:
+                    raise ValueError(
+                        "Pond reading references require a value unless data_mode is "
+                        "'unavailable'."
+                    )
 
         if self.value is not None and not self.unit:
             raise ValueError("Context references with a value require a unit.")
@@ -197,6 +211,10 @@ class StoredRecord(BaseModel):
         if timestamp_offset_label(self.event_at) != self.event_timezone:
             raise ValueError("event_timezone does not match event_at.")
         _require_aware(self.event_at_utc, "event_at_utc")
+        if utc_iso(parse_aware_timestamp(self.event_at)) != utc_iso(
+            parse_aware_timestamp(self.event_at_utc)
+        ):
+            raise ValueError("event_at_utc does not match event_at.")
         _require_aware(self.recorded_at, "recorded_at")
         if timestamp_offset_label(self.recorded_at) != self.recorded_timezone:
             raise ValueError("recorded_timezone does not match recorded_at.")

@@ -76,6 +76,12 @@ class LiveStreamStatusResponse(BaseModel):
     stopped_at: str | None = None
     last_error: str | None = None
     last_error_at: str | None = None
+    last_success_at: str | None = None
+    error_count: int = 0
+    consecutive_failures: int = 0
+    retry_count: int = 0
+    retry_scheduled: bool = False
+    retry_backoff_seconds: float = 0.0
     accepted_count: int
     duplicate_count: int
     rejected_count: int
@@ -84,6 +90,29 @@ class LiveStreamStatusResponse(BaseModel):
     data_freshness: DataFreshness
     stale_after_seconds: float
     note: str = LIVE_STREAM_NOTE
+
+
+class DemoHistoryPond(BaseModel):
+    """One pond that already has stored readings in the isolated demo store."""
+
+    pond_id: str
+    record_count: int
+    first_observed_at: str
+    last_observed_at: str
+
+
+class DemoHistoryPondsResponse(BaseModel):
+    """Read-only list of demo-store ponds for historical analytics.
+
+    Served only in explicit demo mode. It never lists FWI archive ponds.
+    """
+
+    data_mode: Literal["simulated_demo_stream"] = LIVE_DATA_MODE
+    is_simulated: Literal[True] = True
+    source_label: Literal["SIMULATED DEMO SENSOR STREAM"] = LIVE_SOURCE_LABEL
+    ponds: list[DemoHistoryPond] = Field(default_factory=list)
+    configured_pond_id: str
+    configured_pond_has_readings: bool
 
 
 class LiveReadingsResponse(BaseModel):

@@ -13,6 +13,7 @@ linked to the original record.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import os
@@ -28,7 +29,9 @@ from pydantic import ValidationError
 from app.db import is_path_within
 from app.evidence.config import resolve_evidence_dir
 from app.evidence.errors import (
-    AttachmentTooLargeError,
+    EvidenceAttachmentIntegrityError,
+    EvidenceAttachmentNotFoundError,
+    EvidenceAttachmentUnavailableError,
     EvidenceConfigError,
     EvidenceRecordNotFoundError,
     EvidenceStoreCorruptedError,
@@ -43,6 +46,7 @@ from app.evidence.validation import (
     timestamp_offset_label,
     utc_iso,
     utc_now_iso,
+    validate_attachment_id,
     validate_display_filename,
     validate_evidence_id,
 )
@@ -407,9 +411,10 @@ def create_record(request: EvidenceRecordCreate) -> EvidenceRecordDetail:
         now = utc_now_iso()
         references = [
             ContextReference.model_validate(
-                {**reference.model_dump(), "reference_id": str(uuid4())}
-                if not reference.reference_id
-                else reference.model_dump()
+                {
+                    **reference.model_dump(),
+                    "reference_id": reference.reference_id or str(uuid4()),
+                }
             )
             for reference in request.context_references
         ]
@@ -506,13 +511,20 @@ def add_attachment(
         if not is_path_within(target, attachments_dir):
             raise EvidenceStoreError("Attachment storage path is unsafe.")
         try:
-            with target.open("xb") as handle:
-                handle.write(data)
-                handle.flush()
-                os.fsync(handle.fileno())
+            handle = target.open("xb")
         except FileExistsError as exc:
             raise EvidenceStoreError("Attachment storage name collision.") from exc
         except OSError as exc:
+            raise EvidenceStoreError("Attachment bytes could not be stored.") from exc
+        try:
+            with handle:
+                handle.write(data)
+                handle.flush()
+                os.fsync(handle.fileno())
+        except OSError as exc:
+            # Remove only the new unreferenced copy; never touch a source file.
+            with contextlib.suppress(OSError):
+                target.unlink(missing_ok=True)
             raise EvidenceStoreError("Attachment bytes could not be stored.") from exc
 
         stored = StoredAttachment(
@@ -533,10 +545,8 @@ def add_attachment(
             _append_event(root, EVENT_ATTACHMENT_ADDED, stored.model_dump(mode="json"))
         except Exception:
             # Remove only the new unreferenced copy; never touch a source file.
-            try:
+            with contextlib.suppress(OSError):
                 target.unlink(missing_ok=True)
-            except OSError:
-                pass
             raise
         state.attachments[evidence_id].append(stored)
         state.attachment_ids.add(attachment_id)
@@ -578,6 +588,43 @@ def declare_missing_attachment(
             file_available=False,
             integrity="declared_missing",
         )
+
+
+def read_attachment(evidence_id: str, attachment_id: str) -> tuple[StoredAttachment, bytes]:
+    """Return verified attachment metadata and exact bytes for one record."""
+    validate_evidence_id(evidence_id)
+    validate_attachment_id(attachment_id)
+    root = resolve_evidence_dir()
+    with _LOCK:
+        state = _load_state(root)
+        _get_record_or_404(state, evidence_id)
+        stored = next(
+            (
+                item
+                for item in state.attachments.get(evidence_id, [])
+                if item.attachment_id == attachment_id
+            ),
+            None,
+        )
+        if stored is None:
+            raise EvidenceAttachmentNotFoundError("Evidence attachment not found.")
+        if stored.status != "stored":
+            raise EvidenceAttachmentUnavailableError("Attachment is not available.")
+        attachments_dir = root / ATTACHMENTS_DIR
+        path = attachments_dir / (stored.storage_name or "")
+        if not stored.storage_name or not is_path_within(path, attachments_dir):
+            raise EvidenceAttachmentUnavailableError("Attachment is not available.")
+        try:
+            data = path.read_bytes()
+        except FileNotFoundError as exc:
+            raise EvidenceAttachmentUnavailableError(
+                "Attachment is not available."
+            ) from exc
+        except OSError as exc:
+            raise EvidenceStoreError("Attachment file could not be read.") from exc
+        if hashlib.sha256(data).hexdigest() != stored.sha256:
+            raise EvidenceAttachmentIntegrityError("Attachment integrity check failed.")
+        return stored, data
 
 
 def build_export(
@@ -626,6 +673,7 @@ __all__ = [
     "declare_missing_attachment",
     "get_record",
     "list_records",
+    "read_attachment",
 ]
 
 # Re-exported for callers that only import the store.

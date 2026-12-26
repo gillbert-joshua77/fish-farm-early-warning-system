@@ -35,11 +35,20 @@ class SeriesSource(BaseModel):
 
 
 class SeriesTimestampClock(BaseModel):
-    """The source clock label and its verification status."""
+    """The source clock label and its verification status.
+
+    ``unverified`` is the FWI archive case: the source timestamps carry no
+    offset. ``verified_utc`` is used only by the isolated demo store, whose
+    readings are recorded as UTC instants. The field, its values' vocabulary
+    and every other response field stay unchanged.
+    """
 
     label: str = Field(description="Clock label from the source header.")
-    timezone_status: Literal["unverified"] = Field(
-        description="Timezone offset is not present in the source timestamps."
+    timezone_status: Literal["unverified", "verified_utc"] = Field(
+        description=(
+            "Timezone offset is not present in the source timestamps, or the "
+            "demo store recorded verified UTC instants."
+        )
     )
 
 

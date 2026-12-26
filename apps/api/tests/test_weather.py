@@ -17,13 +17,21 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 from fastapi.testclient import TestClient
 
-from app.config import get_settings
 from app.live.config import LIVE_DB_ENV
 from app.live.db import dispose_live_engine, init_live_db
 from app.live.store import recent_readings
 from app.main import app
 from app.weather.cache import get_weather_cache, reset_weather_cache
-from app.weather.config import MAX_STALE_SECONDS, WeatherConfigError, normalise_location
+from app.weather.config import (
+    DEFAULT_CACHE_TTL_SECONDS,
+    DEFAULT_FORECAST_DAYS,
+    DEFAULT_TIMEOUT_SECONDS,
+    DEFAULT_WEATHER_LOCATION,
+    MAX_STALE_SECONDS,
+    WeatherConfig,
+    WeatherConfigError,
+    normalise_location,
+)
 from app.weather.provider import (
     WeatherProviderError,
     build_forecast_url,
@@ -109,34 +117,45 @@ def configure(
     ttl: float | None = None,
     timeout: float | None = None,
 ) -> None:
-    """Set the weather configuration and drop the cached settings object."""
-    if key is None:
-        monkeypatch.delenv("WEATHERAPI_API_KEY", raising=False)
-    else:
-        monkeypatch.setenv("WEATHERAPI_API_KEY", key)
-    if location is None:
-        monkeypatch.delenv("FINORA_WEATHER_LOCATION", raising=False)
-    else:
-        monkeypatch.setenv("FINORA_WEATHER_LOCATION", location)
-    if ttl is None:
-        monkeypatch.delenv("FINORA_WEATHER_CACHE_TTL_SECONDS", raising=False)
-    else:
-        monkeypatch.setenv("FINORA_WEATHER_CACHE_TTL_SECONDS", str(ttl))
-    if timeout is None:
-        monkeypatch.delenv("FINORA_WEATHER_TIMEOUT_SECONDS", raising=False)
-    else:
-        monkeypatch.setenv("FINORA_WEATHER_TIMEOUT_SECONDS", str(timeout))
-    monkeypatch.delenv("FINORA_WEATHER_FORECAST_DAYS", raising=False)
-    get_settings.cache_clear()
+    """Inject deterministic weather settings without reading local .env."""
+    resolved_key = key.strip() if isinstance(key, str) and key.strip() else None
+    config = WeatherConfig(
+        api_key=resolved_key,
+        location=location if location is not None else DEFAULT_WEATHER_LOCATION,
+        cache_ttl_seconds=ttl if ttl is not None else DEFAULT_CACHE_TTL_SECONDS,
+        timeout_seconds=timeout if timeout is not None else DEFAULT_TIMEOUT_SECONDS,
+        forecast_days=DEFAULT_FORECAST_DAYS,
+    )
+    monkeypatch.setattr("app.weather.service.get_weather_config", lambda: config)
 
 
 @pytest.fixture(autouse=True)
 def clean_weather_state(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     reset_weather_cache()
-    get_settings.cache_clear()
+
+    def block_live_transport(*args: Any, **kwargs: Any) -> Any:
+        raise AssertionError("Live weather transport must be mocked in tests.")
+
+    monkeypatch.setattr(
+        "app.weather.provider.urllib.request.urlopen", block_live_transport
+    )
     yield
     reset_weather_cache()
-    get_settings.cache_clear()
+
+
+def test_weather_config_is_injected_without_reading_local_settings(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    configure(monkeypatch, key=None)
+
+    def fail_settings_read() -> None:
+        raise AssertionError("local settings must not be read by weather tests")
+
+    monkeypatch.setattr("app.weather.config.get_settings", fail_settings_read)
+    response = get_weather(now=NOW)
+
+    assert response.data_mode == "simulated_demo"
+    assert response.fallback_reason == "provider_not_configured"
 
 
 def fake_provider(
@@ -288,9 +307,11 @@ def test_blank_api_key_is_treated_as_not_configured(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     configure(monkeypatch, key="   ")
+    requests = fake_provider(monkeypatch)
 
     response = get_weather(now=NOW)
 
+    assert requests == []
     assert response.provider_configured is False
     assert response.fallback_reason == "provider_not_configured"
 
@@ -553,13 +574,11 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClie
         f"sqlite:///{(tmp_path / 'weather_live.db').as_posix()}",
     )
     monkeypatch.delenv("FINORA_LIVE_STREAM_ENABLED", raising=False)
-    get_settings.cache_clear()
     dispose_live_engine()
     init_live_db()
     with TestClient(app) as test_client:
         yield test_client
     dispose_live_engine()
-    get_settings.cache_clear()
 
 
 def test_api_returns_live_weather_and_keeps_the_live_timeline_untouched(
@@ -591,9 +610,11 @@ def test_api_returns_labelled_demo_without_a_key(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     configure(monkeypatch, key=None)
+    requests = fake_provider(monkeypatch)
 
     response = client.get("/api/v1/weather/current")
 
+    assert requests == []
     assert response.status_code == 200
     payload = response.json()
     assert payload["data_mode"] == "simulated_demo"

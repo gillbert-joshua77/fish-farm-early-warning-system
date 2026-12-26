@@ -32,7 +32,12 @@ from app.alerts.models import (
     PARAMETER_LABELS,
     PARAMETER_UNITS,
 )
-from app.config import API_DIR
+from app.config import API_DIR, demo_mode_enabled
+from app.live.history import (
+    DEMO_STORE_UNAVAILABLE_DETAIL,
+    build_demo_series,
+    demo_history_available,
+)
 from app.models.qc_rules import (
     AGGREGATE_PRECEDENCE,
     QC_PASS,
@@ -278,6 +283,23 @@ def historical_series(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=INVALID_POND_DETAIL,
         )
+
+    # Explicit demo mode serves the readings already saved by the simulated
+    # demo stream in the isolated store. The pinned archive path and the
+    # primary database are not touched. Normal mode keeps the existing path.
+    if demo_mode_enabled():
+        if not demo_history_available():
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=DEMO_STORE_UNAVAILABLE_DETAIL,
+            )
+        demo_series = build_demo_series(pond_id.strip())
+        if demo_series is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=UNKNOWN_POND_DETAIL,
+            )
+        return demo_series
 
     try:
         bundle = get_verified_historical_pond_series(REPO_ROOT, pond_id)

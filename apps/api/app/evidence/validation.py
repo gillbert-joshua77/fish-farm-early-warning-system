@@ -7,6 +7,7 @@ import binascii
 import re
 from datetime import UTC, datetime
 from pathlib import PurePath
+from urllib.parse import quote
 
 from app.evidence.errors import AttachmentTooLargeError, AttachmentValidationError
 
@@ -87,6 +88,13 @@ def validate_evidence_id(value: str) -> str:
     return value
 
 
+def validate_attachment_id(value: str) -> str:
+    """Validate an attachment identifier (lowercase UUID string)."""
+    if not isinstance(value, str) or not EVIDENCE_ID_PATTERN.fullmatch(value):
+        raise ValueError("Invalid attachment identifier.")
+    return value
+
+
 def is_valid_sha256(value: str) -> bool:
     return isinstance(value, str) and bool(_SHA256_PATTERN.fullmatch(value))
 
@@ -128,6 +136,22 @@ def safe_storage_name(attachment_id: str, display_filename: str) -> str:
     suffix = PurePath(display_filename).suffix
     extension = suffix.lower() if SAFE_EXTENSION_PATTERN.fullmatch(suffix) else ""
     return f"{attachment_id}{extension}"
+
+
+def content_disposition_attachment(filename: str) -> str:
+    """Build an ASCII-safe attachment Content-Disposition for one filename."""
+    validate_display_filename(filename)
+    fallback_chars: list[str] = []
+    for character in filename:
+        if character.isascii() and (character.isalnum() or character in "._- ()"):
+            fallback_chars.append(character)
+        else:
+            fallback_chars.append("_")
+    fallback = "".join(fallback_chars).strip()
+    if not fallback or fallback in {".", ".."}:
+        fallback = "attachment"
+    encoded = quote(filename, safe="")
+    return f"attachment; filename=\"{fallback}\"; filename*=UTF-8''{encoded}"
 
 
 def decode_attachment_base64(content_base64: str, max_bytes: int) -> bytes:

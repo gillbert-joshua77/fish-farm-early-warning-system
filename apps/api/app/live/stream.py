@@ -23,6 +23,11 @@ from app.live.status import get_stream_status
 
 logger = logging.getLogger(__name__)
 
+# Bounded recovery for unexpected ingestion errors. The backoff starts small,
+# doubles up to the cap, and resets after a successful cycle.
+RETRY_INITIAL_BACKOFF_SECONDS = 1.0
+RETRY_MAX_BACKOFF_SECONDS = 10.0
+
 
 def _last_sequence(pond_id: str) -> int:
     """Return the highest demo sequence already stored for one pond."""
@@ -54,12 +59,18 @@ class DemoStreamRunner:
         source: str,
         source_mode: str,
         source_label: str,
+        retry_initial_backoff_seconds: float = RETRY_INITIAL_BACKOFF_SECONDS,
+        retry_max_backoff_seconds: float = RETRY_MAX_BACKOFF_SECONDS,
     ) -> None:
         self.pond_id = pond_id
         self.interval_seconds = interval_seconds
         self.source = source
         self.source_mode = source_mode
         self.source_label = source_label
+        self._retry_initial_backoff = max(0.01, retry_initial_backoff_seconds)
+        self._retry_max_backoff = max(
+            self._retry_initial_backoff, retry_max_backoff_seconds
+        )
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
         self._sequence = 0
@@ -114,6 +125,7 @@ class DemoStreamRunner:
         dispose_live_engine()
 
     def _run(self) -> None:
+        backoff = self._retry_initial_backoff
         while not self._stop.is_set():
             try:
                 self._sequence += 1
@@ -123,8 +135,18 @@ class DemoStreamRunner:
                     logger.warning("Demo event rejected: %s", outcome.reason)
             except Exception as exc:  # noqa: BLE001 - keep status truthful
                 logger.warning("Demo stream ingestion error: %s", exc)
-                get_stream_status().mark_error(str(exc), utc_now_iso())
-                break
+                delay = backoff
+                backoff = min(backoff * 2.0, self._retry_max_backoff)
+                status = get_stream_status()
+                status.mark_error(str(exc), utc_now_iso())
+                status.mark_retry(delay)
+                # Wait with the stop event so shutdown stops retries promptly.
+                if self._stop.wait(delay):
+                    break
+                continue
+            # A non-exception cycle clears the current error and resets backoff.
+            get_stream_status().mark_success(utc_now_iso())
+            backoff = self._retry_initial_backoff
             if self._stop.wait(self.interval_seconds):
                 break
 

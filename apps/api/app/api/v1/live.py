@@ -11,6 +11,7 @@ from datetime import UTC, datetime
 
 from fastapi import APIRouter, HTTPException, Query, status
 
+from app.config import demo_mode_enabled
 from app.live.config import (
     DEFAULT_LIVE_SOURCE,
     DEFAULT_LIVE_SOURCE_LABEL,
@@ -20,11 +21,13 @@ from app.live.config import (
 )
 from app.live.contracts import parse_iso8601_utc
 from app.live.db import get_live_db_status
+from app.live.history import list_demo_ponds
 from app.live.models import LivePondReading
 from app.live.status import get_stream_status
 from app.live.store import count_readings, last_ingested_at, latest_reading, recent_readings
 from app.schemas.live import (
     LIVE_DATA_MODE,
+    DemoHistoryPondsResponse,
     LiveParameterState,
     LiveReadingRecord,
     LiveReadingsResponse,
@@ -114,6 +117,12 @@ def _stream_status(pond_id: str) -> LiveStreamStatusResponse:
         stopped_at=snapshot.stopped_at,
         last_error=snapshot.last_error,
         last_error_at=snapshot.last_error_at,
+        last_success_at=snapshot.last_success_at,
+        error_count=snapshot.error_count,
+        consecutive_failures=snapshot.consecutive_failures,
+        retry_count=snapshot.retry_count,
+        retry_scheduled=snapshot.retry_scheduled,
+        retry_backoff_seconds=snapshot.retry_backoff_seconds,
         accepted_count=snapshot.accepted_count,
         duplicate_count=snapshot.duplicate_count,
         rejected_count=snapshot.rejected_count,
@@ -136,6 +145,22 @@ def _parameter_state(row: LivePondReading, parameter: str) -> LiveParameterState
         reason=getattr(row, reason_column),
         observed_at=row.observed_at,
     )
+
+
+@router.get(
+    "/live/demo-history/ponds",
+    response_model=DemoHistoryPondsResponse,
+    summary="List demo-store ponds that already have stored readings.",
+)
+def demo_history_ponds() -> DemoHistoryPondsResponse:
+    """Read-only pond list for historical analytics in explicit demo mode."""
+    if not demo_mode_enabled():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Demo history is not available in this runtime.",
+        )
+    _require_live_db()
+    return list_demo_ponds()
 
 
 @router.get(

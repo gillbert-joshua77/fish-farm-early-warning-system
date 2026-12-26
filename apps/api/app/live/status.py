@@ -25,6 +25,12 @@ class StreamStatusSnapshot:
     stopped_at: str | None
     last_error: str | None
     last_error_at: str | None
+    last_success_at: str | None
+    error_count: int
+    consecutive_failures: int
+    retry_count: int
+    retry_scheduled: bool
+    retry_backoff_seconds: float
     accepted_count: int
     duplicate_count: int
     rejected_count: int
@@ -45,6 +51,12 @@ class StreamStatus:
         self.stopped_at: str | None = None
         self.last_error: str | None = None
         self.last_error_at: str | None = None
+        self.last_success_at: str | None = None
+        self.error_count = 0
+        self.consecutive_failures = 0
+        self.retry_count = 0
+        self.retry_scheduled = False
+        self.retry_backoff_seconds = 0.0
         self.accepted_count = 0
         self.duplicate_count = 0
         self.rejected_count = 0
@@ -76,6 +88,23 @@ class StreamStatus:
             self.stopped_at = None
             self.last_error = None
             self.last_error_at = None
+            self.consecutive_failures = 0
+            self.retry_scheduled = False
+            self.retry_backoff_seconds = 0.0
+
+    def mark_success(self, at: str) -> None:
+        """Record a successful cycle and clear the current error.
+
+        Error counters and retry counters are kept as history.
+        """
+        with self._lock:
+            self.state = "running"
+            self.last_error = None
+            self.last_error_at = None
+            self.last_success_at = at
+            self.consecutive_failures = 0
+            self.retry_scheduled = False
+            self.retry_backoff_seconds = 0.0
 
     def mark_stopped(self, stopped_at: str) -> None:
         with self._lock:
@@ -88,6 +117,17 @@ class StreamStatus:
             self.state = "error"
             self.last_error = message
             self.last_error_at = at
+            self.error_count += 1
+            self.consecutive_failures += 1
+            self.retry_scheduled = False
+            self.retry_backoff_seconds = 0.0
+
+    def mark_retry(self, delay_seconds: float) -> None:
+        """Record that the worker will retry after the given backoff."""
+        with self._lock:
+            self.retry_scheduled = True
+            self.retry_backoff_seconds = delay_seconds
+            self.retry_count += 1
 
     def record(self, outcome: str) -> None:
         with self._lock:
@@ -111,6 +151,12 @@ class StreamStatus:
                 stopped_at=self.stopped_at,
                 last_error=self.last_error,
                 last_error_at=self.last_error_at,
+                last_success_at=self.last_success_at,
+                error_count=self.error_count,
+                consecutive_failures=self.consecutive_failures,
+                retry_count=self.retry_count,
+                retry_scheduled=self.retry_scheduled,
+                retry_backoff_seconds=self.retry_backoff_seconds,
                 accepted_count=self.accepted_count,
                 duplicate_count=self.duplicate_count,
                 rejected_count=self.rejected_count,
@@ -128,6 +174,12 @@ class StreamStatus:
             self.stopped_at = None
             self.last_error = None
             self.last_error_at = None
+            self.last_success_at = None
+            self.error_count = 0
+            self.consecutive_failures = 0
+            self.retry_count = 0
+            self.retry_scheduled = False
+            self.retry_backoff_seconds = 0.0
             self.accepted_count = 0
             self.duplicate_count = 0
             self.rejected_count = 0

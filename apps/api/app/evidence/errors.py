@@ -23,6 +23,18 @@ class EvidenceRecordNotFoundError(LookupError):
     """Raised when a requested evidence record does not exist."""
 
 
+class EvidenceAttachmentNotFoundError(LookupError):
+    """Raised when an attachment does not belong to the requested record."""
+
+
+class EvidenceAttachmentUnavailableError(LookupError):
+    """Raised when an attachment file is declared missing or absent on disk."""
+
+
+class EvidenceAttachmentIntegrityError(RuntimeError):
+    """Raised when an attachment file hash does not match stored metadata."""
+
+
 class AttachmentValidationError(ValueError):
     """Raised when an attachment request is invalid or unsafe."""
 
