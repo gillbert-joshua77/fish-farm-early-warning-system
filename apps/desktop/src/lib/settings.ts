@@ -148,4 +148,3 @@ export function saveThemePreference(
     // Storage quota or security errors must never break theme switching.
   }
 }
-

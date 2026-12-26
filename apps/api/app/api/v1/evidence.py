@@ -242,4 +242,3 @@ def export_evidence_html(
         return HTMLResponse(content=render_export_html(report))
 
     return _run(build)
-

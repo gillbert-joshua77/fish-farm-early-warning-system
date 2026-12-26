@@ -22,16 +22,16 @@ npm 11.x, and Git 2.5x. `python` and `pip` are intentionally not required on `PA
 
 ## 2. First-time setup
 
-Run from the repository root:
+Replace `<project-root>` with the local repository path. Then run from the repository root:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027"
+cd "<project-root>"
 
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r apps\api\requirements-dev.txt
 
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npm install
 ```
 
@@ -49,8 +49,8 @@ to the project lead's separate authorization gates.
 Open a PowerShell terminal:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
-$env:FISHFARM_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/Temp/finora_dev/dev.db"
+cd "<project-root>\apps\api"
+$env:FISHFARM_DATABASE_URL = "sqlite:///$($env:LOCALAPPDATA -replace '\\','/')/Temp/finora_dev/dev.db"
 ..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload --workers 1
 ```
 
@@ -81,7 +81,7 @@ created by the connection check, and the runtime engine is disposed during shutd
 In a second PowerShell terminal:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npm run dev
 ```
 
@@ -108,8 +108,8 @@ running.
 Set an explicit disposable target in the same terminal before running the check:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
-$env:FISHFARM_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/Temp/finora_dev/dev.db"
+cd "<project-root>\apps\api"
+$env:FISHFARM_DATABASE_URL = "sqlite:///$($env:LOCALAPPDATA -replace '\\','/')/Temp/finora_dev/dev.db"
 ..\..\.venv\Scripts\python.exe -c "from app.db import check_database_connection; print('SQLite check:', check_database_connection())"
 ```
 
@@ -130,7 +130,7 @@ the older `docs\architecture\proposed-domain-schema.md` is not authoritative.
 Backend, from `apps\api`:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
+cd "<project-root>\apps\api"
 ..\..\.venv\Scripts\python.exe -m pytest -q
 ..\..\.venv\Scripts\python.exe -m ruff check .
 ```
@@ -138,7 +138,7 @@ cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
 Frontend, from `apps\desktop`:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npm run lint
 npm run typecheck
 npm test
@@ -149,7 +149,7 @@ The automated UI verification harness loads the built renderer and prints the vi
 health state plus a temporary screenshot path:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npm run verify:health
 ```
 
@@ -185,9 +185,9 @@ This is the short run-through for a demo on one laptop. Use three terminals.
 **Terminal 1 — start the backend with the demo stream on.**
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
-$env:FISHFARM_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/Temp/finora_dev/dev.db"
-$env:FINORA_LIVE_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/FINORA/live_demo.db"
+cd "<project-root>\apps\api"
+$env:FISHFARM_DATABASE_URL = "sqlite:///$($env:LOCALAPPDATA -replace '\\','/')/Temp/finora_dev/dev.db"
+$env:FINORA_LIVE_DATABASE_URL = "sqlite:///$($env:LOCALAPPDATA -replace '\\','/')/FINORA/live_demo.db"
 $env:FINORA_LIVE_STREAM_ENABLED = "1"
 $env:FINORA_LIVE_STREAM_INTERVAL_SECONDS = "5"
 ..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
@@ -205,7 +205,7 @@ the stale window (`max(15 s, 3 x interval)`); a new backend reports `stale`.
 **Terminal 3 — start the desktop UI.**
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npm run dev
 ```
 
@@ -223,7 +223,7 @@ Do not call these values pond measurements. They are a repeatable demo waveform.
 **Check the real page from a script.** With the backend running:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npm run build
 npm run verify:live
 ```
@@ -239,9 +239,9 @@ This shows what the pipeline does with bad simulated input. Use a fresh backend
 with the stream **off**, so a healthy reading does not replace the fault reading.
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
-$env:FISHFARM_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/Temp/finora_dev/dev.db"
-$env:FINORA_LIVE_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/FINORA/live_demo.db"
+cd "<project-root>\apps\api"
+$env:FISHFARM_DATABASE_URL = "sqlite:///$($env:LOCALAPPDATA -replace '\\','/')/Temp/finora_dev/dev.db"
+$env:FINORA_LIVE_DATABASE_URL = "sqlite:///$($env:LOCALAPPDATA -replace '\\','/')/FINORA/live_demo.db"
 $env:FINORA_LIVE_STREAM_ENABLED = "0"
 ..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
@@ -249,8 +249,8 @@ $env:FINORA_LIVE_STREAM_ENABLED = "0"
 In a second terminal:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
-$env:FINORA_LIVE_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/FINORA/live_demo.db"
+cd "<project-root>\apps\api"
+$env:FINORA_LIVE_DATABASE_URL = "sqlite:///$($env:LOCALAPPDATA -replace '\\','/')/FINORA/live_demo.db"
 ..\..\.venv\Scripts\python.exe scripts\demo_live_quality_faults.py
 ```
 
@@ -285,7 +285,7 @@ Use the normal demo backend with the stream on (section 7b). Then in a second
 terminal:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npm run dev
 ```
 
@@ -319,7 +319,7 @@ number.
 To check the page automatically with the built app:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npm run build
 npm run verify:forecast
 ```
@@ -356,7 +356,7 @@ the key and never put it in the desktop app.
 Start the backend (section 3), then:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npm run dev
 ```
 
@@ -395,7 +395,7 @@ Optional environment overrides:
 To check the page automatically with the built app:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npm run build
 npm run verify:weather
 ```
@@ -440,7 +440,7 @@ route, database table, dependency or contract field.
 To check the built app (backend on port 8000, one verified pond):
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npm run build
 npm run verify:replay
 ```
@@ -457,9 +457,9 @@ check. Demo mode never connects to `apps/api/var/fishfarm.db` or any default
 database. It does not create a database, run migrations or seed data.
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\api"
+cd "<project-root>\apps\api"
 $env:FINORA_DEMO_MODE = "1"
-$env:FINORA_LIVE_DATABASE_URL = "sqlite:///C:/Users/User/AppData/Local/FINORA/live_demo.db"
+$env:FINORA_LIVE_DATABASE_URL = "sqlite:///$($env:LOCALAPPDATA -replace '\\','/')/FINORA/live_demo.db"
 $env:FINORA_LIVE_STREAM_ENABLED = "1"
 ..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
@@ -578,7 +578,7 @@ electron-builder@26.18.1
 From `apps\desktop`, with a clean `git status` review first:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npm run package:app
 ```
 
@@ -599,7 +599,7 @@ The backend bundle is copied to
 To rebuild only the backend bundle:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npm run package:backend
 ```
 
@@ -611,7 +611,7 @@ memory. On a host with a low per-process memory limit, package with these
 overrides instead:
 
 ```powershell
-cd "C:\Users\User\Desktop\College\TechExpo 2027\apps\desktop"
+cd "<project-root>\apps\desktop"
 npx electron-builder --win --x64 -c.win.signAndEditExecutable=false -c.disableAsarIntegrity=true
 ```
 

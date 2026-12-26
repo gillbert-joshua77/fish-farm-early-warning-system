@@ -55,13 +55,22 @@ describe("language preference persistence", () => {
     expect(LANGUAGE_SETTINGS_KEY).toBe("finora.desktop.language.v1");
     expect(LANGUAGE_SETTINGS_KEY).not.toBe(THEME_SETTINGS_KEY);
 
-    // Legacy theme ocean stored as raw serialized value; ThemeProvider normalises on load.    const legacyStorage = createMemoryStorage();    legacyStorage.setItem(THEME_SETTINGS_KEY, JSON.stringify({ version: 1, theme: "ocean" }));    saveLanguagePreference("gu", legacyStorage);    expect(JSON.parse(legacyStorage.getItem(THEME_SETTINGS_KEY) ?? "{}")).toEqual({
+    // Legacy theme ocean stored as raw serialized value; ThemeProvider normalises on load.
+    const legacyStorage = createMemoryStorage();
+    legacyStorage.setItem(THEME_SETTINGS_KEY, JSON.stringify({ version: 1, theme: "ocean" }));
+    saveLanguagePreference("gu", legacyStorage);
+
+    expect(JSON.parse(legacyStorage.getItem(THEME_SETTINGS_KEY) ?? "{}")).toEqual({
       version: 1,
       theme: "ocean",
-    });    expect(JSON.parse(legacyStorage.getItem(LANGUAGE_SETTINGS_KEY) ?? "{}")).toEqual({
+    });
+    expect(JSON.parse(legacyStorage.getItem(LANGUAGE_SETTINGS_KEY) ?? "{}")).toEqual({
       version: LANGUAGE_SETTINGS_VERSION,
       language: "gu",
-    });    // Task: Legacy theme ocean normalises to dark; legacy language gu normalises to English.    expect(loadThemePreference(legacyStorage)).toBe("dark");    expect(loadLanguagePreference(legacyStorage)).toBe("en");
+    });
+    // Task: Legacy theme ocean normalises to dark; legacy language gu normalises to English.
+    expect(loadThemePreference(legacyStorage)).toBe("dark");
+    expect(loadLanguagePreference(legacyStorage)).toBe("en");
   });
 
   it("persists every supported locale and normalises to English on restore", () => {
