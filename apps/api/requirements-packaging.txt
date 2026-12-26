@@ -1,0 +1,10 @@
+# A7-MVP-05 portable Windows packaging toolchain (build-time only).
+#
+# These pins are approved for the project virtual environment so the backend
+# can be frozen into a standalone one-folder bundle. They are not runtime
+# application dependencies; see requirements.txt for those.
+#
+# Install with:
+#   .venv/Scripts/python.exe -m pip install -r apps/api/requirements-packaging.txt
+PyInstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
