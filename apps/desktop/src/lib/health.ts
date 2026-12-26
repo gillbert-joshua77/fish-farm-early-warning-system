@@ -2,6 +2,7 @@ export type HealthResponse = {
   status: "ok";
   service: string;
   version: string;
+  mode: "demo" | "normal";
 };
 
 export type HealthState =
@@ -26,9 +27,12 @@ export function parseHealthResponse(value: unknown): HealthResponse | null {
     return null;
   }
 
+  const mode = candidate.mode === "demo" ? "demo" : "normal";
+
   return {
     status: "ok",
     service: candidate.service,
     version: candidate.version,
+    mode,
   };
 }

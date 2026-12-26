@@ -10,6 +10,7 @@
 # Existing presentation material is preserved in place and excluded from Git.
 /Fish Farm Early Warning System - Tech Expo 2027 PPT/
 /Fish_Farm_Early_Warning_System_Tech_Expo_2027.pptx
+/FINORA_Presentation_Review/FINORA_Tech_Expo_2027_before_edit_backup.pptx
 
 # --- Secrets and local configuration --------------------------------------
 .env
@@ -95,6 +96,13 @@ datasets/
 # Build output directories are covered by the Node/frontend block above.
 # PyInstaller .spec files are authored configuration and are intentionally
 # not ignored.
+# A7-MVP-05 local packaging output (PyInstaller bundle and work directory).
+/apps/desktop/pyi/
+/apps/api/build/
+/apps/api/dist/
+
+# --- Local temporary development artefacts --------------------------------
+/tmp/
 
 # --- Editor and OS temporary files ----------------------------------------
 .vscode/

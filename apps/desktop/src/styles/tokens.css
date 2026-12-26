@@ -1,0 +1,43 @@
+/**
+ * Structural design tokens shared by every FINORA theme.
+ *
+ * Colour and surface tokens live in themes.css, keyed by [data-theme].
+ * Keeping structure here and palettes there lets themes swap cleanly without
+ * duplicating spacing, radii, typography or elevation rules.
+ */
+
+:root {
+  --font-sans:
+    Inter, "Segoe UI", "Nirmala UI", "Noto Sans Gujarati", "Noto Sans Tamil",
+    system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 12px 32px rgba(2, 12, 24, 0.12);
+  --shadow-subtle: 0 4px 14px rgba(2, 12, 24, 0.08);
+
+  --topbar-height: 56px;
+  --sidebar-width: 232px;
+  --sidebar-width-collapsed: 72px;
+
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --border-width: 1px;
+  --border-width-strong: 2px;
+
+  --transition-fast: 140ms ease;
+}

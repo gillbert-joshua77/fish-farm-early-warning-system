@@ -1,0 +1,61 @@
+.weatherPage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.weatherHeader {
+  border-bottom: var(--border-width) solid var(--border-default);
+  padding-bottom: var(--space-4);
+}
+
+.weatherHeader h1 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.weatherHeader p {
+  margin: var(--space-2) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.weatherLive,
+.weatherForecast,
+.weatherReplay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.weatherLive h2,
+.weatherForecast h2,
+.weatherReplay h2 {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.replayToggle {
+  appearance: none;
+  border: var(--border-width) solid var(--border-default);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font: inherit;
+  cursor: pointer;
+}
+
+.replayToggle:hover {
+  border-color: var(--accent-border);
+}
+
+.replayToggle[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}

@@ -8,12 +8,51 @@
     "dev": "concurrently -k -n vite,electron -c blue,green \"vite --host 127.0.0.1 --port 5173\" \"wait-on tcp:127.0.0.1:5173 && npm run build:electron && electron .\"",
     "build:electron": "tsc -p tsconfig.electron.json",
     "build": "npm run typecheck && npm run build:electron && vite build",
+    "package:backend": "../../.venv/Scripts/python.exe -m PyInstaller --noconfirm --clean --distpath pyi/backend --workpath pyi/work ../api/packaging/finora_backend.spec",
+    "package:app": "npm run build && npm run package:backend && electron-builder --win --x64",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "verify:health": "electron scripts/verify-health.cjs"
+    "verify:health": "electron scripts/verify-health.cjs",
+    "verify:live": "electron scripts/verify-live.cjs",
+    "verify:forecast": "electron scripts/verify-forecast.cjs",
+    "verify:weather": "electron scripts/verify-weather.cjs",
+    "verify:replay": "electron scripts/verify-replay.cjs"
+  },
+  "build": {
+    "appId": "com.finora.desktop",
+    "productName": "FINORA",
+    "directories": {
+      "output": "release"
+    },
+    "asar": true,
+    "disableAsarIntegrity": true,
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "pyi/backend/finora-backend",
+        "to": "backend/finora-backend"
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
   },
   "dependencies": {
+    "lucide-react": "^0.500.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -25,6 +64,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "concurrently": "^10.1.0",
     "electron": "^45.7.0",
+    "electron-builder": "26.18.1",
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",

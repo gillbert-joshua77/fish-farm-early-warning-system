@@ -1,0 +1,448 @@
+/**
+ * FINORA theme palettes.
+ *
+ * Every [data-theme] block defines the complete semantic token set used by
+ * the shell, Water Quality panel, Alert Summary panel and SVG chart.
+ * All text/background pairs meet WCAG AA contrast (see theme tests).
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* FINORA light palette */
+  --finora-bg: #FFF8EA;
+  --finora-card: #FFFFFF;
+  --finora-text: #24103F;
+  --finora-data: #00756F;
+  --finora-gold: #C9962C;
+  --finora-gold-text: #8A5A00;
+  --finora-highlight: #D9480F;
+  --finora-safe: #00704F;
+  --finora-warning: #A85D00;
+  --finora-danger: #B80F3A;
+
+  --data: var(--finora-data);
+  --gold: var(--finora-gold);
+  --gold-text: var(--finora-gold-text);
+  --highlight: var(--finora-highlight);
+  --safe: var(--finora-safe);
+  --warning: var(--finora-warning);
+  --danger: var(--finora-danger);
+
+  --app-bg: var(--finora-bg);
+  --surface-sidebar: #FFF2DA;
+  --surface-primary: var(--finora-card);
+  --surface-elevated: var(--finora-card);
+  --surface-card: var(--finora-card);
+  --surface-input: var(--finora-card);
+  --surface-subtle: #FFF3DE;
+  --surface-inset: var(--finora-bg);
+
+  --border-default: #E3CFA9;
+  --border-control: #9E855C;
+  --border-strong: #8A5A00;
+  --divider: #EADAB9;
+
+  --text-primary: var(--finora-text);
+  --text-secondary: #4A3564;
+  --text-muted: #6B547F;
+
+  --accent: var(--finora-data);
+  --accent-hover: #005A55;
+  --accent-soft: #DBF1EE;
+  --accent-soft-hover: #C5E7E2;
+  --accent-border: var(--finora-data);
+  --accent-text: var(--finora-data);
+  --accent-on-solid: #FFFFFF;
+  --focus-ring: var(--finora-highlight);
+
+  --success: var(--finora-safe);
+  --success-soft: #DDF4E9;
+  --success-border: var(--finora-safe);
+  --success-text: var(--finora-safe);
+
+  --warning-soft: #FFF0D4;
+  --warning-border: var(--finora-warning);
+  --warning-text: var(--finora-warning);
+
+  --danger-soft: #FCE6EC;
+  --danger-border: var(--finora-danger);
+  --danger-text: var(--finora-danger);
+
+  --info: var(--finora-data);
+  --info-soft: #DBF1EE;
+  --info-border: var(--finora-data);
+  --info-text: var(--finora-data);
+
+  --status-neutral-bg: #FFF3DE;
+  --status-neutral-text: var(--finora-text);
+  --status-ok-border: var(--finora-safe);
+  --status-ok-bg: #DDF4E9;
+  --status-ok-text: var(--finora-safe);
+  --status-error-border: var(--finora-danger);
+  --status-error-bg: #FCE6EC;
+  --status-error-text: var(--finora-danger);
+
+  --qc-pass: var(--finora-safe);
+  --qc-no-flag: var(--finora-warning);
+  --qc-warning: var(--finora-warning);
+  --qc-fail: var(--finora-danger);
+  --qc-unknown: var(--text-muted);
+
+  --chart-line: var(--finora-data);
+  --chart-grid: #D7C3A0;
+  --chart-axis: #8A5A00;
+  --chart-zero-lane: var(--finora-warning);
+  --chart-point-stroke: var(--finora-text);
+  --chart-lane-label: var(--finora-warning);
+
+  --brand-mark-bg: var(--finora-data);
+  --brand-mark-text: #FFFFFF;
+
+  --control-disabled-bg: #F1E4CB;
+  --control-disabled-text: #6B547F;
+  --control-disabled-border: #E3CFA9;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* FINORA dark palette */
+  --finora-bg: #12061F;
+  --finora-card: #1F0F3A;
+  --finora-text: #FFF4DC;
+  --finora-data: #19D3C5;
+  --finora-gold: #E9B949;
+  --finora-gold-text: #E9B949;
+  --finora-highlight: #FF6B35;
+  --finora-safe: #00A878;
+  --finora-warning: #FFB000;
+  --finora-danger: #E5284F;
+
+  --data: var(--finora-data);
+  --gold: var(--finora-gold);
+  --gold-text: var(--finora-gold-text);
+  --highlight: var(--finora-highlight);
+  --safe: var(--finora-safe);
+  --warning: var(--finora-warning);
+  --danger: var(--finora-danger);
+
+  --app-bg: var(--finora-bg);
+  --surface-sidebar: var(--finora-card);
+  --surface-primary: var(--finora-card);
+  --surface-elevated: #2B1650;
+  --surface-card: var(--finora-card);
+  --surface-input: #180B2E;
+  --surface-subtle: #281346;
+  --surface-inset: #180B2E;
+
+  --border-default: #4B2C7A;
+  --border-control: #7A5BAA;
+  --border-strong: #9A7AD0;
+  --divider: #3B2064;
+
+  --text-primary: var(--finora-text);
+  --text-secondary: #E9D9C0;
+  --text-muted: #C9B79C;
+
+  --accent: var(--finora-data);
+  --accent-hover: #5FE8DC;
+  --accent-soft: #123B41;
+  --accent-soft-hover: #175055;
+  --accent-border: var(--finora-data);
+  --accent-text: var(--finora-data);
+  --accent-on-solid: var(--finora-bg);
+  --focus-ring: var(--finora-gold);
+
+  --success: var(--finora-safe);
+  --success-soft: #0D3A30;
+  --success-border: var(--finora-safe);
+  --success-text: #7DF0CB;
+
+  --warning-soft: #3D2B0A;
+  --warning-border: var(--finora-warning);
+  --warning-text: var(--finora-warning);
+
+  --danger-soft: #4A1428;
+  --danger-border: var(--finora-danger);
+  --danger-text: #FF8CA3;
+
+  --info: var(--finora-data);
+  --info-soft: #123B41;
+  --info-border: var(--finora-data);
+  --info-text: var(--finora-data);
+
+  --status-neutral-bg: #2B1650;
+  --status-neutral-text: var(--finora-text);
+  --status-ok-border: var(--finora-safe);
+  --status-ok-bg: #0D3A30;
+  --status-ok-text: #7DF0CB;
+  --status-error-border: var(--finora-danger);
+  --status-error-bg: #4A1428;
+  --status-error-text: #FF8CA3;
+
+  --qc-pass: var(--finora-safe);
+  --qc-no-flag: var(--finora-warning);
+  --qc-warning: var(--finora-warning);
+  --qc-fail: #FF8CA3;
+  --qc-unknown: var(--text-muted);
+
+  --chart-line: var(--finora-data);
+  --chart-grid: #4B2C7A;
+  --chart-axis: var(--finora-gold);
+  --chart-zero-lane: var(--finora-warning);
+  --chart-point-stroke: var(--finora-text);
+  --chart-lane-label: var(--finora-warning);
+
+  --brand-mark-bg: var(--finora-data);
+  --brand-mark-text: var(--finora-bg);
+
+  --control-disabled-bg: #2B1650;
+  --control-disabled-text: var(--text-muted);
+  --control-disabled-border: #4B2C7A;
+}
+
+[data-theme="ocean"] {
+  color-scheme: dark;
+
+  --app-bg: #061a29;
+  --surface-sidebar: #082133;
+  --surface-primary: #0b2a3e;
+  --surface-elevated: #103449;
+  --surface-card: #0b2a3e;
+  --surface-input: #071f30;
+  --surface-subtle: #0e3146;
+  --surface-inset: #072335;
+
+  --border-default: #22516b;
+  --border-control: #587d91;
+  --border-strong: #3a7896;
+  --divider: #1c445b;
+
+  --text-primary: #e8f9fb;
+  --text-secondary: #b8dbe4;
+  --text-muted: #92bfcc;
+
+  --accent: #4fd1c5;
+  --accent-hover: #71e0d7;
+  --accent-soft: #0d3a40;
+  --accent-soft-hover: #125056;
+  --accent-border: #2d948c;
+  --accent-text: #8be8df;
+  --accent-on-solid: #04292b;
+  --focus-ring: #71e0d7;
+
+  --success: #50d9a3;
+  --success-soft: #0d3a34;
+  --success-border: #2b9674;
+  --success-text: #8ceac2;
+
+  --warning: #f3c86e;
+  --warning-soft: #3b3016;
+  --warning-border: #a6873c;
+  --warning-text: #f8dd9f;
+
+  --danger: #ff9a9a;
+  --danger-soft: #3d1f27;
+  --danger-border: #b35562;
+  --danger-text: #ffc1c1;
+
+  --info: #6fd8e0;
+  --info-soft: #0d3a40;
+  --info-border: #2d948c;
+  --info-text: #9de9ee;
+
+  --status-neutral-bg: #13394d;
+  --status-neutral-text: #e8f9fb;
+  --status-ok-border: #50d9a3;
+  --status-ok-bg: #0d3a34;
+  --status-ok-text: #8ceac2;
+  --status-error-border: #ff9a9a;
+  --status-error-bg: #3d1f27;
+  --status-error-text: #ffc1c1;
+
+  --qc-pass: #7ef0bd;
+  --qc-no-flag: #f2d486;
+  --qc-warning: #ffb882;
+  --qc-fail: #ffa3a3;
+  --qc-unknown: #92bfcc;
+
+  --chart-line: #4fd1c5;
+  --chart-grid: #54788c;
+  --chart-axis: #639cb0;
+  --chart-zero-lane: #f2d486;
+  --chart-point-stroke: #e8f9fb;
+  --chart-lane-label: #f2d486;
+
+  --brand-mark-bg: #0b7a77;
+  --brand-mark-text: #f0fffd;
+
+  --control-disabled-bg: #13394d;
+  --control-disabled-text: #92bfcc;
+  --control-disabled-border: #22516b;
+}
+
+[data-theme="freshwater"] {
+  color-scheme: light;
+
+  --app-bg: #f1f7f2;
+  --surface-sidebar: #e4efe6;
+  --surface-primary: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-card: #ffffff;
+  --surface-input: #ffffff;
+  --surface-subtle: #f4faf5;
+  --surface-inset: #f6faf7;
+
+  --border-default: #c3d8c8;
+  --border-control: #7b8f83;
+  --border-strong: #728e79;
+  --divider: #d5e6d9;
+
+  --text-primary: #10291d;
+  --text-secondary: #355544;
+  --text-muted: #4b6d59;
+
+  --accent: #146b45;
+  --accent-hover: #0e5234;
+  --accent-soft: #e1f2e7;
+  --accent-soft-hover: #cbe8d5;
+  --accent-border: #46966c;
+  --accent-text: #0d5436;
+  --accent-on-solid: #ffffff;
+  --focus-ring: #146b45;
+
+  --success: #146b45;
+  --success-soft: #e1f2e7;
+  --success-border: #46966c;
+  --success-text: #0d5436;
+
+  --warning: #8c5700;
+  --warning-soft: #fff3db;
+  --warning-border: #ad853c;
+  --warning-text: #6e4300;
+
+  --danger: #ad2c2c;
+  --danger-soft: #fdeaea;
+  --danger-border: #bd7474;
+  --danger-text: #8a1f1f;
+
+  --info: #12687a;
+  --info-soft: #dff2f5;
+  --info-border: #4da0b0;
+  --info-text: #0b5261;
+
+  --status-neutral-bg: #e4efe6;
+  --status-neutral-text: #10291d;
+  --status-ok-border: #146b45;
+  --status-ok-bg: #e1f2e7;
+  --status-ok-text: #0d5436;
+  --status-error-border: #ad2c2c;
+  --status-error-bg: #fdeaea;
+  --status-error-text: #8a1f1f;
+
+  --qc-pass: #0d5436;
+  --qc-no-flag: #6e4300;
+  --qc-warning: #854100;
+  --qc-fail: #8a1f1f;
+  --qc-unknown: #4b6d59;
+
+  --chart-line: #146b45;
+  --chart-grid: #7b8f83;
+  --chart-axis: #6d937b;
+  --chart-zero-lane: #8c5700;
+  --chart-point-stroke: #10291d;
+  --chart-lane-label: #6e4300;
+
+  --brand-mark-bg: #146b45;
+  --brand-mark-text: #ffffff;
+
+  --control-disabled-bg: #e4efe6;
+  --control-disabled-text: #355544;
+  --control-disabled-border: #c3d8c8;
+}
+
+[data-theme="high-contrast"] {
+  color-scheme: dark;
+
+  --focus-ring-width: 3px;
+  --border-width: 2px;
+  --border-width-strong: 3px;
+
+  --app-bg: #000000;
+  --surface-sidebar: #000000;
+  --surface-primary: #000000;
+  --surface-elevated: #0a0a0a;
+  --surface-card: #000000;
+  --surface-input: #000000;
+  --surface-subtle: #101010;
+  --surface-inset: #000000;
+
+  --border-default: #ffffff;
+  --border-control: #ffffff;
+  --border-strong: #ffffff;
+  --divider: #ffffff;
+
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-muted: #f2f2f2;
+
+  --accent: #ffeb3b;
+  --accent-hover: #fff59d;
+  --accent-soft: #1a1a00;
+  --accent-soft-hover: #2b2b00;
+  --accent-border: #ffeb3b;
+  --accent-text: #ffeb3b;
+  --accent-on-solid: #000000;
+  --focus-ring: #ffeb3b;
+
+  --success: #00ff9c;
+  --success-soft: #002b1a;
+  --success-border: #00ff9c;
+  --success-text: #00ff9c;
+
+  --warning: #ffd54f;
+  --warning-soft: #2b2000;
+  --warning-border: #ffd54f;
+  --warning-text: #ffd54f;
+
+  --danger: #ff6b6b;
+  --danger-soft: #2b0000;
+  --danger-border: #ff6b6b;
+  --danger-text: #ff8f8f;
+
+  --info: #66e0ff;
+  --info-soft: #00222b;
+  --info-border: #66e0ff;
+  --info-text: #66e0ff;
+
+  --status-neutral-bg: #101010;
+  --status-neutral-text: #ffffff;
+  --status-ok-border: #00ff9c;
+  --status-ok-bg: #002b1a;
+  --status-ok-text: #00ff9c;
+  --status-error-border: #ff6b6b;
+  --status-error-bg: #2b0000;
+  --status-error-text: #ff8f8f;
+
+  --qc-pass: #00ff9c;
+  --qc-no-flag: #ffd54f;
+  --qc-warning: #ffad66;
+  --qc-fail: #ff8f8f;
+  --qc-unknown: #ffffff;
+
+  --chart-line: #ffeb3b;
+  --chart-grid: #ffffff;
+  --chart-axis: #ffffff;
+  --chart-zero-lane: #ffd54f;
+  --chart-point-stroke: #ffffff;
+  --chart-lane-label: #ffd54f;
+
+  --brand-mark-bg: #ffeb3b;
+  --brand-mark-text: #000000;
+
+  --control-disabled-bg: #1a1a1a;
+  --control-disabled-text: #f2f2f2;
+  --control-disabled-border: #ffffff;
+}

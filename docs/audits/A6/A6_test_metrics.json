@@ -1,0 +1,1709 @@
+{
+  "phase": "A6-final-test-evaluation",
+  "split_evaluated": "test",
+  "test_start": "2026-01-22 00:00:00",
+  "test_end": null,
+  "selected_method": "persistence",
+  "selection_rationale": "Persistence was selected from train/validation evidence alone. On the validation split it had the lower mean-across-series MAE and RMSE for every parameter at 12 h, 24 h and 48 h. Simple trend was not selected. No test metric took part in this choice.",
+  "methods_scored": [
+    "persistence"
+  ],
+  "test_used_for_model_selection": false,
+  "horizons_hours": [
+    12,
+    24,
+    48
+  ],
+  "primary_summary": "mean_across_series",
+  "no_combined_cross_parameter_metric": true,
+  "eligibility_summary": {
+    "total_rows": 72750,
+    "series_count": 17,
+    "duplicate_timestamp_groups": 254,
+    "duplicate_timestamp_rows": 512,
+    "duplicate_timestamp_excess_rows": 258,
+    "source_qc_status_counts": {
+      "NO_FLAG_RECORDED": 63936,
+      "WARNING": 8814
+    },
+    "derived_zero_flag_rows": 631,
+    "zero_value_cell_counts": {
+      "dissolved_oxygen_mg_l": 131,
+      "ph": 516,
+      "temperature_c": 111
+    },
+    "parameters": {
+      "dissolved_oxygen_mg_l": {
+        "label": "Dissolved Oxygen (DO)",
+        "total_rows": 72750,
+        "eligible_rows": 63989,
+        "excluded_rows": 8761,
+        "duplicate_timestamp_excluded_rows": 512,
+        "exclusion_reason_counts": {
+          "duplicate_timestamp_group": 512,
+          "qc_warning:datetime": 3840,
+          "qc_warning:do": 4702
+        },
+        "zero_value_rows_total": 131,
+        "zero_value_rows_eligible": 0,
+        "zero_value_rows_excluded": 131,
+        "zero_value_rows_excluded_by_documented_artifact": 0,
+        "zero_value_exclusion_reason_counts": {
+          "duplicate_timestamp_group": 2,
+          "qc_warning:datetime": 5,
+          "qc_warning:do": 131
+        },
+        "zero_value_rows_by_series": {
+          "ara2_0677080b": 1,
+          "ara2_0f143c64": 1,
+          "ara2_148f1633": 1,
+          "ara2_176528d3": 1,
+          "ara2_29660d32": 2,
+          "ara2_3b2f3973": 4,
+          "ara2_3eab831e": 21,
+          "ara2_3ed4df8e": 96,
+          "ara2_45e1cde5": 1,
+          "ara2_4f79fc8d": 1,
+          "ara2_6ca69422": 1,
+          "ara2_d52ddb31": 1
+        },
+        "eligible_zero_value_rows_by_series": {},
+        "eligible_rows_by_series": {
+          "ara2_0677080b": 2796,
+          "ara2_0f143c64": 3944,
+          "ara2_148f1633": 1915,
+          "ara2_176528d3": 3619,
+          "ara2_29660d32": 5127,
+          "ara2_3b2f3973": 4177,
+          "ara2_3eab831e": 4716,
+          "ara2_3ed4df8e": 3723,
+          "ara2_45e1cde5": 3884,
+          "ara2_4f79fc8d": 4064,
+          "ara2_573a2826": 3672,
+          "ara2_6ca69422": 3335,
+          "ara2_858b914c": 2193,
+          "ara2_b3d128ac": 4034,
+          "ara2_c9cdacda": 5034,
+          "ara2_ca187575": 3724,
+          "ara2_d52ddb31": 4032
+        },
+        "uncertain_flag_rows": 7060,
+        "uncertain_flag_counts": {
+          "DO_jump_>2": 3338,
+          "flyover_window": 769,
+          "time_gap_>20min": 3116
+        },
+        "qc_status_counts": {
+          "qc_datetime_status": {
+            "NO_FLAG_RECORDED": 68910,
+            "WARNING": 3840
+          },
+          "qc_do_status": {
+            "NO_FLAG_RECORDED": 68048,
+            "WARNING": 4702
+          },
+          "source_qc_status": {
+            "NO_FLAG_RECORDED": 63936,
+            "WARNING": 8814
+          }
+        }
+      },
+      "ph": {
+        "label": "pH",
+        "total_rows": 72750,
+        "eligible_rows": 67898,
+        "excluded_rows": 4852,
+        "duplicate_timestamp_excluded_rows": 512,
+        "exclusion_reason_counts": {
+          "duplicate_timestamp_group": 512,
+          "qc_warning:datetime": 3840,
+          "qc_warning:ph": 595
+        },
+        "zero_value_rows_total": 516,
+        "zero_value_rows_eligible": 0,
+        "zero_value_rows_excluded": 516,
+        "zero_value_rows_excluded_by_documented_artifact": 0,
+        "zero_value_exclusion_reason_counts": {
+          "qc_warning:datetime": 21,
+          "qc_warning:ph": 516
+        },
+        "zero_value_rows_by_series": {
+          "ara2_0677080b": 1,
+          "ara2_0f143c64": 1,
+          "ara2_148f1633": 1,
+          "ara2_176528d3": 1,
+          "ara2_29660d32": 1,
+          "ara2_3b2f3973": 5,
+          "ara2_3eab831e": 3,
+          "ara2_3ed4df8e": 3,
+          "ara2_45e1cde5": 1,
+          "ara2_4f79fc8d": 1,
+          "ara2_6ca69422": 1,
+          "ara2_b3d128ac": 1,
+          "ara2_ca187575": 495,
+          "ara2_d52ddb31": 1
+        },
+        "eligible_zero_value_rows_by_series": {},
+        "eligible_rows_by_series": {
+          "ara2_0677080b": 2890,
+          "ara2_0f143c64": 4239,
+          "ara2_148f1633": 2095,
+          "ara2_176528d3": 3810,
+          "ara2_29660d32": 5255,
+          "ara2_3b2f3973": 4793,
+          "ara2_3eab831e": 5140,
+          "ara2_3ed4df8e": 4060,
+          "ara2_45e1cde5": 4109,
+          "ara2_4f79fc8d": 4183,
+          "ara2_573a2826": 4309,
+          "ara2_6ca69422": 3563,
+          "ara2_858b914c": 2262,
+          "ara2_b3d128ac": 4160,
+          "ara2_c9cdacda": 5289,
+          "ara2_ca187575": 3514,
+          "ara2_d52ddb31": 4227
+        },
+        "uncertain_flag_rows": 3910,
+        "uncertain_flag_counts": {
+          "flyover_window": 769,
+          "pH_jump_>1": 75,
+          "time_gap_>20min": 3116
+        },
+        "qc_status_counts": {
+          "qc_datetime_status": {
+            "NO_FLAG_RECORDED": 68910,
+            "WARNING": 3840
+          },
+          "qc_ph_status": {
+            "NO_FLAG_RECORDED": 72155,
+            "WARNING": 595
+          },
+          "source_qc_status": {
+            "NO_FLAG_RECORDED": 63936,
+            "WARNING": 8814
+          }
+        }
+      },
+      "temperature_c": {
+        "label": "Temperature",
+        "total_rows": 72750,
+        "eligible_rows": 68467,
+        "excluded_rows": 4283,
+        "duplicate_timestamp_excluded_rows": 512,
+        "exclusion_reason_counts": {
+          "duplicate_timestamp_group": 512,
+          "qc_warning:datetime": 3840
+        },
+        "zero_value_rows_total": 111,
+        "zero_value_rows_eligible": 105,
+        "zero_value_rows_excluded": 6,
+        "zero_value_rows_excluded_by_documented_artifact": 0,
+        "zero_value_exclusion_reason_counts": {
+          "duplicate_timestamp_group": 2,
+          "qc_warning:datetime": 5
+        },
+        "zero_value_rows_by_series": {
+          "ara2_0677080b": 1,
+          "ara2_0f143c64": 1,
+          "ara2_148f1633": 1,
+          "ara2_176528d3": 1,
+          "ara2_29660d32": 1,
+          "ara2_3b2f3973": 3,
+          "ara2_3eab831e": 3,
+          "ara2_3ed4df8e": 96,
+          "ara2_45e1cde5": 1,
+          "ara2_4f79fc8d": 1,
+          "ara2_6ca69422": 1,
+          "ara2_d52ddb31": 1
+        },
+        "eligible_zero_value_rows_by_series": {
+          "ara2_0677080b": 1,
+          "ara2_148f1633": 1,
+          "ara2_176528d3": 1,
+          "ara2_29660d32": 1,
+          "ara2_3b2f3973": 3,
+          "ara2_3eab831e": 3,
+          "ara2_3ed4df8e": 92,
+          "ara2_4f79fc8d": 1,
+          "ara2_6ca69422": 1,
+          "ara2_d52ddb31": 1
+        },
+        "eligible_rows_by_series": {
+          "ara2_0677080b": 2893,
+          "ara2_0f143c64": 4243,
+          "ara2_148f1633": 2098,
+          "ara2_176528d3": 3814,
+          "ara2_29660d32": 5270,
+          "ara2_3b2f3973": 4801,
+          "ara2_3eab831e": 5147,
+          "ara2_3ed4df8e": 4085,
+          "ara2_45e1cde5": 4110,
+          "ara2_4f79fc8d": 4186,
+          "ara2_573a2826": 4309,
+          "ara2_6ca69422": 3569,
+          "ara2_858b914c": 2266,
+          "ara2_b3d128ac": 4162,
+          "ara2_c9cdacda": 5289,
+          "ara2_ca187575": 3990,
+          "ara2_d52ddb31": 4235
+        },
+        "uncertain_flag_rows": 3840,
+        "uncertain_flag_counts": {
+          "flyover_window": 769,
+          "time_gap_>20min": 3116
+        },
+        "qc_status_counts": {
+          "qc_datetime_status": {
+            "NO_FLAG_RECORDED": 68910,
+            "WARNING": 3840
+          },
+          "source_qc_status": {
+            "NO_FLAG_RECORDED": 63936,
+            "WARNING": 8814
+          }
+        }
+      }
+    }
+  },
+  "parameters": {
+    "dissolved_oxygen_mg_l": {
+      "label": "Dissolved Oxygen (DO)",
+      "horizons": {
+        "12": {
+          "horizon_hours": 12,
+          "methods": {
+            "persistence": {
+              "primary_summary": "mean_across_series",
+              "evaluated_pairs": 8452,
+              "series_evaluated": 16,
+              "per_series": {
+                "ara2_0677080b": {
+                  "evaluated_pairs": 363,
+                  "mae": 8.56168044077135,
+                  "rmse": 9.884865786916095,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_0f143c64": {
+                  "evaluated_pairs": 604,
+                  "mae": 7.071407284768212,
+                  "rmse": 7.717174222481468,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_148f1633": {
+                  "evaluated_pairs": 414,
+                  "mae": 4.843333333333334,
+                  "rmse": 5.781373848392718,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_176528d3": {
+                  "evaluated_pairs": 430,
+                  "mae": 5.789976744186046,
+                  "rmse": 6.702106211812716,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_29660d32": {
+                  "evaluated_pairs": 658,
+                  "mae": 6.18209726443769,
+                  "rmse": 6.865756023561862,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3b2f3973": {
+                  "evaluated_pairs": 659,
+                  "mae": 7.351699544764796,
+                  "rmse": 8.105534864994905,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3eab831e": {
+                  "evaluated_pairs": 450,
+                  "mae": 7.1658,
+                  "rmse": 8.256614600831666,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3ed4df8e": {
+                  "evaluated_pairs": 555,
+                  "mae": 7.73418018018018,
+                  "rmse": 8.713896688364827,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_45e1cde5": {
+                  "evaluated_pairs": 596,
+                  "mae": 5.3401677852348985,
+                  "rmse": 6.230121649840561,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_4f79fc8d": {
+                  "evaluated_pairs": 631,
+                  "mae": 7.577083993660857,
+                  "rmse": 8.453895603308117,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_573a2826": {
+                  "evaluated_pairs": 477,
+                  "mae": 7.6244863731656185,
+                  "rmse": 8.91859929681734,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_6ca69422": {
+                  "evaluated_pairs": 505,
+                  "mae": 9.373544554455446,
+                  "rmse": 10.247920262324952,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_b3d128ac": {
+                  "evaluated_pairs": 634,
+                  "mae": 5.2958201892744485,
+                  "rmse": 6.256899472539392,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_c9cdacda": {
+                  "evaluated_pairs": 530,
+                  "mae": 5.607433962264151,
+                  "rmse": 6.304416391525535,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_ca187575": {
+                  "evaluated_pairs": 311,
+                  "mae": 7.006655948553055,
+                  "rmse": 7.785300911935843,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_d52ddb31": {
+                  "evaluated_pairs": 635,
+                  "mae": 7.710929133858267,
+                  "rmse": 8.598836086776169,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                }
+              },
+              "mean_across_series": {
+                "series_count": 16,
+                "mae": 6.8897685458067714,
+                "rmse": 7.8014569951515105
+              },
+              "pooled": {
+                "evaluated_pairs": 8452,
+                "mae": 6.867359204921912,
+                "rmse": 7.863444691933372
+              },
+              "trend_fallback_count": 0,
+              "zero_origin_pairs": 0,
+              "zero_target_pairs": 0,
+              "candidate_test_origins": 11214,
+              "evaluated_origin_target_pairs": 8452,
+              "missing_exact_targets": 1688,
+              "target_exists_but_ineligible": 1074,
+              "prediction_unavailable": 0,
+              "purged_cross_boundary_samples": 0,
+              "purged_cross_boundary_by_direction": {}
+            }
+          }
+        },
+        "24": {
+          "horizon_hours": 24,
+          "methods": {
+            "persistence": {
+              "primary_summary": "mean_across_series",
+              "evaluated_pairs": 7756,
+              "series_evaluated": 16,
+              "per_series": {
+                "ara2_0677080b": {
+                  "evaluated_pairs": 331,
+                  "mae": 1.3949244712990936,
+                  "rmse": 1.9636580328791045,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_0f143c64": {
+                  "evaluated_pairs": 588,
+                  "mae": 1.1191836734693879,
+                  "rmse": 1.570625335838637,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_148f1633": {
+                  "evaluated_pairs": 310,
+                  "mae": 0.8688387096774193,
+                  "rmse": 1.2255289838769954,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_176528d3": {
+                  "evaluated_pairs": 413,
+                  "mae": 1.511767554479419,
+                  "rmse": 2.05656039978555,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_29660d32": {
+                  "evaluated_pairs": 630,
+                  "mae": 0.945031746031746,
+                  "rmse": 1.1990079894354995,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3b2f3973": {
+                  "evaluated_pairs": 650,
+                  "mae": 1.4863384615384616,
+                  "rmse": 1.882292301342251,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3eab831e": {
+                  "evaluated_pairs": 232,
+                  "mae": 1.6976293103448277,
+                  "rmse": 2.1084833779692014,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3ed4df8e": {
+                  "evaluated_pairs": 551,
+                  "mae": 1.4699818511796734,
+                  "rmse": 1.8345769526736422,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_45e1cde5": {
+                  "evaluated_pairs": 565,
+                  "mae": 1.5015575221238937,
+                  "rmse": 1.9835218521743332,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_4f79fc8d": {
+                  "evaluated_pairs": 605,
+                  "mae": 0.9716528925619835,
+                  "rmse": 1.2969169417194797,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_573a2826": {
+                  "evaluated_pairs": 487,
+                  "mae": 1.5895277207392198,
+                  "rmse": 2.05423956863332,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_6ca69422": {
+                  "evaluated_pairs": 497,
+                  "mae": 1.6426961770623743,
+                  "rmse": 2.060225027267135,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_b3d128ac": {
+                  "evaluated_pairs": 606,
+                  "mae": 1.3407590759075907,
+                  "rmse": 1.987451475215592,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_c9cdacda": {
+                  "evaluated_pairs": 412,
+                  "mae": 0.9503155339805825,
+                  "rmse": 1.3010685488981888,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_ca187575": {
+                  "evaluated_pairs": 263,
+                  "mae": 1.9577566539923954,
+                  "rmse": 2.5495468172567515,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_d52ddb31": {
+                  "evaluated_pairs": 616,
+                  "mae": 1.2392532467532467,
+                  "rmse": 1.6375041389855494,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                }
+              },
+              "mean_across_series": {
+                "series_count": 16,
+                "mae": 1.355450912571332,
+                "rmse": 1.794450483996952
+              },
+              "pooled": {
+                "evaluated_pairs": 7756,
+                "mae": 1.3264375966993296,
+                "rmse": 1.79145058285737
+              },
+              "trend_fallback_count": 0,
+              "zero_origin_pairs": 0,
+              "zero_target_pairs": 0,
+              "candidate_test_origins": 11214,
+              "evaluated_origin_target_pairs": 7756,
+              "missing_exact_targets": 2712,
+              "target_exists_but_ineligible": 746,
+              "prediction_unavailable": 0,
+              "purged_cross_boundary_samples": 0,
+              "purged_cross_boundary_by_direction": {}
+            }
+          }
+        },
+        "48": {
+          "horizon_hours": 48,
+          "methods": {
+            "persistence": {
+              "primary_summary": "mean_across_series",
+              "evaluated_pairs": 6120,
+              "series_evaluated": 16,
+              "per_series": {
+                "ara2_0677080b": {
+                  "evaluated_pairs": 251,
+                  "mae": 2.259003984063745,
+                  "rmse": 3.0299638407898573,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_0f143c64": {
+                  "evaluated_pairs": 524,
+                  "mae": 1.1816412213740457,
+                  "rmse": 1.4422850826178524,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_148f1633": {
+                  "evaluated_pairs": 95,
+                  "mae": 1.397157894736842,
+                  "rmse": 1.6922327200912315,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_176528d3": {
+                  "evaluated_pairs": 364,
+                  "mae": 2.1832417582417585,
+                  "rmse": 2.886536861871862,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_29660d32": {
+                  "evaluated_pairs": 565,
+                  "mae": 1.0907964601769913,
+                  "rmse": 1.4743281655801765,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3b2f3973": {
+                  "evaluated_pairs": 571,
+                  "mae": 1.9999649737302978,
+                  "rmse": 2.480202805108052,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3eab831e": {
+                  "evaluated_pairs": 9,
+                  "mae": 0.8688888888888889,
+                  "rmse": 1.3168734014914096,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3ed4df8e": {
+                  "evaluated_pairs": 476,
+                  "mae": 2.1495378151260502,
+                  "rmse": 2.938729217155726,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_45e1cde5": {
+                  "evaluated_pairs": 499,
+                  "mae": 1.9808216432865733,
+                  "rmse": 2.529051363970927,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_4f79fc8d": {
+                  "evaluated_pairs": 534,
+                  "mae": 1.4152808988764045,
+                  "rmse": 1.7626922292706366,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_573a2826": {
+                  "evaluated_pairs": 419,
+                  "mae": 2.72145584725537,
+                  "rmse": 3.2125860407485445,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_6ca69422": {
+                  "evaluated_pairs": 416,
+                  "mae": 1.780985576923077,
+                  "rmse": 2.2105168752509514,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_b3d128ac": {
+                  "evaluated_pairs": 533,
+                  "mae": 1.3776923076923075,
+                  "rmse": 1.9280290123388348,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_c9cdacda": {
+                  "evaluated_pairs": 121,
+                  "mae": 1.2890082644628098,
+                  "rmse": 1.658555829032152,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_ca187575": {
+                  "evaluated_pairs": 204,
+                  "mae": 2.3570098039215686,
+                  "rmse": 3.0844476258906948,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_d52ddb31": {
+                  "evaluated_pairs": 539,
+                  "mae": 1.359666048237477,
+                  "rmse": 1.6501429633910336,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                }
+              },
+              "mean_across_series": {
+                "series_count": 16,
+                "mae": 1.7132595866871378,
+                "rmse": 2.2060733771624963
+              },
+              "pooled": {
+                "evaluated_pairs": 6120,
+                "mae": 1.7372941176470589,
+                "rmse": 2.30433243562126
+              },
+              "trend_fallback_count": 0,
+              "zero_origin_pairs": 0,
+              "zero_target_pairs": 0,
+              "candidate_test_origins": 11214,
+              "evaluated_origin_target_pairs": 6120,
+              "missing_exact_targets": 4477,
+              "target_exists_but_ineligible": 617,
+              "prediction_unavailable": 0,
+              "purged_cross_boundary_samples": 0,
+              "purged_cross_boundary_by_direction": {}
+            }
+          }
+        }
+      }
+    },
+    "ph": {
+      "label": "pH",
+      "horizons": {
+        "12": {
+          "horizon_hours": 12,
+          "methods": {
+            "persistence": {
+              "primary_summary": "mean_across_series",
+              "evaluated_pairs": 9199,
+              "series_evaluated": 16,
+              "per_series": {
+                "ara2_0677080b": {
+                  "evaluated_pairs": 410,
+                  "mae": 0.13624390243902457,
+                  "rmse": 0.15657617175348124,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_0f143c64": {
+                  "evaluated_pairs": 684,
+                  "mae": 0.16304093567251463,
+                  "rmse": 0.18146012723950616,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_148f1633": {
+                  "evaluated_pairs": 434,
+                  "mae": 0.3145161290322581,
+                  "rmse": 0.3692419685469212,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_176528d3": {
+                  "evaluated_pairs": 492,
+                  "mae": 0.06609756097560977,
+                  "rmse": 0.07718102466996465,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_29660d32": {
+                  "evaluated_pairs": 683,
+                  "mae": 0.12433382137628107,
+                  "rmse": 0.14166340822480666,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3b2f3973": {
+                  "evaluated_pairs": 768,
+                  "mae": 0.273359375,
+                  "rmse": 0.30417280244952866,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3eab831e": {
+                  "evaluated_pairs": 490,
+                  "mae": 0.06367346938775478,
+                  "rmse": 0.07452434200327011,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3ed4df8e": {
+                  "evaluated_pairs": 685,
+                  "mae": 0.13413138686131404,
+                  "rmse": 0.14785571976969036,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_45e1cde5": {
+                  "evaluated_pairs": 669,
+                  "mae": 0.08608370702541096,
+                  "rmse": 0.10005155621650909,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_4f79fc8d": {
+                  "evaluated_pairs": 671,
+                  "mae": 0.20265275707898653,
+                  "rmse": 0.22336606591842645,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_573a2826": {
+                  "evaluated_pairs": 710,
+                  "mae": 0.09664788732394357,
+                  "rmse": 0.11082024526485836,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_6ca69422": {
+                  "evaluated_pairs": 609,
+                  "mae": 0.16802955665024638,
+                  "rmse": 0.1906255366893304,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_b3d128ac": {
+                  "evaluated_pairs": 644,
+                  "mae": 0.0600776397515525,
+                  "rmse": 0.07063487604778318,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_c9cdacda": {
+                  "evaluated_pairs": 562,
+                  "mae": 0.2181138790035587,
+                  "rmse": 0.2454025670787199,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_ca187575": {
+                  "evaluated_pairs": 20,
+                  "mae": 0.22299999999999995,
+                  "rmse": 0.2407695994098922,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_d52ddb31": {
+                  "evaluated_pairs": 668,
+                  "mae": 0.20025449101796414,
+                  "rmse": 0.2276043552196883,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                }
+              },
+              "mean_across_series": {
+                "series_count": 16,
+                "mae": 0.15814103116227624,
+                "rmse": 0.17887189790639857
+              },
+              "pooled": {
+                "evaluated_pairs": 9199,
+                "mae": 0.15418632460050002,
+                "rmse": 0.1925287859147431
+              },
+              "trend_fallback_count": 0,
+              "zero_origin_pairs": 0,
+              "zero_target_pairs": 0,
+              "candidate_test_origins": 11438,
+              "evaluated_origin_target_pairs": 9199,
+              "missing_exact_targets": 1719,
+              "target_exists_but_ineligible": 520,
+              "prediction_unavailable": 0,
+              "purged_cross_boundary_samples": 0,
+              "purged_cross_boundary_by_direction": {}
+            }
+          }
+        },
+        "24": {
+          "horizon_hours": 24,
+          "methods": {
+            "persistence": {
+              "primary_summary": "mean_across_series",
+              "evaluated_pairs": 8364,
+              "series_evaluated": 15,
+              "per_series": {
+                "ara2_0677080b": {
+                  "evaluated_pairs": 369,
+                  "mae": 0.027886178861788742,
+                  "rmse": 0.03690242021719155,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_0f143c64": {
+                  "evaluated_pairs": 651,
+                  "mae": 0.034807987711213545,
+                  "rmse": 0.04639044872297416,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_148f1633": {
+                  "evaluated_pairs": 319,
+                  "mae": 0.06884012539184957,
+                  "rmse": 0.08825724725363904,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_176528d3": {
+                  "evaluated_pairs": 487,
+                  "mae": 0.02293634496919931,
+                  "rmse": 0.03034030126586572,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_29660d32": {
+                  "evaluated_pairs": 655,
+                  "mae": 0.03221374045801525,
+                  "rmse": 0.04050822176465354,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3b2f3973": {
+                  "evaluated_pairs": 737,
+                  "mae": 0.061641791044776136,
+                  "rmse": 0.07567605745307948,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3eab831e": {
+                  "evaluated_pairs": 250,
+                  "mae": 0.018200000000000032,
+                  "rmse": 0.02275961335348218,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3ed4df8e": {
+                  "evaluated_pairs": 648,
+                  "mae": 0.02938271604938271,
+                  "rmse": 0.04188829943587625,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_45e1cde5": {
+                  "evaluated_pairs": 644,
+                  "mae": 0.02700310559006204,
+                  "rmse": 0.03615657805498126,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_4f79fc8d": {
+                  "evaluated_pairs": 646,
+                  "mae": 0.030866873065015503,
+                  "rmse": 0.039352341876253236,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_573a2826": {
+                  "evaluated_pairs": 682,
+                  "mae": 0.025777126099706754,
+                  "rmse": 0.03470444967118012,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_6ca69422": {
+                  "evaluated_pairs": 576,
+                  "mae": 0.044600694444444464,
+                  "rmse": 0.05525980305188694,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_b3d128ac": {
+                  "evaluated_pairs": 616,
+                  "mae": 0.022727272727272735,
+                  "rmse": 0.03239869325567502,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_c9cdacda": {
+                  "evaluated_pairs": 436,
+                  "mae": 0.04261467889908258,
+                  "rmse": 0.0549227981940823,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_d52ddb31": {
+                  "evaluated_pairs": 648,
+                  "mae": 0.058024691358024696,
+                  "rmse": 0.08191760389049776,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                }
+              },
+              "mean_across_series": {
+                "series_count": 15,
+                "mae": 0.03650155511132227,
+                "rmse": 0.04782899183075457
+              },
+              "pooled": {
+                "evaluated_pairs": 8364,
+                "mae": 0.036702534672405564,
+                "rmse": 0.05143958210721484
+              },
+              "trend_fallback_count": 0,
+              "zero_origin_pairs": 0,
+              "zero_target_pairs": 0,
+              "candidate_test_origins": 11438,
+              "evaluated_origin_target_pairs": 8364,
+              "missing_exact_targets": 2726,
+              "target_exists_but_ineligible": 348,
+              "prediction_unavailable": 0,
+              "purged_cross_boundary_samples": 0,
+              "purged_cross_boundary_by_direction": {}
+            }
+          }
+        },
+        "48": {
+          "horizon_hours": 48,
+          "methods": {
+            "persistence": {
+              "primary_summary": "mean_across_series",
+              "evaluated_pairs": 6617,
+              "series_evaluated": 15,
+              "per_series": {
+                "ara2_0677080b": {
+                  "evaluated_pairs": 280,
+                  "mae": 0.03485714285714305,
+                  "rmse": 0.045716517802649966,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_0f143c64": {
+                  "evaluated_pairs": 576,
+                  "mae": 0.04298611111111115,
+                  "rmse": 0.05422752990870969,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_148f1633": {
+                  "evaluated_pairs": 102,
+                  "mae": 0.11637254901960785,
+                  "rmse": 0.14700606896902418,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_176528d3": {
+                  "evaluated_pairs": 416,
+                  "mae": 0.027668269230769336,
+                  "rmse": 0.03664735796962516,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_29660d32": {
+                  "evaluated_pairs": 582,
+                  "mae": 0.03874570446735398,
+                  "rmse": 0.04769786065069297,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3b2f3973": {
+                  "evaluated_pairs": 645,
+                  "mae": 0.07893023255813952,
+                  "rmse": 0.09712854105962929,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3eab831e": {
+                  "evaluated_pairs": 9,
+                  "mae": 0.014444444444444137,
+                  "rmse": 0.015986105077708725,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3ed4df8e": {
+                  "evaluated_pairs": 564,
+                  "mae": 0.04274822695035463,
+                  "rmse": 0.05986835439659285,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_45e1cde5": {
+                  "evaluated_pairs": 563,
+                  "mae": 0.03111900532859676,
+                  "rmse": 0.04125474298583982,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_4f79fc8d": {
+                  "evaluated_pairs": 570,
+                  "mae": 0.04363157894736848,
+                  "rmse": 0.05459419672263234,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_573a2826": {
+                  "evaluated_pairs": 598,
+                  "mae": 0.03162207357859529,
+                  "rmse": 0.04050062966602472,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_6ca69422": {
+                  "evaluated_pairs": 484,
+                  "mae": 0.0450826446280991,
+                  "rmse": 0.05408135897358486,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_b3d128ac": {
+                  "evaluated_pairs": 541,
+                  "mae": 0.02700554528650646,
+                  "rmse": 0.03375731590454845,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_c9cdacda": {
+                  "evaluated_pairs": 123,
+                  "mae": 0.05414634146341459,
+                  "rmse": 0.07367253407086496,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_d52ddb31": {
+                  "evaluated_pairs": 564,
+                  "mae": 0.07001773049645384,
+                  "rmse": 0.08500208591516485,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                }
+              },
+              "mean_across_series": {
+                "series_count": 15,
+                "mae": 0.046625173357863876,
+                "rmse": 0.05914274667155286
+              },
+              "pooled": {
+                "evaluated_pairs": 6617,
+                "mae": 0.045259180897687774,
+                "rmse": 0.06132830216807571
+              },
+              "trend_fallback_count": 0,
+              "zero_origin_pairs": 0,
+              "zero_target_pairs": 0,
+              "candidate_test_origins": 11438,
+              "evaluated_origin_target_pairs": 6617,
+              "missing_exact_targets": 4543,
+              "target_exists_but_ineligible": 278,
+              "prediction_unavailable": 0,
+              "purged_cross_boundary_samples": 0,
+              "purged_cross_boundary_by_direction": {}
+            }
+          }
+        }
+      }
+    },
+    "temperature_c": {
+      "label": "Temperature",
+      "horizons": {
+        "12": {
+          "horizon_hours": 12,
+          "methods": {
+            "persistence": {
+              "primary_summary": "mean_across_series",
+              "evaluated_pairs": 9616,
+              "series_evaluated": 16,
+              "per_series": {
+                "ara2_0677080b": {
+                  "evaluated_pairs": 410,
+                  "mae": 1.362439024390244,
+                  "rmse": 1.5602219979627352,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_0f143c64": {
+                  "evaluated_pairs": 690,
+                  "mae": 1.3171014492753623,
+                  "rmse": 1.485260919838666,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_148f1633": {
+                  "evaluated_pairs": 434,
+                  "mae": 0.7373271889400923,
+                  "rmse": 0.8515099085882462,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_176528d3": {
+                  "evaluated_pairs": 492,
+                  "mae": 0.7621951219512194,
+                  "rmse": 0.8948815609509905,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_29660d32": {
+                  "evaluated_pairs": 683,
+                  "mae": 0.888726207906296,
+                  "rmse": 0.9737551650813947,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3b2f3973": {
+                  "evaluated_pairs": 768,
+                  "mae": 0.9615885416666669,
+                  "rmse": 1.1108191890822439,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3eab831e": {
+                  "evaluated_pairs": 490,
+                  "mae": 1.1081632653061224,
+                  "rmse": 1.2444488985990905,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3ed4df8e": {
+                  "evaluated_pairs": 685,
+                  "mae": 0.9493430656934306,
+                  "rmse": 1.051276596216155,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_45e1cde5": {
+                  "evaluated_pairs": 669,
+                  "mae": 0.7946188340807173,
+                  "rmse": 0.9487620759869626,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_4f79fc8d": {
+                  "evaluated_pairs": 671,
+                  "mae": 1.0593144560357675,
+                  "rmse": 1.201985441463545,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_573a2826": {
+                  "evaluated_pairs": 710,
+                  "mae": 1.1866197183098592,
+                  "rmse": 1.3182094129302933,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_6ca69422": {
+                  "evaluated_pairs": 611,
+                  "mae": 1.176759410801964,
+                  "rmse": 1.316308382475072,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_b3d128ac": {
+                  "evaluated_pairs": 644,
+                  "mae": 0.7472049689440994,
+                  "rmse": 0.8730968655572889,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_c9cdacda": {
+                  "evaluated_pairs": 562,
+                  "mae": 0.9619217081850534,
+                  "rmse": 1.0658897674906542,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_ca187575": {
+                  "evaluated_pairs": 423,
+                  "mae": 1.1477541371158393,
+                  "rmse": 1.3093137899192895,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_d52ddb31": {
+                  "evaluated_pairs": 674,
+                  "mae": 1.0253709198813055,
+                  "rmse": 1.1349649336404501,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                }
+              },
+              "mean_across_series": {
+                "series_count": 16,
+                "mae": 1.0116530011552525,
+                "rmse": 1.1462940566114423
+              },
+              "pooled": {
+                "evaluated_pairs": 9616,
+                "mae": 1.0090994176372712,
+                "rmse": 1.1594431612888867
+              },
+              "trend_fallback_count": 0,
+              "zero_origin_pairs": 0,
+              "zero_target_pairs": 0,
+              "candidate_test_origins": 11922,
+              "evaluated_origin_target_pairs": 9616,
+              "missing_exact_targets": 1775,
+              "target_exists_but_ineligible": 531,
+              "prediction_unavailable": 0,
+              "purged_cross_boundary_samples": 0,
+              "purged_cross_boundary_by_direction": {}
+            }
+          }
+        },
+        "24": {
+          "horizon_hours": 24,
+          "methods": {
+            "persistence": {
+              "primary_summary": "mean_across_series",
+              "evaluated_pairs": 8738,
+              "series_evaluated": 16,
+              "per_series": {
+                "ara2_0677080b": {
+                  "evaluated_pairs": 369,
+                  "mae": 0.3037940379403795,
+                  "rmse": 0.4548146529782057,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_0f143c64": {
+                  "evaluated_pairs": 657,
+                  "mae": 0.22800608828006086,
+                  "rmse": 0.3233669897278663,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_148f1633": {
+                  "evaluated_pairs": 319,
+                  "mae": 0.24639498432601878,
+                  "rmse": 0.30738047859402146,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_176528d3": {
+                  "evaluated_pairs": 487,
+                  "mae": 0.22731006160164277,
+                  "rmse": 0.31626023126675845,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_29660d32": {
+                  "evaluated_pairs": 655,
+                  "mae": 0.16961832061068696,
+                  "rmse": 0.20979815817964773,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3b2f3973": {
+                  "evaluated_pairs": 737,
+                  "mae": 0.2170963364993215,
+                  "rmse": 0.295511423394853,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3eab831e": {
+                  "evaluated_pairs": 250,
+                  "mae": 0.2431999999999998,
+                  "rmse": 0.34257845816688465,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3ed4df8e": {
+                  "evaluated_pairs": 648,
+                  "mae": 0.21018518518518525,
+                  "rmse": 0.2943396039766579,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_45e1cde5": {
+                  "evaluated_pairs": 644,
+                  "mae": 0.21940993788819887,
+                  "rmse": 0.32377336602411244,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_4f79fc8d": {
+                  "evaluated_pairs": 646,
+                  "mae": 0.22461300309597526,
+                  "rmse": 0.30498946842701496,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_573a2826": {
+                  "evaluated_pairs": 682,
+                  "mae": 0.2351906158357772,
+                  "rmse": 0.3025308689806993,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_6ca69422": {
+                  "evaluated_pairs": 578,
+                  "mae": 0.23944636678200687,
+                  "rmse": 0.3988738472509337,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_b3d128ac": {
+                  "evaluated_pairs": 616,
+                  "mae": 0.23116883116883113,
+                  "rmse": 0.3211181762480647,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_c9cdacda": {
+                  "evaluated_pairs": 436,
+                  "mae": 0.20688073394495404,
+                  "rmse": 0.26878933465079735,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_ca187575": {
+                  "evaluated_pairs": 360,
+                  "mae": 0.3033333333333334,
+                  "rmse": 0.39384147967311817,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_d52ddb31": {
+                  "evaluated_pairs": 654,
+                  "mae": 0.1478593272171254,
+                  "rmse": 0.21796248590053033,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                }
+              },
+              "mean_across_series": {
+                "series_count": 16,
+                "mae": 0.2283441977318436,
+                "rmse": 0.3172455639650104
+              },
+              "pooled": {
+                "evaluated_pairs": 8738,
+                "mae": 0.2223620965896086,
+                "rmse": 0.31489679395730097
+              },
+              "trend_fallback_count": 0,
+              "zero_origin_pairs": 0,
+              "zero_target_pairs": 0,
+              "candidate_test_origins": 11922,
+              "evaluated_origin_target_pairs": 8738,
+              "missing_exact_targets": 2829,
+              "target_exists_but_ineligible": 355,
+              "prediction_unavailable": 0,
+              "purged_cross_boundary_samples": 0,
+              "purged_cross_boundary_by_direction": {}
+            }
+          }
+        },
+        "48": {
+          "horizon_hours": 48,
+          "methods": {
+            "persistence": {
+              "primary_summary": "mean_across_series",
+              "evaluated_pairs": 6910,
+              "series_evaluated": 16,
+              "per_series": {
+                "ara2_0677080b": {
+                  "evaluated_pairs": 280,
+                  "mae": 0.4967857142857144,
+                  "rmse": 0.6043591647356729,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_0f143c64": {
+                  "evaluated_pairs": 581,
+                  "mae": 0.3464716006884681,
+                  "rmse": 0.4573176301019515,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_148f1633": {
+                  "evaluated_pairs": 102,
+                  "mae": 0.45784313725490206,
+                  "rmse": 0.5217805112887837,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_176528d3": {
+                  "evaluated_pairs": 416,
+                  "mae": 0.38461538461538475,
+                  "rmse": 0.48491672560268617,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_29660d32": {
+                  "evaluated_pairs": 582,
+                  "mae": 0.26683848797250853,
+                  "rmse": 0.30916693296641945,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3b2f3973": {
+                  "evaluated_pairs": 645,
+                  "mae": 0.31410852713178283,
+                  "rmse": 0.4128554376571789,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3eab831e": {
+                  "evaluated_pairs": 9,
+                  "mae": 0.12222222222222198,
+                  "rmse": 0.1374368541872553,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_3ed4df8e": {
+                  "evaluated_pairs": 564,
+                  "mae": 0.3790780141843972,
+                  "rmse": 0.48065410514664936,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_45e1cde5": {
+                  "evaluated_pairs": 563,
+                  "mae": 0.37548845470692727,
+                  "rmse": 0.5023567901229099,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_4f79fc8d": {
+                  "evaluated_pairs": 570,
+                  "mae": 0.35087719298245607,
+                  "rmse": 0.4524785543042489,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_573a2826": {
+                  "evaluated_pairs": 598,
+                  "mae": 0.38277591973244146,
+                  "rmse": 0.4511041822878525,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_6ca69422": {
+                  "evaluated_pairs": 486,
+                  "mae": 0.38950617283950606,
+                  "rmse": 0.5263626251632274,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_b3d128ac": {
+                  "evaluated_pairs": 541,
+                  "mae": 0.3299445471349353,
+                  "rmse": 0.4210935504000742,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_c9cdacda": {
+                  "evaluated_pairs": 123,
+                  "mae": 0.3642276422764227,
+                  "rmse": 0.4116198419767238,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_ca187575": {
+                  "evaluated_pairs": 280,
+                  "mae": 0.40428571428571436,
+                  "rmse": 0.5197526884421639,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                },
+                "ara2_d52ddb31": {
+                  "evaluated_pairs": 570,
+                  "mae": 0.21315789473684213,
+                  "rmse": 0.2799436033429441,
+                  "trend_fallback_count": 0,
+                  "zero_origin_pairs": 0,
+                  "zero_target_pairs": 0
+                }
+              },
+              "mean_across_series": {
+                "series_count": 16,
+                "mae": 0.3486391641906641,
+                "rmse": 0.43582494985792136
+              },
+              "pooled": {
+                "evaluated_pairs": 6910,
+                "mae": 0.3484081041968162,
+                "rmse": 0.4497321923795517
+              },
+              "trend_fallback_count": 0,
+              "zero_origin_pairs": 0,
+              "zero_target_pairs": 0,
+              "candidate_test_origins": 11922,
+              "evaluated_origin_target_pairs": 6910,
+              "missing_exact_targets": 4730,
+              "target_exists_but_ineligible": 282,
+              "prediction_unavailable": 0,
+              "purged_cross_boundary_samples": 0,
+              "purged_cross_boundary_by_direction": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

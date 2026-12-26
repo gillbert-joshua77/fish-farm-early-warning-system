@@ -1,0 +1,29 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/components/pages/WeatherPage.tsx",
+    "src/components/ScenarioContextSelector.tsx",
+    "src/components/WeatherView.tsx",
+    "src/hooks/useWeather.ts",
+    "src/api/client.ts",
+    "src/lib/weather.ts",
+    "src/components/ui/index.ts",
+    "src/components/ui/Button.tsx",
+    "src/components/ui/Card.tsx",
+    "src/components/ui/StateMessage.tsx",
+    "src/components/ui/PageHeader.tsx",
+    "src/components/ui/StatusBadge.tsx",
+    "src/i18n/useTranslation.ts",
+    "src/i18n/I18nProvider.tsx",
+    "src/i18n/index.ts",
+    "src/i18n/types.ts",
+    "src/i18n/languageState.ts",
+    "src/i18n/messages/en.ts",
+    "src/i18n/messages/gu.ts",
+    "src/i18n/messages/ta.ts",
+    "src/theme/ThemeProvider.tsx",
+    "src/styles/global.css",
+    "src/styles/themes.css",
+    "src/styles/tokens.css"
+  ]
+}

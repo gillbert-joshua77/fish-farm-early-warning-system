@@ -1,8 +1,7 @@
 :root {
-  color-scheme: dark;
-  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
-  background: #08111f;
-  color: #e6eefc;
+  font-family: var(--font-sans);
+  background: var(--app-bg);
+  color: var(--text-primary);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -20,9 +19,28 @@ body,
 
 body {
   min-width: 320px;
-  background:
-    radial-gradient(circle at 80% 0%, rgba(30, 120, 180, 0.18), transparent 35%),
-    #08111f;
+  background: var(--app-bg);
+  color: var(--text-primary);
+}
+
+/*
+ * Gujarati and Tamil scripts must not use uppercase transforms or wide
+ * letter-spacing: those styles can split vowel signs and hurt readability.
+ */
+html:lang(gu),
+html:lang(ta) {
+  line-height: 1.65;
+}
+
+html:lang(gu) *,
+html:lang(ta) * {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+html:lang(gu) [role="status"],
+html:lang(ta) [role="status"] {
+  white-space: normal;
 }
 
 button,
@@ -33,5 +51,20 @@ select {
 }
 
 code {
-  font-family: "Cascadia Code", Consolas, monospace;
+  font-family: var(--font-mono);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+  }
 }

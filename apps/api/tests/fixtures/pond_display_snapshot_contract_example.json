@@ -1,0 +1,95 @@
+{
+    "contract_version":  "1.0.0",
+    "message_type":  "pond_display_snapshot",
+    "message_id":  "demo-message-0001",
+    "created_at":  "2026-12-21T09:00:00+05:30",
+    "pond":  {
+                 "pond_id":  "demo-rohu-growout-01",
+                 "display_name":  "Rohu Grow-out Demo Pond",
+                 "species":  "labeo_rohita",
+                 "life_stage":  "grow_out",
+                 "production_system":  "earthen_pond"
+             },
+    "data_context":  {
+                         "mode":  "historical_replay",
+                         "source_type":  "approved_historical_dataset",
+                         "source_label":  "Historical demonstration data",
+                         "source_reference":  "safe-source-reference-only",
+                         "recorded_at":  "2026-12-20T06:00:00+05:30",
+                         "replay_clock":  "2026-12-20T06:00:00+05:30",
+                         "is_confirmed":  false,
+                         "is_simulated":  false
+                     },
+    "readings":  {
+                     "dissolved_oxygen_mg_l":  {
+                                                   "value":  null,
+                                                   "unit":  "mg/L",
+                                                   "status":  "unavailable",
+                                                   "observed_at":  null,
+                                                   "depth_m":  null,
+                                                   "qc_status":  "unknown"
+                                               },
+                     "ph":  {
+                                "value":  null,
+                                "unit":  "pH",
+                                "status":  "unavailable",
+                                "observed_at":  null,
+                                "depth_m":  null,
+                                "qc_status":  "unknown"
+                            },
+                     "temperature_c":  {
+                                           "value":  null,
+                                           "unit":  "°C",
+                                           "status":  "unavailable",
+                                           "observed_at":  null,
+                                           "depth_m":  null,
+                                           "qc_status":  "unknown"
+                                       }
+                 },
+    "weather_context":  {
+                            "status":  "not_requested",
+                            "mode":  "not_available",
+                            "provider":  null,
+                            "location_label":  null,
+                            "observed_at":  null,
+                            "forecast_for":  null,
+                            "air_temperature_c":  null,
+                            "rainfall_mm":  null,
+                            "condition_text":  null,
+                            "is_separate_from_pond_readings":  true
+                        },
+    "alert_preview":  {
+                          "status":  "not_available",
+                          "evaluated_parameter":  null,
+                          "overall_preview_state":  "THRESHOLD_NOT_CONFIGURED",
+                          "state_counts":  {
+                                               "NORMAL":  0,
+                                               "WARNING":  0,
+                                               "CRITICAL":  0,
+                                               "MISSING_DATA":  0,
+                                               "UNRELIABLE_DATA":  0,
+                                               "THRESHOLD_NOT_CONFIGURED":  0
+                                           },
+                          "data_mode":  "historical_replay",
+                          "is_confirmed":  false,
+                          "summary_only":  true
+                      },
+    "forecast_preview":  {
+                             "status":  "not_available",
+                             "mode":  "experimental_forecast",
+                             "parameter":  null,
+                             "value":  null,
+                             "unit":  null,
+                             "forecast_for":  null,
+                             "model_label":  null,
+                             "is_confirmed":  false
+                         },
+    "scenario_visual":  {
+                            "status":  "inactive",
+                            "category":  null,
+                            "visual_preset":  null,
+                            "label":  "SIMULATED",
+                            "is_simulated":  true,
+                            "not_a_measurement":  true
+                        }
+}
